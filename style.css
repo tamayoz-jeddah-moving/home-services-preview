@@ -104,3 +104,6 @@ footer .fq{font-size:17px;color:#fff;margin:0 0 12px}
 .parentnote a{color:#0d5c63;text-decoration:underline;font-weight:700}
 .parentline{margin:12px 0 0;font-size:.95rem;color:#0d5c63}
 .parentline a{color:#0d5c63;text-decoration:underline;font-weight:700}
+.hublinks{list-style:none;display:flex;flex-wrap:wrap;align-items:center;gap:8px 26px;padding:0;margin:12px 0 0}
+.hublinks li{display:flex;align-items:center;font-size:.98rem}
+.hublinks a{color:#0d5c63;text-decoration:underline;font-weight:700}
