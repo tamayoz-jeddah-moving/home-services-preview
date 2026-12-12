@@ -84,3 +84,6 @@ footer{text-align:right;padding:28px 0 22px}
 .fc,footer p{text-align:center;margin:6px 0}
 .ph{unicode-bidi:isolate;direction:ltr;display:inline-block}
 .art{max-width:760px;margin:0 auto;padding:30px 18px}.art h2{display:block;border:0;margin:22px 0 6px;font-size:1.25rem}.art p{margin:0 0 6px;text-align:justify}
+header{background:#0B3B44}.top{background:#082a31}
+.lg{background:none;width:auto;height:auto}
+figure.ph{margin:0 0 18px}figure.ph img{width:100%;height:auto;max-height:440px;object-fit:cover;border-radius:14px;display:block}
