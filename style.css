@@ -13,8 +13,8 @@ nav a:hover,nav a.on{background:#ffffff1a;color:#fff}
 .bar{flex-wrap:wrap}
 @media(max-width:700px){
 .bar{padding-bottom:4px;gap:6px}
-nav{order:3;width:100%;overflow-x:auto;flex-wrap:nowrap;gap:2px;padding:2px 0 4px;-webkit-overflow-scrolling:touch}
-nav a{white-space:nowrap;font-size:.86rem;padding:5px 9px}
+nav{order:3;width:100%;flex-wrap:wrap;gap:2px 2px;padding:2px 0 6px}
+nav a{white-space:nowrap;font-size:.82rem;padding:4px 8px}
 .hcall{order:2}
 .brand{order:1}
 }
