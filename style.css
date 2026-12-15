@@ -270,3 +270,16 @@ section{padding-bottom:clamp(34px,6vw,80px)}
 .hero::after{content:"";position:absolute;bottom:20px;left:50%;width:16px;height:16px;margin-left:-8px;border-right:2px solid rgba(255,255,255,.6);border-bottom:2px solid rgba(255,255,255,.6);transform:rotate(45deg);animation:cue 2.2s ease-in-out infinite;z-index:1}
 @keyframes cue{0%,100%{transform:translateY(0) rotate(45deg);opacity:.55}50%{transform:translateY(7px) rotate(45deg);opacity:.95}}
 }
+
+/* ---- about / intro block ---- */
+section.intro{max-width:none;background:linear-gradient(180deg,#FCF8F0,#F7F0E4);border-top:1px solid var(--line);padding:0}
+.intro .wrap{max-width:var(--wrap);margin:0 auto;padding:clamp(34px,5vw,64px) clamp(18px,4vw,32px)}
+.intro p{max-width:70ch;margin:0 0 14px;color:var(--body);font-size:1.02rem;line-height:1.95}
+.trust-row{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:0;margin:24px 0 0}
+.trust-row li{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:15px 16px;font-weight:700;font-size:.98rem;color:var(--ink);box-shadow:var(--shadow-sm)}
+.trust-row li svg{flex:none;color:var(--teal)}
+@media(max-width:760px){
+.trust-row{grid-template-columns:1fr;gap:10px;margin-top:18px}
+.trust-row li{padding:13px 15px;font-size:.99rem}
+.intro p{font-size:1.05rem;line-height:1.95;margin-bottom:12px}
+}
