@@ -11,7 +11,7 @@
 --wrap:1180px;
 }
 *,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:104px;scroll-padding-bottom:104px}
 body{margin:0;font-family:Cairo,"Noto Sans Arabic",Tahoma,Arial,sans-serif;background:var(--paper);color:var(--body);font-size:17.5px;line-height:1.9;padding-bottom:84px;text-rendering:optimizeLegibility}
 a{color:var(--teal)}
 img{max-width:100%}
@@ -64,7 +64,7 @@ background:linear-gradient(to left,rgba(4,26,32,.96) 0%,rgba(5,36,43,.92) 40%,rg
 .hero p{max-width:54ch;margin:0 0 26px;font-size:clamp(1rem,1.5vw,1.15rem);line-height:1.95;color:#DCEDEE}
 .pills{list-style:none;display:flex;flex-wrap:wrap;gap:10px;padding:0;margin:28px 0 0}
 .pills li{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:6px 16px;font-size:.92rem;color:#EAF6F6}
-@media(max-width:700px){.hero{min-height:0;background:linear-gradient(to bottom,rgba(4,26,32,.93) 0%,rgba(5,36,43,.88) 55%,rgba(6,47,56,.82) 100%),url(1-facade-glass.jpg) 30% 18%/cover no-repeat}.hero h1{font-size:1.72rem;line-height:1.42;max-width:none}}
+@media(max-width:700px){.hero{min-height:0;align-items:flex-start;background:linear-gradient(to bottom,rgba(4,26,32,.93) 0%,rgba(5,36,43,.88) 55%,rgba(6,47,56,.82) 100%),url(1-facade-glass.jpg) 30% 18%/cover no-repeat}.hero h1{font-size:1.72rem;line-height:1.42;max-width:none}}
 
 /* ---- trust strip ---- */
 .trust{background:var(--petrol-2);color:#E6F3F3;border-top:1px solid rgba(255,255,255,.09)}
@@ -206,7 +206,7 @@ body{font-size:16.5px;line-height:1.8}
 .hcall{display:none}
 nav{padding:1px 0 3px}
 nav a{font-size:.8rem;padding:5px 10px;border-radius:9px}
-.hero{padding:38px 0 40px}
+.hero{padding:58px 0 46px}
 .hero h1{font-size:1.85rem;line-height:1.45;margin-bottom:16px;text-wrap:balance}
 .hero p{font-size:1.04rem;line-height:1.9;margin-bottom:22px}
 .hero .cta{gap:8px}
@@ -256,4 +256,11 @@ section.loc{max-width:none;background:linear-gradient(180deg,#FCF8F0,#F7F0E4);bo
 .loc-grid{grid-template-columns:1fr;gap:18px}
 .map iframe{height:240px}
 .loc-line{font-size:.97rem}
+}
+
+/* keep headings clear of the sticky header and the floating bar */
+section,h2,h3,.loc,.band,footer{scroll-margin-top:104px}
+@media(max-width:900px){
+body{padding-bottom:calc(112px + env(safe-area-inset-bottom))}
+section{padding-bottom:clamp(34px,6vw,80px)}
 }
