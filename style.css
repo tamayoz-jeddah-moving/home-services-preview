@@ -206,12 +206,12 @@ body{font-size:16.5px;line-height:1.8}
 .hcall{display:none}
 nav{padding:1px 0 3px}
 nav a{font-size:.8rem;padding:5px 10px;border-radius:9px}
-.hero{padding:24px 0 26px}
-.hero h1{font-size:1.42rem;line-height:1.3;margin-bottom:9px;text-wrap:balance}
-.hero p{font-size:.97rem;line-height:1.7;margin-bottom:12px}
+.hero{padding:38px 0 40px}
+.hero h1{font-size:1.85rem;line-height:1.45;margin-bottom:16px;text-wrap:balance}
+.hero p{font-size:1.04rem;line-height:1.9;margin-bottom:22px}
 .hero .cta{gap:8px}
-.hero .btn{padding:12px 20px;font-size:.95rem;border-radius:12px}
-.pills{margin-top:12px;gap:6px}
+.hero .btn{padding:15px 26px;font-size:1rem;border-radius:13px}
+.pills{margin-top:20px;gap:8px}
 .pills li{font-size:.8rem;padding:4px 10px}
 .trust ul{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 14px;padding:9px 14px}
 .trust li{font-size:.82rem;gap:5px}
