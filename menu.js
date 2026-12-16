@@ -1,0 +1,148 @@
+/* Slide-out menu for the Sakan home-services site (2026-12-16).
+   Builds the panel, highlights the current page, and handles
+   open/close by tap outside, Escape and the close button. */
+(function () {
+  var P = '/home-services-preview';
+  var ITEMS = [
+    { t: 'link', h: P + '/', label: 'الرئيسية' },
+    { t: 'hr' },
+    { t: 'lbl', label: 'خدماتنا' },
+    { t: 'link', h: P + '/yanbu/general-cleaning/', label: 'خدمة تنظيف', sub: true },
+    { t: 'link', h: P + '/yanbu/steam-cleaning/', label: 'خدمة تنظيف بالبخار', sub: true },
+    { t: 'link', h: P + '/yanbu/tank-cleaning/', label: 'خدمة تنظيف خزانات', sub: true },
+    { t: 'hr' },
+    { t: 'link', h: P + '/works/', label: 'أعمالنا' },
+    { t: 'link', h: P + '/articles/', label: 'المقالات' },
+    { t: 'link', h: P + '/about/', label: 'من نحن' },
+    { t: 'link', h: P + '/#contact', label: 'اتصل بنا' },
+    { t: 'link', h: P + '/privacy/', label: 'سياسة الخصوصية' }
+  ];
+
+  function norm(p) {
+    p = (p || '/').replace(/index\.html$/, '');
+    if (p.charAt(p.length - 1) !== '/') p += '/';
+    return p;
+  }
+  var here = norm(location.pathname);
+
+  var btn = document.querySelector('.mnbtn');
+  if (!btn || document.getElementById('mn')) return;
+
+  var wrap = document.createElement('div');
+  wrap.className = 'mn';
+  wrap.id = 'mn';
+
+  var ov = document.createElement('div');
+  ov.className = 'mn-ov';
+  ov.setAttribute('data-mn-close', '');
+  wrap.appendChild(ov);
+
+  var pan = document.createElement('aside');
+  pan.className = 'mn-pan';
+  pan.setAttribute('role', 'dialog');
+  pan.setAttribute('aria-modal', 'true');
+  pan.setAttribute('aria-labelledby', 'mn-t');
+
+  var top = document.createElement('div');
+  top.className = 'mn-top';
+  var brand = document.createElement('span');
+  brand.className = 'mn-brand';
+  brand.id = 'mn-t';
+  brand.appendChild(document.createTextNode('شركة سكن للخدمات المنزلية'));
+  var small = document.createElement('small');
+  small.textContent = 'خدمات منزلية في ينبع';
+  brand.appendChild(small);
+  var x = document.createElement('button');
+  x.type = 'button';
+  x.className = 'mn-x';
+  x.setAttribute('data-mn-close', '');
+  x.setAttribute('aria-label', 'إغلاق القائمة');
+  x.innerHTML = '&#10005;';
+  top.appendChild(brand);
+  top.appendChild(x);
+  pan.appendChild(top);
+
+  var body = document.createElement('div');
+  body.className = 'mn-body';
+  var nav = document.createElement('nav');
+  nav.className = 'mn-nav';
+  nav.setAttribute('aria-label', 'القائمة الرئيسية');
+
+  var subWrap = null;
+  ITEMS.forEach(function (it) {
+    if (it.t === 'hr') {
+      var hr = document.createElement('div');
+      hr.className = 'mn-hr';
+      nav.appendChild(hr);
+      subWrap = null;
+      return;
+    }
+    if (it.t === 'lbl') {
+      var lbl = document.createElement('span');
+      lbl.className = 'mn-lbl';
+      lbl.textContent = it.label;
+      nav.appendChild(lbl);
+      subWrap = document.createElement('div');
+      subWrap.className = 'mn-sub';
+      nav.appendChild(subWrap);
+      return;
+    }
+    var a = document.createElement('a');
+    a.href = it.h;
+    a.textContent = it.label;
+    if (norm(it.h) === here) a.setAttribute('aria-current', 'page');
+    if (it.sub && subWrap) subWrap.appendChild(a);
+    else { nav.appendChild(a); subWrap = null; }
+  });
+  body.appendChild(nav);
+
+  var cta = document.createElement('a');
+  cta.className = 'mn-cta';
+  cta.href = 'tel:+201143365403';
+  cta.appendChild(document.createTextNode('اتصل الآن: '));
+  var bdi = document.createElement('bdi');
+  bdi.setAttribute('dir', 'ltr');
+  bdi.textContent = '+20 114 336 5403';
+  cta.appendChild(bdi);
+  body.appendChild(cta);
+  pan.appendChild(body);
+  wrap.appendChild(pan);
+  document.body.appendChild(wrap);
+
+  var last = null;
+  function open() {
+    last = document.activeElement;
+    wrap.setAttribute('data-open', 'true');
+    wrap.removeAttribute('aria-hidden');
+    btn.setAttribute('aria-expanded', 'true');
+    document.body.classList.add('mn-lock');
+    var f = pan.querySelector('.mn-x');
+    if (f) f.focus();
+  }
+  function close() {
+    wrap.removeAttribute('data-open');
+    wrap.setAttribute('aria-hidden', 'true');
+    btn.setAttribute('aria-expanded', 'false');
+    document.body.classList.remove('mn-lock');
+    if (last && last.focus) last.focus();
+  }
+  btn.addEventListener('click', open);
+  wrap.addEventListener('click', function (e) {
+    var el = e.target;
+    while (el && el !== wrap) {
+      if (el.hasAttribute && el.hasAttribute('data-mn-close')) { close(); return; }
+      el = el.parentNode;
+    }
+  });
+  document.addEventListener('keydown', function (e) {
+    if (wrap.getAttribute('data-open') !== 'true') return;
+    if (e.key === 'Escape') { e.preventDefault(); close(); return; }
+    if (e.key === 'Tab') {
+      var f = pan.querySelectorAll('a[href],button');
+      if (!f.length) return;
+      var first = f[0], lastEl = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); lastEl.focus(); }
+      else if (!e.shiftKey && document.activeElement === lastEl) { e.preventDefault(); first.focus(); }
+    }
+  });
+})();
