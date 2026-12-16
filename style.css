@@ -437,3 +437,8 @@ header .bar{padding-left:max(12px,env(safe-area-inset-left));padding-right:max(1
 .slim .tel{color:#062F38}
 .slim .lang{width:auto;min-width:30px;height:26px;padding:0 10px;border-radius:999px;background:#062F38;color:#F5C04A;font-size:.72rem;letter-spacing:.3px}
 .slim .lang:hover{background:#0A4A55;color:#FFD98A}
+/* header: logo at the far right of the brand in RTL, never overlapping the name */
+[dir="rtl"] .brand{flex-direction:row-reverse}
+.brand .lg{flex:0 0 auto}
+.brand>span:first-child{min-width:0;overflow-wrap:anywhere}
+@media (max-width:400px){.brand{gap:8px;font-size:.9rem}.brand small{font-size:.64rem}}
