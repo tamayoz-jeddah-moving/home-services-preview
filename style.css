@@ -419,3 +419,15 @@ header .bar{padding-left:max(12px,env(safe-area-inset-left));padding-right:max(1
  .bar .hd-wa,.bar .srch-btn,.bar .mnbtn{width:36px;height:36px}
  .bar .brand .lg,.bar .brand .lg svg{flex:0 0 28px;width:28px!important;height:28px!important}
 }
+
+/* ===== slim strip above the header (2026-12-16) ===== */
+.slim{background:#062F38;color:#DCEDEE;font-size:.82rem}
+.slim .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:0 max(12px,env(safe-area-inset-left)) 0 max(12px,env(safe-area-inset-right));
+  min-height:34px;padding-top:env(safe-area-inset-top)}
+.slim .tel{color:#F8F3E7;text-decoration:none;font-weight:700;display:inline-flex;align-items:center;gap:5px;padding:4px 0}
+.slim .tel bdi{font-weight:800;letter-spacing:.2px}
+.slim .lang{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;
+  background:#F8F3E7;color:#062F38;font-weight:900;font-size:.74rem;text-decoration:none;letter-spacing:.5px;flex:0 0 auto}
+.slim .lang:hover{background:#fff}
+@media (max-width:420px){.slim{font-size:.78rem}.slim .lang{width:28px;height:28px}}
