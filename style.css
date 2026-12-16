@@ -356,3 +356,55 @@ body.mn-lock{overflow:hidden}
  .hd-wa{width:40px;height:40px;margin-inline-start:6px}
  .mnbtn{width:40px;height:40px}
 }
+
+/* ===== header v3: white row, no top strip (2026-12-16) ===== */
+header{background:#FFFCF6;border-bottom:1px solid rgba(6,47,56,.10);box-shadow:none}
+header .brand{color:#08252B}
+header .brand small{color:#5A7377}
+.bar{padding-top:9px;padding-bottom:9px}
+.subbar{background:#F7F0E4;color:#1B3A40;font-size:.85rem;border-bottom:1px solid rgba(6,47,56,.08)}
+.subbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:5px;padding-bottom:5px}
+.subbar a{color:#0E6E72;text-decoration:none;font-weight:700}
+header .mnbtn{background:#fff;border:1px solid rgba(6,47,56,.14);color:#08252B}
+header .mnbtn:hover{background:#F1F6F6}
+.fab{background:#FFFCF6}
+
+/* ===== header v4: one row at 360 (2026-12-16) ===== */
+header{background:#FFFCF6;border-bottom:1px solid rgba(6,47,56,.10)}
+.bar{display:flex;align-items:center;flex-wrap:nowrap;gap:8px;padding:9px 14px;box-sizing:border-box;width:100%}
+.bar .brand{order:1;flex:0 1 auto;min-width:0;color:#08252B;font-size:.95rem;gap:8px}
+.bar .brand .lg{flex:0 0 auto;display:flex}
+.bar .brand svg{width:36px;height:36px;display:block}
+.bar .brand>span:last-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar .brand small{color:#5A7377}
+.bar .hd-wa{order:2;flex:0 0 auto;margin-inline-start:0;width:40px;height:40px}
+.bar nav{order:3;flex:0 0 auto;margin-inline-start:auto}
+.bar .srch-btn{order:4;flex:0 0 auto;margin-inline-start:0;width:40px;height:40px}
+.bar .mnbtn{order:5;flex:0 0 auto;margin-inline-start:0;width:40px;height:40px;background:#fff;border:1px solid rgba(6,47,56,.14);color:#08252B}
+.bar .mnbtn:hover{background:#F1F6F6}
+.subbar{background:#F7F0E4;color:#1B3A40;font-size:.85rem;border-bottom:1px solid rgba(6,47,56,.08)}
+.subbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:5px;padding-bottom:5px}
+.subbar a{color:#0E6E72;text-decoration:none;font-weight:700}
+.fab{background:#FFFCF6}
+@media (max-width:900px){header .bar>nav{display:none}.bar .srch-btn{margin-inline-start:auto}}
+@media (max-width:400px){
+ .bar{gap:6px;padding:8px 10px}
+ .bar .brand{font-size:.86rem}
+ .bar .brand svg{width:32px;height:32px}
+ .bar .brand>span:last-child{max-width:132px}
+ .bar .hd-wa,.bar .srch-btn,.bar .mnbtn{width:38px;height:38px}
+}
+@media (max-width:400px){
+ .bar .brand{font-size:.82rem}
+ .bar .brand>span:last-child{max-width:none;white-space:normal;line-height:1.2;overflow:visible}
+}
+.bar .brand .lg{flex:0 0 34px;width:34px;height:34px;display:block}
+.bar .brand .lg svg{width:34px!important;height:34px!important;display:block}
+@media (max-width:400px){.bar .brand .lg{flex:0 0 30px;width:30px;height:30px}.bar .brand .lg svg{width:30px!important;height:30px!important}}
+/* logo needs a dark plate on the white header */
+.bar .brand .lg{background:#062F38;border-radius:10px;padding:3px;box-sizing:border-box}
+@media (max-width:400px){
+ .bar .brand>span:last-child{max-width:124px;white-space:normal;line-height:1.15;font-size:.8rem}
+}
+.bar .brand{flex-direction:row}
+.bar .brand>span:last-child{order:2}
