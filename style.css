@@ -347,7 +347,6 @@ body.mn-lock{overflow:hidden}
 .hd-wa svg{width:23px;height:23px}
 .bar .brand{min-width:0;flex:0 1 auto}
 .bar .brand>span:last-child{min-width:0;overflow:hidden}
-.bar .mnbtn{margin-inline-start:auto}
 @media (max-width:480px){
  .bar{gap:8px;padding:8px 14px}
  .bar .brand{font-size:.92rem}
