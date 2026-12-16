@@ -12,7 +12,7 @@
 }
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:104px;scroll-padding-bottom:104px}
-body{margin:0;font-family:Cairo,"Noto Sans Arabic",Tahoma,Arial,sans-serif;background:var(--paper);color:var(--body);font-size:17.5px;line-height:1.9;padding-bottom:84px;text-rendering:optimizeLegibility}
+body{margin:0;font-family:Cairo,"Noto Sans Arabic",Tahoma,Arial,sans-serif;background:var(--paper);color:var(--body);font-size:17.5px;line-height:1.9;padding-bottom:84px;text-rendering:auto}
 a{color:var(--teal)}
 img{max-width:100%}
 .wrap{max-width:var(--wrap);margin:0 auto;padding:0 clamp(26px,4vw,32px)}
@@ -334,7 +334,7 @@ body.mn-lock{overflow:hidden}
 .art img.ill{width:100%;height:auto;display:block;border-radius:16px;border:1px solid var(--line);margin:18px 0}
 .art .meta{font-size:.85rem;color:var(--muted);margin:-6px 0 18px}
 .art h2+.meta{margin-top:-8px}
-.art a{color:var(--teal);font-weight:700}
+.art a{color:var(--teal);font-weight:700;line-height:inherit;vertical-align:baseline}
 .art ul,.art ol{padding-inline-start:22px}
 .art li{margin:0 0 8px}
 .postcard{display:flex;flex-direction:column;gap:0}
