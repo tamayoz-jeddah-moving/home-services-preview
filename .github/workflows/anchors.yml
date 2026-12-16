@@ -1,0 +1,164 @@
+name: Strong keyword anchors for internal links
+on: push
+permissions:
+  contents: write
+  pages: write
+jobs:
+  anchors:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rewrite internal link anchors to keyword phrases
+        run: |
+          python3 - <<'PYCODE'
+          import re, pathlib, hashlib, sys
+
+          AR = {
+           '/yanbu/general-cleaning/': ['شركة تنظيف بينبع','شركة نظافة بينبع','شركة تنظيف منازل وشقق بينبع'],
+           '/yanbu/general-cleaning/apartments/': ['شركة تنظيف شقق بينبع','تنظيف شقق بينبع','شركة تنظيف الشقق في ينبع'],
+           '/yanbu/general-cleaning/villas/': ['شركة تنظيف فلل بينبع','تنظيف فلل بينبع','شركة تنظيف الفلل في ينبع'],
+           '/yanbu/general-cleaning/houses/': ['شركة تنظيف منازل بينبع','تنظيف بيوت بينبع','شركة تنظيف المنازل في ينبع'],
+           '/yanbu/general-cleaning/commercial-buildings/': ['شركة تنظيف عمائر بينبع','تنظيف عمائر وفنادق بينبع','شركة تنظيف المنشآت الصحية بينبع'],
+           '/yanbu/steam-cleaning/': ['شركة تنظيف بالبخار بينبع','شركة تنظيف كنب وسجاد بالبخار بينبع','تنظيف بالبخار في ينبع'],
+           '/yanbu/steam-cleaning/sofa/': ['شركة تنظيف كنب بالبخار بينبع','غسيل كنب بالبخار بينبع','شركة تنظيف المجالس بينبع'],
+           '/yanbu/steam-cleaning/carpet/': ['شركة تنظيف سجاد بالبخار بينبع','غسيل سجاد بالبخار بينبع','شركة تنظيف السجاد بينبع'],
+           '/yanbu/steam-cleaning/moquette/': ['شركة تنظيف موكيت بالبخار بينبع','غسيل موكيت بينبع','شركة تنظيف الموكيت بينبع'],
+           '/yanbu/steam-cleaning/furniture/': ['شركة تنظيف مفروشات بالبخار بينبع','تنظيف مفروشات بينبع','شركة تنظيف المفروشات بينبع'],
+           '/yanbu/tank-cleaning/': ['شركة تنظيف خزانات بينبع','شركة تنظيف خزانات المياه بينبع','تنظيف خزانات المياه في ينبع'],
+           '/yanbu/tank-cleaning/washing/': ['شركة غسيل خزانات بينبع','غسيل خزانات المياه بينبع','شركة غسيل الخزانات بينبع'],
+           '/yanbu/tank-cleaning/sterilization/': ['شركة تعقيم خزانات بينبع','تعقيم خزانات المياه بينبع','شركة تعقيم الخزانات بينبع'],
+           '/articles/': ['مقالات التنظيف في ينبع','مقالات عن التنظيف بينبع','المقالات'],
+           '/about/': ['عن شركة تنظيف بينبع','تعرّف على شركتنا في ينبع','من نحن'],
+           '/works/': ['أعمال شركة تنظيف بينبع','صور من أعمالنا في ينبع','أعمالنا'],
+          }
+          EN = {
+           '/en/services/general-cleaning/': ['Cleaning company in Yanbu','Cleaning services in Yanbu','Home cleaning in Yanbu'],
+           '/en/services/general-cleaning/apartments/': ['Apartment cleaning in Yanbu','Apartment cleaning services in Yanbu','Flat cleaning in Yanbu'],
+           '/en/services/general-cleaning/villas/': ['Villa cleaning in Yanbu','Villa cleaning services in Yanbu','Cleaning villas in Yanbu'],
+           '/en/services/general-cleaning/houses/': ['House cleaning in Yanbu','House cleaning services in Yanbu','Home cleaning in Yanbu'],
+           '/en/services/general-cleaning/commercial-buildings/': ['Building cleaning in Yanbu','Commercial cleaning in Yanbu','Hotel and building cleaning in Yanbu'],
+           '/en/services/steam-cleaning/': ['Steam cleaning in Yanbu','Steam cleaning services in Yanbu','Sofa and carpet steam cleaning in Yanbu'],
+           '/en/services/steam-cleaning/sofa/': ['Sofa steam cleaning in Yanbu','Sofa cleaning in Yanbu','Majlis steam cleaning in Yanbu'],
+           '/en/services/steam-cleaning/carpet/': ['Carpet steam cleaning in Yanbu','Carpet cleaning in Yanbu','Rug cleaning in Yanbu'],
+           '/en/services/steam-cleaning/moquette/': ['Moquette cleaning in Yanbu','Moquette steam cleaning in Yanbu','Fitted carpet cleaning in Yanbu'],
+           '/en/services/steam-cleaning/furniture/': ['Upholstery cleaning in Yanbu','Upholstery steam cleaning in Yanbu','Mattress and curtain cleaning in Yanbu'],
+           '/en/services/tank-cleaning/': ['Water tank cleaning in Yanbu','Tank cleaning in Yanbu','Water tank cleaning services in Yanbu'],
+           '/en/services/tank-cleaning/washing/': ['Tank washing in Yanbu','Water tank washing in Yanbu','Tank washing services in Yanbu'],
+           '/en/services/tank-cleaning/sterilization/': ['Tank sterilisation in Yanbu','Water tank sterilisation in Yanbu','Tank sterilisation services in Yanbu'],
+           '/en/articles/': ['Cleaning articles for Yanbu','Articles about cleaning in Yanbu','Articles'],
+           '/en/about/': ['About our cleaning company in Yanbu','About Sakan in Yanbu','About us'],
+           '/en/works/': ['Our cleaning work in Yanbu','Cleaning work in Yanbu','Our work'],
+          }
+          VAR = dict(AR); VAR.update(EN)
+
+          NAV = {
+           '/yanbu/general-cleaning/': 'شركة تنظيف بينبع',
+           '/yanbu/steam-cleaning/': 'شركة تنظيف بالبخار بينبع',
+           '/yanbu/tank-cleaning/': 'شركة تنظيف خزانات بينبع',
+           '/en/services/general-cleaning/': 'Cleaning company in Yanbu',
+           '/en/services/steam-cleaning/': 'Steam cleaning in Yanbu',
+           '/en/services/tank-cleaning/': 'Water tank cleaning in Yanbu',
+          }
+          WEAK = [
+           ('/yanbu/general-cleaning/', 'خدمة تنظيف'),
+           ('/yanbu/general-cleaning/apartments/', 'خدمة تنظيف الشقق'),
+           ('/yanbu/general-cleaning/villas/', 'خدمة تنظيف الفلل'),
+           ('/yanbu/general-cleaning/houses/', 'خدمة تنظيف المنازل'),
+           ('/yanbu/general-cleaning/commercial-buildings/', 'خدمة تنظيف العمائر والفنادق والمنشآت الصحية'),
+           ('/yanbu/steam-cleaning/', 'خدمة تنظيف بالبخار'),
+           ('/yanbu/steam-cleaning/sofa/', 'خدمة تنظيف الكنب بالبخار'),
+           ('/yanbu/steam-cleaning/carpet/', 'خدمة تنظيف السجاد بالبخار'),
+           ('/yanbu/steam-cleaning/moquette/', 'خدمة تنظيف الموكيت بالبخار'),
+           ('/yanbu/steam-cleaning/furniture/', 'خدمة تنظيف المفروشات بالبخار'),
+           ('/yanbu/tank-cleaning/', 'خدمة تنظيف خزانات'),
+           ('/yanbu/tank-cleaning/washing/', 'خدمة غسيل الخزانات'),
+           ('/yanbu/tank-cleaning/sterilization/', 'خدمة تعقيم الخزانات'),
+           ('/articles/', 'المقالات'),
+           ('/about/', 'من نحن'),
+           ('/works/', 'أعمالنا'),
+           ('/en/services/general-cleaning/', 'Cleaning service'),
+           ('/en/services/general-cleaning/apartments/', 'Apartment cleaning'),
+           ('/en/services/general-cleaning/villas/', 'Villa cleaning'),
+           ('/en/services/general-cleaning/houses/', 'House cleaning'),
+           ('/en/services/general-cleaning/commercial-buildings/', 'Buildings, hotels and health facilities'),
+           ('/en/services/steam-cleaning/', 'Steam cleaning'),
+           ('/en/services/steam-cleaning/sofa/', 'Sofa steam cleaning'),
+           ('/en/services/steam-cleaning/carpet/', 'Carpet steam cleaning'),
+           ('/en/services/steam-cleaning/moquette/', 'Moquette steam cleaning'),
+           ('/en/services/steam-cleaning/furniture/', 'Upholstery steam cleaning'),
+           ('/en/services/tank-cleaning/', 'Tank cleaning'),
+           ('/en/services/tank-cleaning/washing/', 'Tank washing'),
+           ('/en/services/tank-cleaning/sterilization/', 'Tank sterilisation'),
+           ('/en/articles/', 'Articles'),
+           ('/en/about/', 'About us'),
+           ('/en/works/', 'Our work'),
+          ]
+
+          def pick(href, rel, occ):
+              vs = VAR.get(href)
+              if not vs:
+                  return None
+              h = int(hashlib.md5(rel.encode()).hexdigest(), 16)
+              return vs[(h + occ) % len(vs)]
+
+          def main(root):
+              root = pathlib.Path(root)
+              total = 0
+              for p in sorted(root.rglob('*.html')):
+                  rel = str(p.relative_to(root))
+                  s = p.read_text(encoding='utf-8')
+                  orig = s
+                  crumbs = []
+                  s = re.sub(r'<nav class="crumb".*?</nav>',
+                             lambda m: (crumbs.append(m.group(0)) or '\x00C%d\x00' % (len(crumbs) - 1)), s, flags=re.S)
+                  def nav_fix(m):
+                      b = m.group(0)
+                      for href, label in NAV.items():
+                          b = re.sub(r'(<a href="%s"(?: class=on)?>)[^<]*(</a>)' % re.escape(href),
+                                     lambda mm: mm.group(1) + label + mm.group(2), b)
+                      return b
+                  s = re.sub(r'<nav>(?:(?!</nav>).)*</nav>', nav_fix, s, flags=re.S)
+                  occ = {}
+                  for href, label in WEAK:
+                      pat = re.compile(r'<a href="%s"( class=on)?>%s</a>' % (re.escape(href), re.escape(label)))
+                      def rep(m, href=href, label=label):
+                          k = (href, label); occ[k] = occ.get(k, 0) + 1
+                          new = pick(href, rel, occ[k] - 1)
+                          return '<a href="%s"%s>%s</a>' % (href, m.group(1) or '', new)
+                      s = pat.sub(rep, s)
+                  for href, label in WEAK:
+                      pat = re.compile(r'(<a class="card[^"]*" href="%s">(?:(?!</a>).)*?<h3>)%s(</h3>)' % (re.escape(href), re.escape(label)), re.S)
+                      def rep2(m, href=href, label=label):
+                          k = ('h3', href); occ[k] = occ.get(k, 0) + 1
+                          new = pick(href, rel, occ[k] + 7)
+                          return m.group(1) + new + m.group(2)
+                      s = pat.sub(rep2, s)
+                  s = s.replace('<a href="/">الصفحة الرئيسية</a>', '<a href="/">الصفحة الرئيسية لشركة تنظيف بينبع</a>')
+                  s = re.sub(r'(بينبع</a>)\s*في ينبع', r'\1', s)
+                  s = re.sub(r'(في ينبع</a>)\s*في ينبع', r'\1', s)
+                  s = s.replace('بينبع في ينبع', 'بينبع').replace('في ينبع في ينبع', 'في ينبع')
+                  for i, c in enumerate(crumbs):
+                      s = s.replace('\x00C%d\x00' % i, c)
+                  if s != orig:
+                      p.write_text(s, encoding='utf-8')
+                      total += 1
+              print('files changed:', total)
+
+          if __name__ == '__main__':
+              main(sys.argv[1] if len(sys.argv) > 1 else '.')
+          PYCODE
+      - name: Commit if changed and rebuild Pages
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git config user.name "sakanservice-anchors"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "nothing to change"
+          else
+            git commit -m "Internal links: strong keyword anchors with natural variation"
+            git push
+            gh api -X POST "repos/${{ github.repository }}/pages/builds" || true
+          fi
