@@ -2,7 +2,7 @@
    Builds the panel, highlights the current page, and handles
    open/close by tap outside, Escape and the close button. */
 (function () {
-  var P = '/home-services-preview';
+  var P = '';
   var EN = (document.documentElement.lang || '').slice(0, 2) === 'en';
   var EN_ITEMS = [
     { t: 'link', h: P + '/en/', label: 'Home' },
