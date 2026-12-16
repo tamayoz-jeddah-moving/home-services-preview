@@ -408,3 +408,14 @@ header{background:#FFFCF6;border-bottom:1px solid rgba(6,47,56,.10)}
 }
 .bar .brand{flex-direction:row}
 .bar .brand>span:last-child{order:2}
+
+/* ===== no strip above the header; safe-area aware row (2026-12-16) ===== */
+.subbar{display:none!important}
+header .bar{padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}
+@media (max-width:420px){
+ .bar{gap:6px}
+ .bar .brand{flex:0 1 auto;min-width:0}
+ .bar .brand>span:first-child{white-space:normal;line-height:1.15;font-size:.8rem;overflow:visible;max-width:118px}
+ .bar .hd-wa,.bar .srch-btn,.bar .mnbtn{width:36px;height:36px}
+ .bar .brand .lg,.bar .brand .lg svg{flex:0 0 28px;width:28px!important;height:28px!important}
+}
