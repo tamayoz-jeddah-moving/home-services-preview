@@ -8,13 +8,15 @@
     { t: 'link', h: P + '/en/', label: 'Home' },
     { t: 'hr' },
     { t: 'lbl', label: 'Services' },
-    { t: 'link', h: P + '/en/#services', label: 'Cleaning service', sub: true },
-    { t: 'link', h: P + '/en/#services', label: 'Steam cleaning', sub: true },
-    { t: 'link', h: P + '/en/#services', label: 'Tank cleaning', sub: true },
+    { t: 'link', h: P + '/en/services/general-cleaning/', label: 'Cleaning service', sub: true },
+    { t: 'link', h: P + '/en/services/steam-cleaning/', label: 'Steam cleaning', sub: true },
+    { t: 'link', h: P + '/en/services/tank-cleaning/', label: 'Tank cleaning', sub: true },
     { t: 'hr' },
-    { t: 'link', h: P + '/en/#how', label: 'How we work' },
-    { t: 'link', h: P + '/en/#areas', label: 'Where we work' },
-    { t: 'link', h: P + '/en/#contact', label: 'Contact us' }
+    { t: 'link', h: P + '/en/works/', label: 'Our work' },
+    { t: 'link', h: P + '/en/articles/', label: 'Articles' },
+    { t: 'link', h: P + '/en/about/', label: 'About us' },
+    { t: 'link', h: P + '/en/#contact', label: 'Contact us' },
+    { t: 'link', h: P + '/en/privacy/', label: 'Privacy policy' }
   ];
   var ITEMS = EN ? EN_ITEMS : [
     { t: 'link', h: P + '/', label: 'الرئيسية' },
