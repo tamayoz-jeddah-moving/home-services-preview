@@ -24,6 +24,18 @@
     return p;
   }
   var here = norm(location.pathname);
+  function current() {
+    var exact = null, best = null;
+    for (var i = 0; i < ITEMS.length; i++) {
+      var it = ITEMS[i];
+      if (it.t !== 'link') continue;
+      var h = norm(it.h);
+      if (h === here) { exact = h; break; }
+      if (h !== norm(P + '/') && here.indexOf(h) === 0 && (!best || h.length > best.length)) best = h;
+    }
+    return exact || best;
+  }
+  var CUR = current();
 
   var btn = document.querySelector('.mnbtn');
   if (!btn || document.getElementById('mn')) return;
@@ -90,7 +102,7 @@
     var a = document.createElement('a');
     a.href = it.h;
     a.textContent = it.label;
-    if (norm(it.h) === here) a.setAttribute('aria-current', 'page');
+    if (norm(it.h) === CUR) a.setAttribute('aria-current', 'page');
     if (it.sub && subWrap) subWrap.appendChild(a);
     else { nav.appendChild(a); subWrap = null; }
   });
