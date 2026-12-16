@@ -446,3 +446,6 @@ header .bar{padding-left:max(12px,env(safe-area-inset-left));padding-right:max(1
 .mn-lbl{display:flex;align-items:center;justify-content:space-between;width:100%;background:none;border:0;font:inherit;color:inherit;cursor:pointer;padding:0}
 .mn-chev{font-size:.8em;opacity:.7;transition:transform .2s ease}
 .mn-lbl[aria-expanded="true"] .mn-chev{transform:rotate(180deg)}
+/* sister site line in the footer */
+.fsis{margin-top:8px;font-size:.78rem;text-align:center;opacity:.9}
+.fsis a{color:inherit;text-decoration:underline}
