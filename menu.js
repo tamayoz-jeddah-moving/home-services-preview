@@ -96,6 +96,7 @@
   nav.setAttribute('aria-label', EN ? 'Main menu' : 'القائمة الرئيسية');
 
   var subWrap = null;
+  var subId = 0;
   ITEMS.forEach(function (it) {
     if (it.t === 'hr') {
       var hr = document.createElement('div');
@@ -105,13 +106,32 @@
       return;
     }
     if (it.t === 'lbl') {
-      var lbl = document.createElement('span');
+      var lbl = document.createElement('button');
+      lbl.type = 'button';
       lbl.className = 'mn-lbl';
-      lbl.textContent = it.label;
+      lbl.setAttribute('aria-expanded', 'false');
+      var sid = 'mn-sub-' + (subId++);
+      lbl.setAttribute('aria-controls', sid);
+      var lt = document.createElement('span');
+      lt.textContent = it.label;
+      var ch = document.createElement('span');
+      ch.className = 'mn-chev';
+      ch.setAttribute('aria-hidden', 'true');
+      ch.innerHTML = '&#9662;';
+      lbl.appendChild(lt);
+      lbl.appendChild(ch);
       nav.appendChild(lbl);
       subWrap = document.createElement('div');
       subWrap.className = 'mn-sub';
+      subWrap.id = sid;
+      subWrap.hidden = true;
       nav.appendChild(subWrap);
+      lbl.addEventListener('click', function () {
+        var isOpen = this.getAttribute('aria-expanded') === 'true';
+        this.setAttribute('aria-expanded', isOpen ? 'false' : 'true');
+        var sw = document.getElementById(this.getAttribute('aria-controls'));
+        if (sw) sw.hidden = isOpen;
+      });
       return;
     }
     var a = document.createElement('a');
