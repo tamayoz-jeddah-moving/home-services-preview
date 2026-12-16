@@ -3,7 +3,20 @@
    open/close by tap outside, Escape and the close button. */
 (function () {
   var P = '/home-services-preview';
-  var ITEMS = [
+  var EN = (document.documentElement.lang || '').slice(0, 2) === 'en';
+  var EN_ITEMS = [
+    { t: 'link', h: P + '/en/', label: 'Home' },
+    { t: 'hr' },
+    { t: 'lbl', label: 'Services' },
+    { t: 'link', h: P + '/en/#services', label: 'Cleaning service', sub: true },
+    { t: 'link', h: P + '/en/#services', label: 'Steam cleaning', sub: true },
+    { t: 'link', h: P + '/en/#services', label: 'Tank cleaning', sub: true },
+    { t: 'hr' },
+    { t: 'link', h: P + '/en/#how', label: 'How we work' },
+    { t: 'link', h: P + '/en/#areas', label: 'Where we work' },
+    { t: 'link', h: P + '/en/#contact', label: 'Contact us' }
+  ];
+  var ITEMS = EN ? EN_ITEMS : [
     { t: 'link', h: P + '/', label: 'الرئيسية' },
     { t: 'hr' },
     { t: 'lbl', label: 'خدماتنا' },
@@ -60,15 +73,15 @@
   var brand = document.createElement('span');
   brand.className = 'mn-brand';
   brand.id = 'mn-t';
-  brand.appendChild(document.createTextNode('شركة سكن للخدمات المنزلية'));
+  brand.appendChild(document.createTextNode(EN ? 'Sakan Home Services' : 'شركة سكن للخدمات المنزلية'));
   var small = document.createElement('small');
-  small.textContent = 'خدمات منزلية في ينبع';
+  small.textContent = EN ? 'Home services in Yanbu' : 'خدمات منزلية في ينبع';
   brand.appendChild(small);
   var x = document.createElement('button');
   x.type = 'button';
   x.className = 'mn-x';
   x.setAttribute('data-mn-close', '');
-  x.setAttribute('aria-label', 'إغلاق القائمة');
+  x.setAttribute('aria-label', EN ? 'Close menu' : 'إغلاق القائمة');
   x.innerHTML = '&#10005;';
   top.appendChild(brand);
   top.appendChild(x);
@@ -78,7 +91,7 @@
   body.className = 'mn-body';
   var nav = document.createElement('nav');
   nav.className = 'mn-nav';
-  nav.setAttribute('aria-label', 'القائمة الرئيسية');
+  nav.setAttribute('aria-label', EN ? 'Main menu' : 'القائمة الرئيسية');
 
   var subWrap = null;
   ITEMS.forEach(function (it) {
@@ -111,7 +124,7 @@
   var cta = document.createElement('a');
   cta.className = 'mn-cta';
   cta.href = 'tel:+201143365403';
-  cta.appendChild(document.createTextNode('اتصل الآن: '));
+  cta.appendChild(document.createTextNode(EN ? 'Call now: ' : 'اتصل الآن: '));
   var bdi = document.createElement('bdi');
   bdi.setAttribute('dir', 'ltr');
   bdi.textContent = '+20 114 336 5403';
