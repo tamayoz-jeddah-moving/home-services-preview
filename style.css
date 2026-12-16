@@ -431,3 +431,9 @@ header .bar{padding-left:max(12px,env(safe-area-inset-left));padding-right:max(1
   background:#F8F3E7;color:#062F38;font-weight:900;font-size:.74rem;text-decoration:none;letter-spacing:.5px;flex:0 0 auto}
 .slim .lang:hover{background:#fff}
 @media (max-width:420px){.slim{font-size:.78rem}.slim .lang{width:28px;height:28px}}
+
+/* ===== slim strip: gold band, dark text, pill badge (2026-12-16) ===== */
+.slim{background:#F5C04A;color:#062F38;border-bottom:1px solid rgba(6,47,56,.12)}
+.slim .tel{color:#062F38}
+.slim .lang{width:auto;min-width:30px;height:26px;padding:0 10px;border-radius:999px;background:#062F38;color:#F5C04A;font-size:.72rem;letter-spacing:.3px}
+.slim .lang:hover{background:#0A4A55;color:#FFD98A}
