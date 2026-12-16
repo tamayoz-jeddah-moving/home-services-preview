@@ -34,3 +34,4 @@ body.sr-lock{overflow:hidden}
 .lang:hover{background:rgba(255,255,255,.12)}
 .lang-mn{display:block;margin:8px 18px 0;padding:11px 12px;border-radius:10px;border:1px solid #CFE3E4;color:#0E6E72;font-weight:700;text-decoration:none;text-align:center}
 .lang-mn:hover{background:#F1F6F6}
+.sr-res mark{background:#FDE68A;color:inherit;border-radius:3px;padding:0 2px}
