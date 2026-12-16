@@ -340,3 +340,18 @@ body.mn-lock{overflow:hidden}
 
 /* keep the header tidy on phones: the slide-out menu carries navigation there */
 @media (max-width:900px){header .bar>nav{display:none}}
+
+/* ===== header: menu button far left, round WhatsApp by the logo (2026-12-16) ===== */
+.bar{flex-wrap:nowrap;gap:12px}
+.hd-wa{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;background:#25d366;color:#0a2a1d;margin-inline-start:8px;flex:0 0 auto;text-decoration:none}
+.hd-wa svg{width:23px;height:23px}
+.bar .brand{min-width:0;flex:0 1 auto}
+.bar .brand>span:last-child{min-width:0;overflow:hidden}
+.bar .mnbtn{margin-inline-start:auto}
+@media (max-width:480px){
+ .bar{gap:8px;padding:8px 14px}
+ .bar .brand{font-size:.92rem}
+ .bar .brand small{display:none}
+ .hd-wa{width:40px;height:40px;margin-inline-start:6px}
+ .mnbtn{width:40px;height:40px}
+}
