@@ -1,0 +1,48 @@
+name: Embed font without swap to stop stale text repaint
+on: push
+permissions:
+  contents: write
+  pages: write
+jobs:
+  fix:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: font-display block and CSS version bump
+        run: |
+          python3 - <<'PYCODE'
+          import pathlib
+
+          ROOT = pathlib.Path('.')
+          css_path = ROOT / 'style.css'
+          css = css_path.read_text(encoding='utf-8')
+          o = css
+          n = css.count('font-display:swap')
+          css = css.replace('font-display:swap', 'font-display:block')
+          if css != o:
+              css_path.write_text(css, encoding='utf-8')
+          print('font-face rules switched to block:', n)
+
+          changed = 0
+          for p in sorted(ROOT.rglob('*.html')):
+              s = p.read_text(encoding='utf-8')
+              if 'style.css?v=5' in s:
+                  p.write_text(s.replace('style.css?v=5', 'style.css?v=6'), encoding='utf-8')
+                  changed += 1
+          print('html files bumped to v6:', changed)
+          PYCODE
+      - name: Commit and rebuild Pages
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git config user.name "sakanservice-font"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "nothing to change"
+          else
+            git commit -m "Font: font-display block (no swap) so text cannot be left double-painted; style.css v6"
+            git push
+            gh api -X POST "repos/${{ github.repository }}/pages/builds" || true
+          fi
