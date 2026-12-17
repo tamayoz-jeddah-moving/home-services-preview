@@ -1,0 +1,80 @@
+name: Hero chips link to services, intro plain text
+on: push
+permissions:
+  contents: write
+  pages: write
+jobs:
+  fix:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Chips become links, intro loses keyword links
+        run: |
+          python3 - <<'PYCODE'
+          import pathlib
+
+          ROOT = pathlib.Path('.')
+
+          OLD_PILLS = ('<ul class="pills"><li>شركة تنظيف بينبع</li>'
+                       '<li>شركة تنظيف بالبخار بينبع</li>'
+                       '<li>شركة تنظيف خزانات بينبع</li></ul>')
+          NEW_PILLS = ('<ul class="pills">'
+                       '<li><a href="/yanbu/general-cleaning/">شركة تنظيف بينبع</a></li>'
+                       '<li><a href="/yanbu/steam-cleaning/">شركة تنظيف بالبخار بينبع</a></li>'
+                       '<li><a href="/yanbu/tank-cleaning/">شركة تنظيف خزانات بينبع</a></li>'
+                       '</ul>')
+
+          OLD_INTRO_START = ('<p>شركة سكن للخدمات المنزلية تعمل في ينبع في ثلاثة مجالات: '
+                             '<a href="/yanbu/general-cleaning/">شركة تنظيف بينبع</a> للشقق والفلل والمنازل والعمائر، '
+                             'و<a href="/yanbu/steam-cleaning/">شركة تنظيف بالبخار بينبع</a> للكنب والسجاد والموكيت والمفروشات، '
+                             'و<a href="/yanbu/tank-cleaning/">شركة تنظيف خزانات بينبع</a> للغسيل والتعقيم. ')
+          NEW_INTRO_START = ('<p>شركة سكن للخدمات المنزلية تعمل في ينبع، وتغطي احتياجات البيت والمنشأة: '
+                             'تنظيف الشقق والفلل والمنازل والعمائر، وغسيل الكنب والسجاد والموكيت والمفروشات بالبخار، '
+                             'وخزانات المياه غسيلًا وتعقيمًا. ')
+
+          idx = ROOT / 'index.html'
+          s = idx.read_text(encoding='utf-8')
+          o = s
+          assert OLD_PILLS in s, 'pills block not found'
+          s = s.replace(OLD_PILLS, NEW_PILLS)
+          assert OLD_INTRO_START in s, 'intro start not found'
+          s = s.replace(OLD_INTRO_START, NEW_INTRO_START)
+          if s != o:
+              idx.write_text(s, encoding='utf-8')
+          print('index.html updated:', s != o)
+
+          css_path = ROOT / 'style.css'
+          css = css_path.read_text(encoding='utf-8')
+          oc = css
+          anchor_rule = '.pills li a{color:inherit;text-decoration:none;display:block}'
+          if anchor_rule not in css:
+              old = '.pills li{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:6px 16px;font-size:.92rem;color:#EAF6F6}'
+              assert old in css, 'pills li rule not found'
+              css = css.replace(old, old + '\n' + anchor_rule + '\n.pills li{transition:background .18s,border-color .18s}\n.pills li:hover{background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.42)}', 1)
+          if css != oc:
+              css_path.write_text(css, encoding='utf-8')
+          print('style.css updated:', css != oc)
+
+          bumped = 0
+          for p in sorted(ROOT.rglob('*.html')):
+              t = p.read_text(encoding='utf-8')
+              if 'style.css?v=6' in t:
+                  p.write_text(t.replace('style.css?v=6', 'style.css?v=7'), encoding='utf-8')
+                  bumped += 1
+          print('pages bumped to v7:', bumped)
+          PYCODE
+      - name: Commit and rebuild Pages
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git config user.name "sakanservice-chips"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "nothing to change"
+          else
+            git commit -m "Home: hero chips link to the three service pages; intro keywords as plain text; style.css v7"
+            git push
+            gh api -X POST "repos/${{ github.repository }}/pages/builds" || true
+          fi
