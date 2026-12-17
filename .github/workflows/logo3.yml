@@ -1,0 +1,38 @@
+name: Restore brand text
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  restore:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Restore original Arabic brand wording
+        run: |
+          python3 - <<'PYCODE'
+          import glob
+          OLD = '<span>شركة سكن<small>للخدمات المنزلية</small></span>'
+          NEW = '<span>شركة سكن للخدمات المنزلية<small>خدمات منزلية</small></span>'
+          files = sorted(glob.glob("**/index.html", recursive=True))
+          n = 0
+          for f in files:
+              s = open(f, encoding="utf-8").read()
+              if OLD in s:
+                  open(f, "w", encoding="utf-8").write(s.replace(OLD, NEW))
+                  n += 1
+          print("pages", len(files), "restored", n)
+          assert len(files) == 38 and n == 19, "COUNT MISMATCH"
+          print("OK")
+          PYCODE
+      - name: Commit and remove this workflow
+        run: |
+          git config user.name "brand-rollout"
+          git config user.email "actions@users.noreply.github.com"
+          git rm -q .github/workflows/logo3.yml || true
+          git add -A
+          if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
+          git commit -m "Header: restore original Arabic brand wording, mark unchanged"
+          git push
