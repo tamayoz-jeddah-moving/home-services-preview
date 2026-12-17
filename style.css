@@ -452,3 +452,10 @@ header .bar{padding-left:max(12px,env(safe-area-inset-left));padding-right:max(1
 /* sister site line in the footer */
 .fsis{margin-top:8px;font-size:.78rem;text-align:center;opacity:.9}
 .fsis a{color:inherit;text-decoration:underline}
+
+/* brand mark v2: teal arch on cream plate, arch fills its tile */
+.bar .brand .lg{background:#F8F3E7!important;border:1px solid rgba(11,59,68,.12)!important;border-radius:9px!important;padding:3px!important;box-sizing:border-box!important;width:32px!important;height:32px!important;flex:0 0 32px!important;display:grid!important;place-items:center!important}
+.bar .brand .lg svg{width:26px!important;height:26px!important;display:block!important}
+.bar .brand .lg svg path{fill:#0B3B44!important}
+@media (min-width:401px){.bar .brand .lg{width:36px!important;height:36px!important;flex:0 0 36px!important;border-radius:10px!important}.bar .brand .lg svg{width:30px!important;height:30px!important}}
+
