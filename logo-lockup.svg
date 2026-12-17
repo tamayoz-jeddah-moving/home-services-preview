@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 200" role="img" aria-label="شركة سكن للخدمات المنزلية">
+<title>شركة سكن للخدمات المنزلية</title>
+<style>
+ .n{font:700 59px Cairo,'Noto Sans Arabic',Tahoma,Arial,sans-serif;fill:#0B3B44}
+ .s{font:700 30px Cairo,'Noto Sans Arabic',Tahoma,Arial,sans-serif;fill:#C4502C}
+</style>
+<g transform="translate(20 25) scale(0.1465)">
+ <path fill="#0B3B44" fill-rule="evenodd" d="M278 872 L278 382 A234 234 0 0 1 746 382 L746 872 ZM418 872 L418 544 A94 94 0 0 1 606 544 L606 872 Z"/>
+</g>
+<text class="n" x="560" y="92" direction="rtl" text-anchor="end">شركة سكن</text>
+<text class="s" x="560" y="140" direction="rtl" text-anchor="end">للخدمات المنزلية</text>
+</svg>
