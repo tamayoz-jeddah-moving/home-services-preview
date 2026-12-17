@@ -11,11 +11,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Apply QA fixes
+      - name: Hero H1 and spacing
         run: |
-          grep -rl '٢٤' --include='*.html' . | xargs -r sed -i 's/٢٤/24/g' || true
-          sed -i 's/إلا بتأكد من سلامة الوصول إليها/إلا بعد التأكد من سلامة الوصول إليها/' yanbu/general-cleaning/houses/index.html || true
-          echo "--- changed files ---"
+          sed -i 's|<h1>خدمات منزلية متكاملة في ينبع</h1>|<h1>سكن للخدمات المنزلية المتكاملة</h1>|' index.html || true
+          sed -i 's|<h1>Complete home services in Yanbu</h1>|<h1>Sakan for complete home services</h1>|' en/index.html || true
+          sed -i 's|\.hero h1{font-size:2\.05rem;line-height:1\.5;margin-bottom:18px;text-wrap:balance}|.hero h1{font-size:2.05rem;line-height:1.55;margin:0 0 26px;text-wrap:balance}|' style.css || true
+          sed -i 's|\.hero h1{font-size:1\.72rem;line-height:1\.42;max-width:none}|.hero h1{font-size:1.72rem;line-height:1.55;margin:0 0 24px;max-width:none}|' style.css || true
+          echo "--- changed ---"
           git status --porcelain
       - name: Commit if changed and rebuild Pages
         env:
@@ -27,7 +29,7 @@ jobs:
           if git diff --cached --quiet; then
             echo "nothing to change"
           else
-            git commit -m "QA pass: western numerals, houses page grammar fix"
+            git commit -m "Home hero: new H1 wording, more space between heading and lead"
             git push
             gh api -X POST "repos/${{ github.repository }}/pages/builds" || true
           fi
