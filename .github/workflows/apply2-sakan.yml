@@ -1,0 +1,64 @@
+name: Apply article photos fix
+on: push
+permissions:
+  contents: write
+jobs:
+  apply:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Apply
+        run: |
+          git config user.name "content-pass"
+          git config user.email "actions@users.noreply.github.com"
+          python3 - <<'PY'
+          import base64, io, os, subprocess, tarfile
+          PAYLOAD = """H4sIAE4+I2sC/+3BAQ0AAADCoPdPbQ43oAAAAAAAAAAAAIA3A5reHScAKAAA"""
+          COMMIT_MSG = 'Article photos: cap in-article images at 340px'
+          import base64, io, os, subprocess, tarfile
+          def sh(*a):
+              print("+", " ".join(a)); subprocess.run(a, check=True)
+          def extract():
+              if not PAYLOAD.strip(): print("no payload"); return
+              tf = tarfile.open(fileobj=io.BytesIO(base64.b64decode(PAYLOAD)), mode="r:gz")
+              for m in tf.getmembers():
+                  if not m.isfile(): continue
+                  p = m.name.lstrip("./"); d = os.path.dirname(p)
+                  if d: os.makedirs(d, exist_ok=True)
+                  open(p,"wb").write(tf.extractfile(m).read()); print("wrote", p)
+          def edit(path, fn):
+              s = open(path, encoding="utf-8").read()
+              n = fn(s)
+              if n == s: print("nochange", path)
+              else:
+                  open(path,"w",encoding="utf-8").write(n); print("edited", path)
+          sh("git","pull","--rebase","--autostash","origin","main")
+          extract()
+
+          RULES = [
+           ("figure.ph img{width:100%;height:auto;max-height:460px", "figure.ph img{width:100%;height:auto;max-height:340px"),
+           (".art img.ill{width:100%;height:auto;display:block;border-radius:16px;border:1px solid var(--line);margin:18px 0}",
+            ".art img.ill{width:100%;height:auto;max-height:340px;object-fit:cover;object-position:center;display:block;border-radius:16px;border:1px solid var(--line);margin:18px 0}"
+            "\n.art img.ill[src$=\".png\"]{object-fit:contain;background:#F8F3E7}"
+            "\n.postcard img{max-height:240px;object-fit:cover;object-position:center}"),
+          ]
+          def css(s):
+              if "max-height:340px" in s and "postcard img{max-height" in s: return s
+              for a, b in RULES:
+                  assert a in s, a[:50]
+                  s = s.replace(a, b, 1)
+              return s
+          edit("style.css", css)
+
+          for f in ("deploy2.py", ".github/workflows/apply2-sakan.yml"):
+              if os.path.exists(f): os.remove(f)
+          sh("git","add","-A")
+          subprocess.run(["git","commit","-m",COMMIT_MSG])
+          try:
+              sh("git","push")
+          except subprocess.CalledProcessError:
+              sh("git","pull","--rebase","--autostash","origin","main"); sh("git","push")
+          PY
