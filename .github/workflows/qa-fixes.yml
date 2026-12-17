@@ -1,4 +1,4 @@
-name: QA fixes (sakan site)
+name: QA content trim (sakan site)
 on:
   push:
   workflow_dispatch:
@@ -11,12 +11,94 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Hero H1 and spacing
+      - name: Trim sections and unify naming
         run: |
-          sed -i 's|<h1>خدمات منزلية متكاملة في ينبع</h1>|<h1>سكن للخدمات المنزلية المتكاملة</h1>|' index.html || true
-          sed -i 's|<h1>Complete home services in Yanbu</h1>|<h1>Sakan for complete home services</h1>|' en/index.html || true
-          sed -i 's|\.hero h1{font-size:2\.05rem;line-height:1\.5;margin-bottom:18px;text-wrap:balance}|.hero h1{font-size:2.05rem;line-height:1.55;margin:0 0 26px;text-wrap:balance}|' style.css || true
-          sed -i 's|\.hero h1{font-size:1\.72rem;line-height:1\.42;max-width:none}|.hero h1{font-size:1.72rem;line-height:1.55;margin:0 0 24px;max-width:none}|' style.css || true
+          python3 - <<'PYCODE'
+          import re, pathlib
+
+          def h2s(block):
+              return [re.sub(r'<[^>]+>', '', x).strip() for x in re.findall(r'<h2[^>]*>(.*?)</h2>', block, re.S)]
+
+          def sections(s):
+              res, depth, start = [], 0, None
+              for m in re.finditer(r'<section\b|</section>', s):
+                  if m.group(0) == '<section':
+                      if depth == 0:
+                          start = m.start()
+                      depth += 1
+                  else:
+                      depth -= 1
+                      if depth == 0:
+                          res.append((start, m.end()))
+              return res
+
+          def strip_close(blk):
+              b = blk.rstrip()
+              if b.endswith('</section>'):
+                  return b[:-len('</section>')], '</section>'
+              return b, ''
+
+          def filter_blocks(blk, drop):
+              body, close = strip_close(blk)
+              parts = re.split(r'(?=<h2)', body)
+              out = [parts[0]]
+              for c in parts[1:]:
+                  t = h2s(c)
+                  if t and t[0] in drop:
+                      continue
+                  out.append(c)
+              return ''.join(out) + close
+
+          def keep_blocks(blk, keep):
+              body, close = strip_close(blk)
+              parts = re.split(r'(?=<h2)', body)
+              out = [parts[0]]
+              for c in parts[1:]:
+                  t = h2s(c)
+                  if t and t[0] in keep:
+                      out.append(c)
+              return ''.join(out) + close
+
+          p = pathlib.Path('index.html')
+          s = p.read_text(encoding='utf-8')
+          pieces, prev = [], 0
+          for a, b in sections(s):
+              blk = s[a:b]
+              hs = h2s(blk)
+              pieces.append(s[prev:a])
+              if len(hs) == 1 and hs[0] == 'خبرة وفريق وأدوات':
+                  pass
+              elif hs and hs[0] == 'من نحن وماذا نقدم':
+                  pieces.append(filter_blocks(blk, {'من نحن وماذا نقدم', 'كيف نعمل', 'قبل أن تطلب'}))
+              elif hs and hs[0] == 'كيف نختار ما نقدمه':
+                  pieces.append(keep_blocks(blk, {'ما الذي يحدد سعر التنظيف'}))
+              else:
+                  pieces.append(blk)
+              prev = b
+          pieces.append(s[prev:])
+          p.write_text(''.join(pieces), encoding='utf-8')
+          print('home sections:', len(sections(p.read_text(encoding='utf-8'))))
+
+          def drop_blocks(path, drop):
+              q = pathlib.Path(path)
+              t = q.read_text(encoding='utf-8')
+              parts = re.split(r'(?=<h2)', t)
+              out = [parts[0]]
+              for c in parts[1:]:
+                  hs = h2s(c)
+                  if hs and hs[0] in drop:
+                      continue
+                  out.append(c)
+              q.write_text(''.join(out), encoding='utf-8')
+
+          drop_blocks('yanbu/general-cleaning/houses/index.html', {'البيوت ذات الحوش والأسطح', 'الميزانية والأولويات في بيت كبير'})
+          drop_blocks('yanbu/tank-cleaning/index.html', {'الأرضي والعلوي', 'ما الذي يتراكم في الخزان', 'علامات تدل على مشكلة'})
+
+          for f in pathlib.Path('.').rglob('*.html'):
+              t = f.read_text(encoding='utf-8')
+              if 'شركة نظافة بينبع' in t:
+                  f.write_text(t.replace('شركة نظافة بينبع', 'شركة تنظيف بينبع'), encoding='utf-8')
+          PYCODE
           echo "--- changed ---"
           git status --porcelain
       - name: Commit if changed and rebuild Pages
@@ -29,7 +111,7 @@ jobs:
           if git diff --cached --quiet; then
             echo "nothing to change"
           else
-            git commit -m "Home hero: new H1 wording, more space between heading and lead"
+            git commit -m "Home: trim to 12 sections; houses and tank: drop duplicated sections; unify naming to tanzeef"
             git push
             gh api -X POST "repos/${{ github.repository }}/pages/builds" || true
           fi
