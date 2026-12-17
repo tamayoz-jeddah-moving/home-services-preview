@@ -118,7 +118,7 @@ section.art{max-width:900px;background:#fff;border:1px solid var(--line);border-
 .art h2::after{width:40px;height:3px}
 .art p{margin:0 0 14px;text-align:start;line-height:1.95;color:#1B3A40}
 figure.ph{margin:0 0 26px}
-figure.ph img{width:100%;height:auto;max-height:460px;object-fit:cover;border-radius:18px;display:block;box-shadow:var(--shadow-md)}
+figure.ph img{width:100%;height:auto;max-height:340px;object-fit:cover;border-radius:18px;display:block;box-shadow:var(--shadow-md)}
 
 /* ---- page head (inner pages) ---- */
 .phead{position:relative;color:#fff;padding:clamp(30px,5vw,56px) 0 clamp(34px,5vw,60px);
@@ -334,7 +334,9 @@ body.mn-lock{overflow:hidden}
 /* ===== article helpers (2026-12-16) ===== */
 .artgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:20px 0}
 .artgrid img{width:100%;height:auto;display:block;border-radius:16px}
-.art img.ill{width:100%;height:auto;display:block;border-radius:16px;border:1px solid var(--line);margin:18px 0}
+.art img.ill{width:100%;height:auto;max-height:340px;object-fit:cover;object-position:center;display:block;border-radius:16px;border:1px solid var(--line);margin:18px 0}
+.art img.ill[src$=".png"]{object-fit:contain;background:#F8F3E7}
+.postcard img{max-height:240px;object-fit:cover;object-position:center}
 .art .meta{font-size:.85rem;color:var(--muted);margin:-6px 0 18px}
 .art h2+.meta{margin-top:-8px}
 .art a{color:var(--teal);font-weight:700;line-height:inherit;vertical-align:baseline}
