@@ -1,0 +1,48 @@
+name: Header mark v2
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  mark:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Patch header mark and CSS
+        run: |
+          python3 - <<'PYCODE'
+          import re, glob
+          NEW = '<span class="lg" style="background:#F8F3E7;border:1px solid rgba(11,59,68,.12)"><svg width="40" height="40" viewBox="278 148 468 724" aria-hidden="true" focusable="false"><path fill="#0B3B44" fill-rule="evenodd" d="M278 872 L278 382 A234 234 0 0 1 746 382 L746 872 ZM418 872 L418 544 A94 94 0 0 1 606 544 L606 872 Z"/></svg></span>'
+          pat = re.compile(r'<span class="lg">.*?</svg></span>', re.S)
+          files = sorted(glob.glob("**/index.html", recursive=True))
+          n = 0
+          for f in files:
+              s = open(f, encoding="utf-8").read()
+              s2, k = pat.subn(NEW, s)
+              if k:
+                  open(f, "w", encoding="utf-8").write(s2)
+                  n += k
+          print("pages", len(files), "patched", n)
+          CSS = """/* brand mark v2: teal arch on cream plate, arch fills its tile */
+          .bar .brand .lg{background:#F8F3E7!important;border:1px solid rgba(11,59,68,.12)!important;border-radius:9px!important;padding:3px!important;box-sizing:border-box!important;width:32px!important;height:32px!important;flex:0 0 32px!important;display:grid!important;place-items:center!important}
+          .bar .brand .lg svg{width:26px!important;height:26px!important;display:block!important}
+          .bar .brand .lg svg path{fill:#0B3B44!important}
+          @media (min-width:401px){.bar .brand .lg{width:36px!important;height:36px!important;flex:0 0 36px!important;border-radius:10px!important}.bar .brand .lg svg{width:30px!important;height:30px!important}}
+          """
+          css = open("style.css", encoding="utf-8").read()
+          if "brand mark v2" not in css:
+              open("style.css", "a", encoding="utf-8").write("\n" + CSS + "\n")
+          assert len(files) == 38 and n == 38, "COUNT MISMATCH"
+          print("OK")
+          PYCODE
+      - name: Commit and remove this workflow
+        run: |
+          git config user.name "brand-rollout"
+          git config user.email "actions@users.noreply.github.com"
+          git rm -q .github/workflows/logo2.yml || true
+          git add -A
+          if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
+          git commit -m "Header mark: teal arch on cream plate, arch fills its tile"
+          git push
