@@ -117,6 +117,7 @@
 
     box = document.createElement('div');
     box.className = 'sr-box';
+    box.id = 'sr-dialog';
     box.setAttribute('role', 'dialog');
     box.setAttribute('aria-modal', 'true');
     box.setAttribute('aria-label', T.open);
