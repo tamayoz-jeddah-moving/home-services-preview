@@ -1,0 +1,40 @@
+name: Fix English article schema
+on: push
+permissions:
+  contents: write
+jobs:
+  apply:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply
+        run: |
+          set -euo pipefail
+          git config user.name "content-pass"
+          git config user.email "actions@users.noreply.github.com"
+          python3 - <<'PY2'
+          import os
+
+          for slug in ('tank-care-between-washes', 'cleaning-after-renovation'):
+              p = 'en/articles/%s/index.html' % slug
+              s = open(p, encoding='utf-8').read()
+              old = '"mainEntityOfPage":{"@type":"WebPage","@id":"https://sakanservice.com/articles/%s/"}' % slug
+              new = '"mainEntityOfPage":{"@type":"WebPage","@id":"https://sakanservice.com/en/articles/%s/"}' % slug
+              assert s.count(old) == 1, (p, s.count(old))
+              with open(p, 'w', encoding='utf-8') as fh:
+                  fh.write(s.replace(old, new))
+              print('patched', p)
+
+          wf = '.github/workflows/fix-en-schema.yml'
+          if os.path.exists(wf):
+              os.remove(wf)
+              print('removed', wf)
+          PY2
+          git add -A
+          git commit -m "English article schema: point mainEntityOfPage at the English page"
+          for i in 1 2 3 4; do
+            git pull --rebase --autostash origin main
+            if git push origin HEAD:main; then break; fi
+            sleep 8
+          done
