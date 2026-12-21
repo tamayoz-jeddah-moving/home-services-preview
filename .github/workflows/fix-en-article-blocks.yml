@@ -1,0 +1,74 @@
+name: Fix English article service blocks
+on: push
+permissions:
+  contents: write
+jobs:
+  apply:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply
+        run: |
+          set -euo pipefail
+          git config user.name "content-pass"
+          git config user.email "actions@users.noreply.github.com"
+          python3 - <<'PY2'
+          import os
+
+          OLD_COVERS = ('<section class="alt"><div class="wrap"><h2>What the service covers</h2><ul class="chk">'
+                        '<li>Draining the tank and removing the sediment</li>'
+                        '<li>Washing the walls, the floor and the outlet</li>'
+                        '<li>Rinsing until the water runs clear</li>'
+                        '<li>Sterilising when it is needed, then a final rinse</li></ul></div></section>')
+          OLD_STEPS = ('<section><h2>How we work</h2><ol class="steps">'
+                       '<li><span>Check the five signs and note which one you have.</span></li>'
+                       '<li><span>Send a photo of the tank and the cover.</span></li>'
+                       '<li><span>Agree the price, the date and the hours the water will be off.</span></li>'
+                       '<li><span>Wash, rinse, sterilise if needed, refill and flush the pipes.</span></li></ol></section>')
+
+          SOFA_COVERS = ('<section class="alt"><div class="wrap"><h2>What the service covers</h2><ul class="chk">'
+                         '<li>Sofas, corner sets and majlis seating</li>'
+                         '<li>Seat and back cushions, and loose covers that come off</li>'
+                         '<li>The fabric checked against its label or tested on a hidden area</li>'
+                         '<li>Steam cleaning with extraction, then drying in place</li></ul></div></section>')
+          SOFA_STEPS = ('<section><h2>How we work</h2><ol class="steps">'
+                        '<li><span>You tell us what the sofa is and what has been spilled on it.</span></li>'
+                        '<li><span>You send a photo of the sofa, the cushions and the label.</span></li>'
+                        '<li><span>We test the fabric, then agree the price by the piece and the date.</span></li>'
+                        '<li><span>We clean panel by panel and leave the set to dry in place.</span></li></ol></section>')
+
+          CARPET_COVERS = ('<section class="alt"><div class="wrap"><h2>What the service covers</h2><ul class="chk">'
+                           '<li>Rugs and carpets of most materials</li>'
+                           '<li>Prayer rugs, majlis rugs and large carpets</li>'
+                           '<li>Fringes and edges, worked by hand where needed</li>'
+                           '<li>Steam cleaning with extraction, then drying flat and lifted</li></ul></div></section>')
+          CARPET_STEPS = ('<section><h2>How we work</h2><ol class="steps">'
+                          '<li><span>You tell us the size, the material and what the stain is.</span></li>'
+                          '<li><span>You send a photo of the stain and of the edge or backing.</span></li>'
+                          '<li><span>We test colour fastness on a hidden area and agree the price and drying time.</span></li>'
+                          '<li><span>We clean, check the stain with you, then dry the carpet flat and lifted.</span></li></ol></section>')
+
+          for path, covers, steps in (
+                  ('en/articles/sofa-care-between-washes/index.html', SOFA_COVERS, SOFA_STEPS),
+                  ('en/articles/carpet-stain-removal/index.html', CARPET_COVERS, CARPET_STEPS)):
+              s = open(path, encoding='utf-8').read()
+              assert s.count(OLD_COVERS) == 1, (path, 'covers', s.count(OLD_COVERS))
+              assert s.count(OLD_STEPS) == 1, (path, 'steps', s.count(OLD_STEPS))
+              s = s.replace(OLD_COVERS, covers).replace(OLD_STEPS, steps)
+              with open(path, 'w', encoding='utf-8') as fh:
+                  fh.write(s)
+              print('fixed', path)
+
+          wf = '.github/workflows/fix-en-article-blocks.yml'
+          if os.path.exists(wf):
+              os.remove(wf)
+              print('removed', wf)
+          PY2
+          git add -A
+          git commit -m "English articles: topic-appropriate service and process blocks for sofa and carpet"
+          for i in 1 2 3 4; do
+            git pull --rebase --autostash origin main
+            if git push origin HEAD:main; then break; fi
+            sleep 8
+          done
