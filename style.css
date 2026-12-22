@@ -460,4 +460,5 @@ header .bar{padding-left:max(12px,env(safe-area-inset-left));padding-right:max(1
 .bar .brand .lg svg{width:26px!important;height:26px!important;display:block!important}
 .bar .brand .lg svg path{fill:#0B3B44!important}
 @media (min-width:401px){.bar .brand .lg{width:36px!important;height:36px!important;flex:0 0 36px!important;border-radius:10px!important}.bar .brand .lg svg{width:30px!important;height:30px!important}}
-
+/* Keep hero content clear of the viewport edge on every screen size. */
+.hero{padding-inline:clamp(20px,4vw,64px)}
