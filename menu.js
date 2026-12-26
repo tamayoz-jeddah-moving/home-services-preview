@@ -5,6 +5,21 @@
    the city opens that city's services, so a new city is one more entry. */
 (function () {
   var P = '';
+  /* The drawer's city-level look ships with this file, so a cached style.css
+     can never pair old rules with the new markup. */
+  var CSS = '.mn-lbl{padding:13px 18px;font-size:1rem;font-weight:700;color:#08252B;border-bottom:1px solid rgba(6,47,56,.08)}'
+    + '.mn-lbl:hover{background:rgba(6,47,56,.05)}'
+    + '.mn-lbl:focus-visible{outline:2px solid #0E6E72;outline-offset:-2px;background:transparent}'
+    + '.mn-chev{font-size:.9em;opacity:.85}'
+    + '.mn-sub .mn-lbl{padding-inline-start:34px;padding-block:12px;font-size:.95rem;font-weight:700;color:#0E6E72;border-bottom:1px solid rgba(6,47,56,.06)}'
+    + '.mn-sub .mn-lbl:hover{background:rgba(14,110,114,.08)}'
+    + '.mn-sub .mn-sub a{padding-inline-start:50px;font-size:.92rem}';
+  if (!document.getElementById('mn-style')) {
+    var st = document.createElement('style');
+    st.id = 'mn-style';
+    st.appendChild(document.createTextNode(CSS));
+    document.head.appendChild(st);
+  }
   var EN = (document.documentElement.lang || '').slice(0, 2) === 'en';
   var EN_ITEMS = [
     { t: 'link', h: P + '/en/', label: 'Home' },
