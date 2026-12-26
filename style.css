@@ -117,7 +117,7 @@ section.art{max-width:900px;background:#fff;border:1px solid var(--line);border-
 .art h2:first-child{margin-top:0}
 .art h2::after{width:40px;height:3px}
 .art p{margin:0 0 14px;text-align:start;line-height:1.95;color:#1B3A40}
-figure.ph{margin:0 0 26px}
+figure.ph.work-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}figure.ph.work-gallery img{width:100%;height:320px;max-height:none;object-fit:contain;border-radius:18px;display:block;background:#f5f7f5;box-shadow:var(--shadow-md)}@media(max-width:600px){figure.ph.work-gallery{grid-template-columns:1fr}}figure.ph{margin:0 0 26px}
 figure.ph img{width:100%;height:auto;max-height:340px;object-fit:cover;border-radius:18px;display:block;box-shadow:var(--shadow-md)}
 
 /* ---- page head (inner pages) ---- */
