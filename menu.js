@@ -35,7 +35,7 @@
     { t: 'link', h: P + '/en/works/', label: 'Our work' },
     { t: 'link', h: P + '/en/articles/', label: 'Articles' },
     { t: 'link', h: P + '/en/about/', label: 'About us' },
-    { t: 'link', h: P + '/contact/', label: 'Contact us' },
+    { t: 'link', h: P + '/en/contact/', label: 'Contact us' },
     { t: 'link', h: P + '/en/expectations/', label: 'What the service includes' },
     { t: 'link', h: P + '/en/privacy/', label: 'Privacy policy' }
   ];
@@ -53,6 +53,7 @@
         { t: 'link', h: P + '/yanbu/mattress-cleaning/', label: 'تنظيف المراتب' },
         { t: 'link', h: P + '/yanbu/curtain-cleaning/', label: 'تنظيف الستائر' },
         { t: 'link', h: P + '/yanbu/mould-removal/', label: 'إزالة العفن' },
+        { t: 'link', h: P + '/yanbu/insulation/', label: 'عزل الأسطح والخزانات' },
         { t: 'link', h: P + '/yanbu/water-testing/', label: 'اختبار جودة المياه' }
       ] },
       { t: 'grp', label: 'حائل', items: [
@@ -65,6 +66,7 @@
         { t: 'link', h: P + '/hail/mattress-cleaning/', label: 'تنظيف المراتب' },
         { t: 'link', h: P + '/hail/curtain-cleaning/', label: 'تنظيف الستائر' },
         { t: 'link', h: P + '/hail/mould-removal/', label: 'إزالة العفن' },
+        { t: 'link', h: P + '/hail/insulation/', label: 'عزل الأسطح والخزانات' },
         { t: 'link', h: P + '/hail/water-testing/', label: 'اختبار جودة المياه' }
       ] },
       { t: 'grp', label: 'رابغ', items: [
@@ -77,6 +79,7 @@
         { t: 'link', h: P + '/rabigh/mattress-cleaning/', label: 'تنظيف المراتب' },
         { t: 'link', h: P + '/rabigh/curtain-cleaning/', label: 'تنظيف الستائر' },
         { t: 'link', h: P + '/rabigh/mould-removal/', label: 'إزالة العفن' },
+        { t: 'link', h: P + '/rabigh/insulation/', label: 'عزل الأسطح والخزانات' },
         { t: 'link', h: P + '/rabigh/water-testing/', label: 'اختبار جودة المياه' }
       ] }
     ] },
@@ -351,7 +354,10 @@
         ['/yanbu/pest-control/bedbugs/', 'مكافحة البق'],
         ['/yanbu/pest-control/rodents/', 'مكافحة الفئران والقوارض'],
         ['/yanbu/pest-control/termites/', 'مكافحة النمل الأبيض'],
-        ['/yanbu/pest-control/spraying/', 'رش المبيدات']] }
+        ['/yanbu/pest-control/spraying/', 'رش المبيدات']] },
+      { h: '/yanbu/insulation/', t: 'شركة عزل', items: [
+        ['/yanbu/insulation/tanks/', 'عزل خزانات المياه'],
+        ['/yanbu/insulation/roofs/', 'عزل الأسطح']] }
     ];
     for (var gi = 0; gi < groups.length; gi++) {
       var g = groups[gi];
@@ -417,7 +423,7 @@
       if (!ul || ul.querySelector('a[href$="/contact/"]')) return;
       var li = document.createElement('li');
       var a = document.createElement('a');
-      a.href = P + '/contact/';
+      a.href = P + (EN ? '/en/contact/' : '/contact/');
       a.textContent = EN ? 'Contact us' : 'اتصل بنا';
       li.appendChild(a);
       var first = ul.firstElementChild;
