@@ -56,6 +56,13 @@
         { t: 'link', h: P + '/hail/tank-cleaning/', label: 'خدمة تنظيف خزانات' },
         { t: 'link', h: P + '/hail/pest-control/', label: 'مكافحة حشرات' },
         { t: 'link', h: P + '/hail/pool-cleaning/', label: 'تنظيف مسابح' }
+      ] },
+      { t: 'grp', label: 'رابغ', items: [
+        { t: 'link', h: P + '/rabigh/general-cleaning/', label: 'خدمة تنظيف' },
+        { t: 'link', h: P + '/rabigh/steam-cleaning/', label: 'خدمة تنظيف بالبخار' },
+        { t: 'link', h: P + '/rabigh/tank-cleaning/', label: 'خدمة تنظيف خزانات' },
+        { t: 'link', h: P + '/rabigh/pest-control/', label: 'مكافحة حشرات' },
+        { t: 'link', h: P + '/rabigh/pool-cleaning/', label: 'تنظيف مسابح' }
       ] }
     ] },
     { t: 'hr' },
