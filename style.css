@@ -264,7 +264,7 @@ section.loc{max-width:none;background:linear-gradient(180deg,#FCF8F0,#F7F0E4);bo
 /* keep headings clear of the sticky header and the floating bar */
 section,h2,h3,.loc,.band,footer{scroll-margin-top:104px}
 @media(max-width:900px){
-body{padding-bottom:calc(112px + env(safe-area-inset-bottom))}
+body{padding-bottom:calc(136px + env(safe-area-inset-bottom))}
 section{padding-bottom:clamp(34px,6vw,80px)}
 }
 
@@ -489,3 +489,63 @@ footer.sakan-home-footer{background:linear-gradient(150deg,#092e35,#0b2227);colo
 .sakan-home-footer .sakan-footer-all{margin:22px 0;padding:0;border:1px solid #ffffff36;border-radius:12px;background:#ffffff0b;box-shadow:none}.sakan-home-footer .sakan-footer-all summary,.sakan-home-footer .sakan-footer-all[open] summary{cursor:pointer;font-weight:800;color:#fff;background:transparent}.sakan-footer-all .fgrid{margin:0;padding:3px 18px 15px}.sakan-footer-all .fgrid p{padding:0}
 .sakan-footer-fine{margin:20px 0 0;color:#c9dee1;font-size:.84rem}
 @media(min-width:700px){.sakan-footer-contact address{display:flex;flex-wrap:wrap;column-gap:30px}}
+
+/* ===== home page: hero request form, numbers strip, service families, city block ===== */
+.hero-split{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(300px,.88fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero-copy,.hero-form{min-width:0}
+.home-hero::after{display:none}
+.hero-form{background:rgba(255,253,248,.97);color:var(--ink);border-radius:18px;padding:18px 18px 16px;border:1px solid rgba(255,255,255,.55);box-shadow:0 30px 70px -34px rgba(0,0,0,.8)}
+.hero-form .hf-title{margin:0 0 12px;font-weight:800;font-size:1.02rem;line-height:1.5;color:var(--petrol)}
+.hf-grid{display:grid;gap:10px}
+.hf-field{min-width:0}
+.hf-field label{display:block;font-size:.82rem;font-weight:800;color:var(--teal);margin:0 0 3px}
+.hero-form input,.hero-form select{width:100%;padding:10px 12px;border:1px solid rgba(6,47,56,.18);border-radius:11px;font:inherit;font-size:.96rem;line-height:1.5;background:#fff;color:var(--ink)}
+.hero-form input::placeholder{color:#8FA6A9;opacity:1}
+.hero-form input:focus,.hero-form select:focus{outline:2px solid var(--aqua);outline-offset:1px;border-color:var(--aqua)}
+.hf-submit{margin-top:12px;width:100%;display:flex;align-items:center;justify-content:center;gap:8px;background:#1FBF63;color:#04240F;border:0;border-radius:12px;padding:13px 14px;font:inherit;font-weight:800;font-size:1rem;cursor:pointer;box-shadow:0 16px 30px -18px rgba(31,191,99,.95)}
+.hf-submit:active{transform:translateY(1px)}
+.hero-form .hf-note{margin:8px 0 0;font-size:.76rem;line-height:1.65;color:var(--muted);max-width:none}
+@media(max-width:900px){.hero-split{grid-template-columns:1fr;gap:22px}.hero-form{padding:16px 16px 14px}}
+
+.home-stats{background:var(--petrol-2);color:#EAF6F6;border-top:1px solid rgba(255,255,255,.10);border-bottom:1px solid rgba(6,47,56,.16)}
+.home-stats ul{list-style:none;margin:0 auto;padding:18px clamp(20px,4vw,32px);max-width:var(--wrap);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;text-align:center}
+.home-stats li{min-width:0;display:flex;flex-direction:column;justify-content:center;gap:2px}
+.home-stats b{display:block;font-size:clamp(1.1rem,1.9vw,1.45rem);font-weight:900;color:#fff;line-height:1.35}
+.home-stats span{font-size:.84rem;line-height:1.5;color:#C6E2E3}
+@media(max-width:700px){.home-stats ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 10px;padding:16px 18px}.home-stats b{font-size:1.05rem}}
+
+.svc-families{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:22px}
+.svc-family{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;min-width:0}
+.svc-family figure,.svc-family .sf-icon{margin:0;height:clamp(150px,16vw,190px)}
+.svc-family figure img{width:100%;height:100%;object-fit:cover;display:block}
+.svc-family .sf-icon{display:grid;place-items:center;background:linear-gradient(150deg,#E7F6F4,#D3EEEC)}
+.svc-family .sf-icon svg{width:64px;height:64px}
+.sf-body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:9px;flex:1}
+.svc-family h3{margin:0;font-size:1.06rem;line-height:1.5;color:var(--ink);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.svc-family h3 a{color:inherit;text-decoration:none}
+.svc-family h3 a:hover{text-decoration:underline;text-underline-offset:3px}
+.svc-count{font-size:.76rem;font-weight:800;color:var(--teal);background:rgba(13,92,99,.09);border-radius:999px;padding:2px 10px;line-height:1.6;white-space:nowrap}
+.svc-family p{margin:0;font-size:.93rem;line-height:1.8;color:var(--body)}
+.svc-links{list-style:none;margin:2px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 16px}
+.svc-links a{color:var(--teal);font-weight:700;font-size:.93rem;text-decoration:underline;text-underline-offset:3px;line-height:1.7}
+.svc-links a:hover{color:var(--coral-2)}
+@media(max-width:860px){.svc-families{grid-template-columns:1fr}}
+@media(max-width:560px){.svc-links{grid-template-columns:1fr}}
+
+.city-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px;align-items:stretch}
+.city-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px 14px;display:flex;flex-direction:column;box-shadow:var(--shadow-sm);min-width:0}
+.city-card h4{margin:0 0 8px;font-size:1.04rem;color:var(--ink)}
+.city-card ul{list-style:none;margin:0;padding:0;display:grid;gap:5px}
+.city-card li a{color:var(--teal);font-weight:700;font-size:.94rem;text-decoration:underline;text-underline-offset:3px;line-height:1.75}
+.city-card .cc-all{margin-top:auto;padding-top:10px;font-size:.9rem;font-weight:800;color:var(--coral-2);text-decoration:none}
+.city-card .cc-all:hover{text-decoration:underline}
+@media(max-width:640px){.city-cards{grid-template-columns:1fr}}
+
+/* ===== header nav: the bar has been white since header v3, so the old light link colour is unreadable ===== */
+header nav a{color:#0E5C63}
+header nav a:hover{background:rgba(6,47,56,.06);color:var(--petrol)}
+header nav a.on{background:var(--sand);color:var(--petrol)}
+
+/* ===== English pages are LTR: the hero copy should not inherit the RTL right alignment ===== */
+html[dir="ltr"] .hero{text-align:left}
+html[dir="ltr"] .hero-form .hf-title,html[dir="ltr"] .hf-field label{text-align:left}
