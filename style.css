@@ -470,3 +470,22 @@ header .bar{padding-left:max(12px,env(safe-area-inset-left));padding-right:max(1
 .yb-l a{display:block;background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:.93rem;font-weight:700;color:var(--teal);text-decoration:none;box-shadow:var(--shadow-sm);transition:border-color .18s,background .18s,color .18s}
 .yb-l a:hover,.yb-l a:focus-visible{border-color:var(--aqua);background:#F2FBFA;color:var(--petrol)}
 @media(max-width:600px){.yb{margin-top:26px;padding-top:22px}.yb-l{gap:8px}.yb-l a{font-size:.88rem;padding:7px 13px}}
+
+/* ---- Sakan home footer block (shared by every page and article) ---- */
+footer.sakan-home-footer{background:linear-gradient(150deg,#092e35,#0b2227);color:#e4f1f1;padding:0}
+.sakan-home-footer>.wrap{padding:clamp(36px,6vw,68px) clamp(22px,4vw,36px);max-width:var(--wrap)}
+.sakan-home-footer a{color:#e4f1f1}.sakan-home-footer a:hover,.sakan-home-footer a:focus-visible{color:#fff;text-decoration:underline}
+.sakan-footer-brand{text-align:center;max-width:580px;margin:0 auto 30px}
+.sakan-footer-brand img{display:block;margin:0 auto 10px;width:52px;height:52px;object-fit:contain;background:#fff;border-radius:13px;padding:4px;box-sizing:border-box}
+.sakan-footer-brand strong{display:block;color:white;font-size:1.22rem}.sakan-footer-brand p{margin:8px auto 0;color:#c9dee1;line-height:1.75}
+.sakan-footer-social{display:flex;justify-content:center;flex-wrap:wrap;gap:10px 12px;margin:17px 0 0;padding:0;list-style:none}
+.sakan-footer-social a{display:flex;max-width:84px;min-width:63px;flex-direction:column;align-items:center;gap:6px;font-size:.73rem;line-height:1.45;text-decoration:none}
+.sakan-footer-social span.icon{display:grid;place-items:center;width:43px;height:43px;border-radius:50%;background:var(--social-color);color:#fff}
+.sakan-home-footer svg{width:20px;height:20px;flex:none;vertical-align:middle}
+.sakan-footer-columns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 32px;border-block:1px solid #ffffff26;padding:24px 0}
+.sakan-footer-columns h2,.sakan-footer-contact h2{font-size:1.06rem;color:#fff;margin:0 0 12px;padding:0}.sakan-footer-columns h2::after,.sakan-footer-contact h2::after{display:none}
+.sakan-footer-columns ul{list-style:none;margin:0;padding:0}.sakan-footer-columns li{margin:0 0 8px;font-weight:600;font-size:.9rem}.sakan-footer-columns a,.sakan-footer-contact a{display:inline;text-underline-offset:3px}
+.sakan-footer-contact{margin:24px 0 0}.sakan-footer-contact address{font-style:normal;display:grid;gap:11px;color:#d4e4e6}.sakan-footer-contact address span{display:flex;gap:9px;align-items:center}.sakan-footer-contact svg{color:#91d9d4}
+.sakan-home-footer .sakan-footer-all{margin:22px 0;padding:0;border:1px solid #ffffff36;border-radius:12px;background:#ffffff0b;box-shadow:none}.sakan-home-footer .sakan-footer-all summary,.sakan-home-footer .sakan-footer-all[open] summary{cursor:pointer;font-weight:800;color:#fff;background:transparent}.sakan-footer-all .fgrid{margin:0;padding:3px 18px 15px}.sakan-footer-all .fgrid p{padding:0}
+.sakan-footer-fine{margin:20px 0 0;color:#c9dee1;font-size:.84rem}
+@media(min-width:700px){.sakan-footer-contact address{display:flex;flex-wrap:wrap;column-gap:30px}}
