@@ -35,7 +35,7 @@
     { t: 'link', h: P + '/en/works/', label: 'Our work' },
     { t: 'link', h: P + '/en/articles/', label: 'Articles' },
     { t: 'link', h: P + '/en/about/', label: 'About us' },
-    { t: 'link', h: P + '/en/#contact', label: 'Contact us' },
+    { t: 'link', h: P + '/contact/', label: 'Contact us' },
     { t: 'link', h: P + '/en/privacy/', label: 'Privacy policy' }
   ];
   var ITEMS = EN ? EN_ITEMS : [
@@ -46,20 +46,22 @@
         { t: 'link', h: P + '/yanbu/general-cleaning/', label: 'خدمة تنظيف' },
         { t: 'link', h: P + '/yanbu/steam-cleaning/', label: 'خدمة تنظيف بالبخار' },
         { t: 'link', h: P + '/yanbu/tank-cleaning/', label: 'خدمة تنظيف خزانات' },
-        { t: 'link', h: P + '/yanbu/pest-control/', label: 'مكافحة حشرات' }
+        { t: 'link', h: P + '/yanbu/pest-control/', label: 'مكافحة حشرات' },
+        { t: 'link', h: P + '/yanbu/pool-cleaning/', label: 'تنظيف مسابح' }
       ] },
       { t: 'grp', label: 'حائل', items: [
         { t: 'link', h: P + '/hail/general-cleaning/', label: 'خدمة تنظيف' },
         { t: 'link', h: P + '/hail/steam-cleaning/', label: 'خدمة تنظيف بالبخار' },
         { t: 'link', h: P + '/hail/tank-cleaning/', label: 'خدمة تنظيف خزانات' },
-        { t: 'link', h: P + '/hail/pest-control/', label: 'مكافحة حشرات' }
+        { t: 'link', h: P + '/hail/pest-control/', label: 'مكافحة حشرات' },
+        { t: 'link', h: P + '/hail/pool-cleaning/', label: 'تنظيف مسابح' }
       ] }
     ] },
     { t: 'hr' },
     { t: 'link', h: P + '/works/', label: 'أعمالنا' },
     { t: 'link', h: P + '/articles/', label: 'المقالات' },
     { t: 'link', h: P + '/about/', label: 'من نحن' },
-    { t: 'link', h: P + '/#contact', label: 'اتصل بنا' },
+    { t: 'link', h: P + '/contact/', label: 'اتصل بنا' },
     { t: 'link', h: P + '/privacy/', label: 'سياسة الخصوصية' }
   ];
 
@@ -245,4 +247,156 @@
       else if (!e.shiftKey && document.activeElement === lastEl) { e.preventDefault(); first.focus(); }
     }
   });
+
+  /* ---- header services dropdown (desktop) ---- */
+  var HDMCSS = '.hdm{position:relative;order:2}'
+    + '.hdm-btn{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid rgba(6,47,56,.16);border-radius:11px;padding:8px 14px;font:inherit;font-size:.93rem;font-weight:800;color:#0E5C63;cursor:pointer}'
+    + '.hdm-btn:hover,.hdm-btn[aria-expanded="true"]{background:#F1F6F6}'
+    + '.hdm-btn span{font-size:.8em}'
+    + '.hdm-p{position:absolute;top:calc(100% + 10px);inset-inline-start:0;z-index:60;background:#fff;border:1px solid rgba(6,47,56,.12);border-radius:16px;box-shadow:0 26px 54px -26px rgba(6,47,56,.55);padding:16px;width:min(760px,calc(100vw - 48px))}'
+    + '.hdm-in{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 20px}'
+    + '.hdm-col{display:flex;flex-direction:column;gap:5px;min-width:0}'
+    + '.hdm-h{font-weight:800;color:#08252B;text-decoration:none;font-size:.95rem;border-bottom:1px solid rgba(6,47,56,.10);padding-bottom:6px;margin-bottom:4px}'
+    + '.hdm-h:hover{text-decoration:underline}'
+    + '.hdm-col a{color:#0E6E72;text-decoration:none;font-size:.88rem;line-height:1.65}'
+    + '.hdm-col a:hover{text-decoration:underline}'
+    + '.hdm-cities{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:16px;border-top:1px solid rgba(6,47,56,.10);padding-top:12px;margin-top:2px}'
+    + '.hdm-cities a{font-weight:800;color:#C9502A;text-decoration:none;font-size:.9rem}'
+    + '.hdm-cities a:hover{text-decoration:underline}'
+    + '@media(max-width:900px){.hdm{display:none}}';
+  if (!document.getElementById('hdm-style')) {
+    var hs = document.createElement('style');
+    hs.id = 'hdm-style';
+    hs.appendChild(document.createTextNode(HDMCSS));
+    document.head.appendChild(hs);
+  }
+  (function buildDropdown() {
+    var bar = document.querySelector('header .bar');
+    if (!bar || document.getElementById('hdm')) return;
+    var ref = bar.querySelector('nav');
+    var box = document.createElement('div');
+    box.className = 'hdm';
+    box.id = 'hdm';
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'hdm-btn';
+    b.setAttribute('aria-expanded', 'false');
+    b.setAttribute('aria-controls', 'hdm-p');
+    b.appendChild(document.createTextNode(EN ? 'Services ' : 'خدماتنا '));
+    var chev = document.createElement('span');
+    chev.setAttribute('aria-hidden', 'true');
+    chev.innerHTML = '&#9662;';
+    b.appendChild(chev);
+    var panel = document.createElement('div');
+    panel.className = 'hdm-p';
+    panel.id = 'hdm-p';
+    panel.hidden = true;
+    var inner = document.createElement('div');
+    inner.className = 'hdm-in';
+    var groups = EN ? [
+      { h: '/en/services/general-cleaning/', t: 'General cleaning', items: [
+        ['/en/services/general-cleaning/apartments/', 'Apartment cleaning'],
+        ['/en/services/general-cleaning/villas/', 'Villa cleaning'],
+        ['/en/services/general-cleaning/houses/', 'House cleaning'],
+        ['/en/services/general-cleaning/commercial-buildings/', 'Buildings, hotels, clinics']] },
+      { h: '/en/services/steam-cleaning/', t: 'Steam cleaning', items: [
+        ['/en/services/steam-cleaning/sofa/', 'Sofa steam cleaning'],
+        ['/en/services/steam-cleaning/carpet/', 'Carpet steam cleaning'],
+        ['/en/services/steam-cleaning/moquette/', 'Moquette cleaning'],
+        ['/en/services/steam-cleaning/furniture/', 'Upholstery cleaning']] },
+      { h: '/en/services/tank-cleaning/', t: 'Water tanks', items: [
+        ['/en/services/tank-cleaning/washing/', 'Tank washing'],
+        ['/en/services/tank-cleaning/sterilization/', 'Tank sterilisation']] }
+    ] : [
+      { h: '/yanbu/general-cleaning/', t: 'التنظيف العام', items: [
+        ['/yanbu/general-cleaning/apartments/', 'تنظيف الشقق'],
+        ['/yanbu/general-cleaning/villas/', 'تنظيف الفلل'],
+        ['/yanbu/general-cleaning/houses/', 'تنظيف البيوت والمنازل'],
+        ['/yanbu/general-cleaning/commercial-buildings/', 'تنظيف العمائر والفنادق'],
+        ['/yanbu/pool-cleaning/', 'تنظيف المسابح']] },
+      { h: '/yanbu/steam-cleaning/', t: 'التنظيف بالبخار', items: [
+        ['/yanbu/steam-cleaning/sofa/', 'غسيل الكنب'],
+        ['/yanbu/steam-cleaning/carpet/', 'غسيل السجاد'],
+        ['/yanbu/steam-cleaning/moquette/', 'غسيل الموكيت'],
+        ['/yanbu/steam-cleaning/furniture/', 'تنظيف المفروشات']] },
+      { h: '/yanbu/tank-cleaning/', t: 'خزانات المياه', items: [
+        ['/yanbu/tank-cleaning/washing/', 'غسيل الخزانات'],
+        ['/yanbu/tank-cleaning/sterilization/', 'تعقيم الخزانات']] },
+      { h: '/yanbu/pest-control/', t: 'مكافحة الحشرات', items: [
+        ['/yanbu/pest-control/cockroaches/', 'مكافحة الصراصير'],
+        ['/yanbu/pest-control/bedbugs/', 'مكافحة البق'],
+        ['/yanbu/pest-control/rodents/', 'مكافحة الفئران والقوارض'],
+        ['/yanbu/pest-control/termites/', 'مكافحة النمل الأبيض'],
+        ['/yanbu/pest-control/spraying/', 'رش المبيدات']] }
+    ];
+    for (var gi = 0; gi < groups.length; gi++) {
+      var g = groups[gi];
+      var col = document.createElement('div');
+      col.className = 'hdm-col';
+      var head = document.createElement('a');
+      head.className = 'hdm-h';
+      head.href = P + g.h;
+      head.textContent = g.t;
+      col.appendChild(head);
+      for (var ii = 0; ii < g.items.length; ii++) {
+        var ln = document.createElement('a');
+        ln.href = P + g.items[ii][0];
+        ln.textContent = g.items[ii][1];
+        col.appendChild(ln);
+      }
+      inner.appendChild(col);
+    }
+    var cities = document.createElement('div');
+    cities.className = 'hdm-cities';
+    var c1 = document.createElement('a');
+    c1.href = P + '/yanbu/';
+    c1.textContent = EN ? 'All Yanbu services' : 'كل خدمات ينبع';
+    var c2 = document.createElement('a');
+    c2.href = P + '/hail/';
+    c2.textContent = EN ? 'All Hail services' : 'كل خدمات حائل';
+    cities.appendChild(c1);
+    cities.appendChild(c2);
+    inner.appendChild(cities);
+    panel.appendChild(inner);
+    box.appendChild(b);
+    box.appendChild(panel);
+    bar.insertBefore(box, ref || null);
+    function setOpen(v) {
+      panel.hidden = !v;
+      b.setAttribute('aria-expanded', v ? 'true' : 'false');
+    }
+    b.addEventListener('click', function (e) {
+      e.stopPropagation();
+      setOpen(panel.hidden);
+    });
+    document.addEventListener('click', function (e) {
+      if (!box.contains(e.target)) setOpen(false);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !panel.hidden) { setOpen(false); b.focus(); }
+    });
+  })();
+
+  /* ---- footer: اتصل بنا next to من نحن on every page ---- */
+  (function () {
+    var cols = document.querySelectorAll('.sakan-footer-columns > div');
+    for (var i = 0; i < cols.length; i++) {
+      var h = cols[i].querySelector('h2');
+      if (!h) continue;
+      var txt = h.textContent.trim();
+      if (txt !== 'عن سكن' && txt !== 'About Sakan') continue;
+      var ul = cols[i].querySelector('ul');
+      if (!ul || ul.querySelector('a[href$="/contact/"]')) return;
+      var li = document.createElement('li');
+      var a = document.createElement('a');
+      a.href = P + '/contact/';
+      a.textContent = EN ? 'Contact us' : 'اتصل بنا';
+      li.appendChild(a);
+      var first = ul.firstElementChild;
+      if (first && first.nextElementSibling) ul.insertBefore(li, first.nextElementSibling);
+      else ul.appendChild(li);
+      return;
+    }
+  })();
+
 })();
