@@ -40,7 +40,7 @@ def main():
     added, skipped = 0, []
     for path in sorted(ROOT.rglob('*.html')):
         rel = path.relative_to(ROOT).as_posix()
-        if '.git' in rel or rel in SKIP:
+        if '.git' in rel or rel in SKIP or not path.is_file():
             continue
         s = path.read_text(encoding='utf-8')
         m = NAV.search(s)
