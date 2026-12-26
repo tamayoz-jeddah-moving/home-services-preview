@@ -242,7 +242,7 @@
     }
     if (q0) { field.value = q0; run(false); }
     else if (hint) hint.hidden = false;
-    field.focus();
+    try { field.focus({ preventScroll: true }); } catch (e) { field.focus(); }
   }
 
   function ready() {

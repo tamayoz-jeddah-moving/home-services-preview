@@ -42,7 +42,7 @@ body.sr-lock{overflow:hidden}
 .sr-page-row{display:flex;gap:10px;align-items:stretch}
 .sr-page-row input{flex:1;min-width:0;font:inherit;font-size:1rem;padding:12px 14px;border:1px solid #C9DADB;border-radius:12px;outline:none;background:#F7FAFA;color:#08252B}
 .sr-page-row input:focus{border-color:#0E6E72;background:#fff;box-shadow:0 0 0 3px rgba(14,110,114,.14)}
-.sr-page-row button{flex:0 0 auto;font:inherit;font-weight:800;padding:12px 22px;border-radius:12px;border:1px solid #0E6E72;background:#0E6E72;color:#fff;cursor:pointer}
+.sr-page-row button{flex:0 0 auto;width:auto;margin-top:0;font:inherit;font-weight:800;padding:12px 22px;border-radius:12px;border:1px solid #0E6E72;background:#0E6E72;color:#fff;cursor:pointer}
 .sr-page-row button:hover{background:#0B5A5E;border-color:#0B5A5E}
 .sr-page-count{margin:14px 0 0;color:#5A7377;font-size:.92rem}
 .sr-page-list{margin-top:10px}
