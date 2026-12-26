@@ -20,7 +20,7 @@
 <link rel="alternate" hreflang="en" href="https://sakanservice.com/en/">
 <link rel="alternate" hreflang="x-default" href="https://sakanservice.com/">
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png"><link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/style.css?v=8">
+<link rel="stylesheet" href="/style.css?v=9">
 <link rel="stylesheet" href="/search.css">
 <style>
 .sakan-footer-social{display:flex;justify-content:center;flex-wrap:wrap;gap:10px 12px;margin:18px 0 0;padding:0;list-style:none}
@@ -43,10 +43,24 @@
 <button class="mnbtn" type="button" aria-label="Open menu" aria-controls="mn" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
 </div></header>
 
-<div class="hero"><div class="wrap">
+<div class="hero home-hero"><div class="wrap hero-split">
+<div class="hero-copy">
 <h1>Sakan for complete home services</h1>
 <p>Cleaning for homes, apartments, villas, companies and buildings, steam cleaning for sofas, carpets and upholstery, water-tank washing and sterilising, pest control, and pool cleaning, across Saudi Arabia. A trained team with proper equipment, a date agreed before the visit, and a price agreed before we start.</p>
 <div class="cta"><a class="btn call" href="tel:+201143365403">Call now</a><a class="btn wa" href="https://wa.me/201143365403?text=Hello%2C%20I%20would%20like%20a%20quote%20for%20home%20cleaning.%20My%20city%20and%20neighbourhood%3A" target="_blank" rel="noopener">WhatsApp</a></div>
+</div>
+<form class="hero-form" id="hero-request">
+<p class="hf-title">Request a visit or a quote</p>
+<div class="hf-grid">
+<div class="hf-field"><label for="hf-name">Name</label><input id="hf-name" name="name" type="text" autocomplete="name" required placeholder="Your name"></div>
+<div class="hf-field"><label for="hf-phone">Mobile number</label><input id="hf-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="05X XXX XXXX" dir="ltr"></div>
+<div class="hf-field"><label for="hf-service">Service</label><select id="hf-service" name="service" required><option value="">Choose a service</option><option>Home and apartment cleaning</option><option>Sofa and carpet steam cleaning</option><option>Water tank washing and sterilising</option><option>Pool cleaning</option><option>Pest control</option><option>Something else</option></select></div>
+<div class="hf-field"><label for="hf-area">City and district</label><input id="hf-area" name="area" type="text" required placeholder="Yanbu, Al Mashhad"></div>
+<div class="hf-field"><label for="hf-when">When</label><select id="hf-when" name="when" required><option>Now</option><option>Tomorrow</option><option>This week</option></select></div>
+</div>
+<button class="hf-submit" type="submit">Send the request on WhatsApp</button>
+<p class="hf-note">The button opens WhatsApp with your details filled in. We reply to confirm the date and the price.</p>
+</form>
 </div></div>
 
 <section class="intro"><div class="wrap"><h2>About Sakan</h2>
@@ -54,11 +68,21 @@
 <p>You can contact us at any time. Appointments depend on the location and the work you need.</p>
 <ul class="trust-row"><li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>24-hour service</span></li><li><span>Trained team and equipment</span></li><li><span>Service across Saudi Arabia</span></li></ul></div></section>
 
-<section id="services"><h2>Our services</h2><div class="grid">
-<a class="card" href="/en/services/general-cleaning/"><div class="cbody"><h3>Home cleaning in Yanbu</h3><p>Apartments, villas, houses, residential buildings, hotels and health facilities.</p><span class="more">Details &rarr;</span></div></a>
-<a class="card" href="/en/services/steam-cleaning/"><div class="cbody"><h3>Sofa and carpet steam cleaning in Yanbu</h3><p>Sofas, majlis sets, carpets, fitted carpet and furniture upholstery.</p><span class="more">Details &rarr;</span></div></a>
-<a class="card" href="/en/services/tank-cleaning/"><div class="cbody"><h3>Water tank cleaning services in Yanbu</h3><p>Washing and sterilising ground and roof water tanks.</p><span class="more">Details &rarr;</span></div></a>
-</div></section>
+
+<div class="home-stats" aria-label="Sakan in numbers"><ul>
+<li><b>15+</b><span>years of experience</span></li>
+<li><b>24</b><span>hour service, every day</span></li>
+<li><b>5</b><span>core services</span></li>
+<li><b>Yanbu and Hail</b><span>cities we serve now</span></li>
+</ul></div>
+<section id="services"><h2>Our services</h2>
+<p>Each service has its own page: what it includes, how we work, and what sets the price.</p>
+<div class="svc-families">
+<article class="svc-family"><figure><img src="/1-room-teal.jpg" alt="A living room after cleaning" width="900" height="560" loading="lazy" decoding="async"></figure><div class="sf-body"><h3><a href="/en/services/general-cleaning/">General cleaning</a> <span class="svc-count">4 pages</span></h3><p>Apartments, villas, houses, residential buildings, hotels and health facilities.</p><ul class="svc-links"><li><a href="/en/services/general-cleaning/apartments/">Apartment cleaning</a></li><li><a href="/en/services/general-cleaning/villas/">Villa cleaning</a></li><li><a href="/en/services/general-cleaning/houses/">House cleaning</a></li><li><a href="/en/services/general-cleaning/commercial-buildings/">Building, hotel and clinic cleaning</a></li></ul></div></article>
+<article class="svc-family"><figure><img src="/9-sofa-carpet.jpg" alt="Sofa and carpet steam cleaning" width="900" height="560" loading="lazy" decoding="async"></figure><div class="sf-body"><h3><a href="/en/services/steam-cleaning/">Steam cleaning</a> <span class="svc-count">4 pages</span></h3><p>Sofas, majlis sets, carpets, fitted carpet and furniture upholstery, chosen to suit the fabric.</p><ul class="svc-links"><li><a href="/en/services/steam-cleaning/sofa/">Sofa steam cleaning</a></li><li><a href="/en/services/steam-cleaning/carpet/">Carpet steam cleaning</a></li><li><a href="/en/services/steam-cleaning/moquette/">Moquette cleaning</a></li><li><a href="/en/services/steam-cleaning/furniture/">Upholstery steam cleaning</a></li></ul></div></article>
+<article class="svc-family"><figure><img src="/2-water-tanks.jpg" alt="Water tanks" width="900" height="560" loading="lazy" decoding="async"></figure><div class="sf-body"><h3><a href="/en/services/tank-cleaning/">Water tanks</a> <span class="svc-count">2 pages</span></h3><p>Washing and sterilising ground and roof water tanks.</p><ul class="svc-links"><li><a href="/en/services/tank-cleaning/washing/">Water tank washing</a></li><li><a href="/en/services/tank-cleaning/sterilization/">Water tank sterilisation</a></li></ul></div></article>
+</div>
+</section>
 
 <section class="art" id="how"><h2>How we work</h2>
 <p>We do not start with a price. First we ask what the place is, what state it is in, and what you need done. Then we agree the scope, the price and the date, and only then we start. That way you do not pay for work you do not need, and we do not discover on the day that the place is bigger or harder than described.</p>
@@ -93,7 +117,11 @@
 </address></div>
 <details class="sakan-footer-all"><summary>All our service pages</summary><div class="fgrid"><div><p class="fh"><a href="/en/services/general-cleaning/">Cleaning company in Yanbu</a></p><a href="/en/services/general-cleaning/apartments/">Apartment cleaning in Yanbu</a><a href="/en/services/general-cleaning/villas/">Villa cleaning in Yanbu</a><a href="/en/services/general-cleaning/houses/">House cleaning in Yanbu</a><a href="/en/services/general-cleaning/commercial-buildings/">Building, hotel and clinic cleaning in Yanbu</a></div><div><p class="fh"><a href="/en/services/steam-cleaning/">Steam cleaning in Yanbu</a></p><a href="/en/services/steam-cleaning/sofa/">Sofa steam cleaning in Yanbu</a><a href="/en/services/steam-cleaning/carpet/">Carpet steam cleaning in Yanbu</a><a href="/en/services/steam-cleaning/moquette/">Moquette cleaning in Yanbu</a><a href="/en/services/steam-cleaning/furniture/">Upholstery steam cleaning in Yanbu</a></div><div><p class="fh"><a href="/en/services/tank-cleaning/">Water tank cleaning in Yanbu</a></p><a href="/en/services/tank-cleaning/washing/">Water tank washing in Yanbu</a><a href="/en/services/tank-cleaning/sterilization/">Water tank sterilisation in Yanbu</a></div></div></details><p class="sakan-footer-fine">© Sakan Home Services</p></div></footer>
 <div class="fab"><a class="c" href="tel:+201143365403">Call now</a><a class="w" href="https://wa.me/201143365403?text=Hello%2C%20I%20would%20like%20a%20quote%20for%20home%20cleaning.%20My%20city%20and%20neighbourhood%3A" target="_blank" rel="noopener">WhatsApp</a></div>
-<script src="/menu.js" defer></script>
+<script>(function(){var f=document.getElementById('hero-request');if(!f)return;
+f.addEventListener('submit',function(e){e.preventDefault();
+function v(n){var el=f.elements[n];return el&&el.value?el.value.trim():''}
+var msg='Service request from the Sakan website\n'+'Name: '+v('name')+'\n'+'Mobile: '+v('phone')+'\n'+'Service: '+v('service')+'\n'+'City and district: '+v('area')+'\n'+'When: '+v('when');
+window.open('https://wa.me/201143365403?text='+encodeURIComponent(msg),'_blank','noopener');});})();</script><script src="/menu.js" defer></script>
 <script src="/search-index-en.js" defer></script>
 <script src="/search.js" defer></script>
 </body></html>
