@@ -89,6 +89,7 @@ layout: null
 <url><loc>https://sakanservice.com/articles/pool-water-week-yanbu/</loc><lastmod>2026-12-26</lastmod><priority>0.8</priority></url>
 <url><loc>https://sakanservice.com/articles/hail-house-cleaning-dust/</loc><lastmod>2026-12-26</lastmod><priority>0.8</priority></url>
 <url><loc>https://sakanservice.com/articles/hail-tank-cleaning-schedule/</loc><lastmod>2026-12-26</lastmod><priority>0.8</priority></url>
+<url><loc>https://sakanservice.com/expectations/</loc><lastmod>2026-12-27</lastmod><priority>0.7</priority></url><url><loc>https://sakanservice.com/en/expectations/</loc><lastmod>2026-12-27</lastmod><priority>0.6</priority></url>
 {% assign coverage_cities = site.pages | where: 'sakan_section', 'coverage-city' %}{% for city in coverage_cities %}
 <url><loc>https://sakanservice.com{{ city.url | xml_escape }}</loc><priority>0.8</priority></url>{% endfor %}
 </urlset>

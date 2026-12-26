@@ -58,11 +58,14 @@
     return { u: e.u, t: e.t, d: e.d, tn: nz(e.t), hn: nz(e.h), bn: nz(e.b) };
   });
   var isEn = (document.documentElement.lang || 'ar').slice(0, 2) === 'en';
+  var SEARCH_URL = isEn ? '/en/search/' : '/search/';
   var T = isEn
-    ? { ph: 'Search this site…', none: 'No page on this site contains', open: 'Search the site', close: 'Close search' }
-    : { ph: 'ابحث في الموقع…', none: 'لا توجد صفحة تحتوي على', open: 'ابحث في الموقع', close: 'إغلاق البحث' };
+    ? { ph: 'Search this site…', none: 'No page on this site contains', open: 'Search the site', close: 'Close search',
+        all: 'See every result', found: '%n pages found', resTitle: '%q — search' }
+    : { ph: 'ابحث في الموقع…', none: 'لا توجد صفحة تحتوي على', open: 'ابحث في الموقع', close: 'إغلاق البحث',
+        all: 'عرض كل النتائج', found: 'النتائج: %n صفحة', resTitle: '%q — البحث في الموقع' };
 
-  var scrim, box, input, res, btns = [], built = false;
+  var scrim, box, input, res, all, btns = [], built = false;
 
   function score(e, q, toks) {
     var s = 0, found = 0;
@@ -87,6 +90,10 @@
     var q = nz(raw);
     var toks = q ? q.split(' ').filter(Boolean) : [];
     res.innerHTML = '';
+    if (all) {
+      all.hidden = !toks.length;
+      all.href = SEARCH_URL + (raw ? '?q=' + encodeURIComponent(raw) : '');
+    }
     if (!toks.length) return;
     var scored = [];
     for (var i = 0; i < IDX.length; i++) {
@@ -124,15 +131,22 @@
     box.innerHTML = '<div class="sr-in"><input type="search" autocomplete="off" enterkeyhint="search" ' +
       'aria-label="' + T.open + '" placeholder="' + T.ph + '">' +
       '<button class="sr-close" type="button" aria-label="' + T.close + '">&times;</button></div>' +
-      '<div class="sr-res" role="listbox" aria-live="polite"></div>';
+      '<div class="sr-res" role="listbox" aria-live="polite"></div>' +
+      '<div class="sr-foot"><a class="sr-all" hidden>' + T.all + '</a></div>';
     input = box.querySelector('input');
     res = box.querySelector('.sr-res');
+    all = box.querySelector('.sr-all');
     box.querySelector('.sr-close').addEventListener('click', close);
     input.addEventListener('input', render);
     input.addEventListener('keydown', function (e) {
       if (e.key === 'Enter') {
-        var a = res.querySelector('a');
-        if (a) { e.preventDefault(); location.href = a.getAttribute('href'); }
+        var onLink = document.activeElement && document.activeElement.tagName === 'A' &&
+          res.contains(document.activeElement);
+        if (onLink) return;
+        var typed = input.value.trim();
+        if (!typed) return;
+        e.preventDefault();
+        location.href = SEARCH_URL + '?q=' + encodeURIComponent(typed);
       } else if (e.key === 'ArrowDown') {
         var a2 = res.querySelector('a');
         if (a2) { e.preventDefault(); a2.focus(); }
@@ -163,7 +177,76 @@
     if (btns[0]) btns[0].focus();
   }
 
+  /* Results page (/search/, /en/search/): the same scoring, drawn into the page. */
+  function resultsPage() {
+    var form = document.getElementById('sr-form');
+    if (!form) return;
+    var field = document.getElementById('sr-q');
+    var out = document.getElementById('sr-out');
+    var count = document.getElementById('sr-count');
+    var hint = document.getElementById('sr-hint');
+    var LIMIT = 40;
+
+    function run(push) {
+      var raw = (field.value || '').trim();
+      var q = nz(raw);
+      var toks = q ? q.split(' ').filter(Boolean) : [];
+      out.innerHTML = '';
+      if (!toks.length) {
+        if (count) count.textContent = '';
+        if (hint) hint.hidden = false;
+        if (push) setUrl('');
+        return;
+      }
+      if (hint) hint.hidden = true;
+      var scored = [];
+      for (var i = 0; i < IDX.length; i++) {
+        var s = score(IDX[i], q, toks);
+        if (s > 0) scored.push({ e: IDX[i], s: s });
+      }
+      scored.sort(function (a, b) { return b.s - a.s; });
+      if (!scored.length) {
+        var p = document.createElement('p');
+        p.className = 'sr-empty';
+        p.textContent = T.none + ' «' + raw + '»';
+        out.appendChild(p);
+      } else {
+        scored.slice(0, LIMIT).forEach(function (r) {
+          var a = document.createElement('a');
+          a.className = 'sr-hit';
+          a.href = r.e.u;
+          a.innerHTML = '<b>' + hi(r.e.t, toks) + '</b><span>' + hi(r.e.d, toks) + '</span>';
+          out.appendChild(a);
+        });
+      }
+      if (count) {
+        count.textContent = scored.length ? T.found.replace('%n', scored.length) : '';
+      }
+      if (push) setUrl(raw);
+    }
+
+    function setUrl(raw) {
+      var url = SEARCH_URL + (raw ? '?q=' + encodeURIComponent(raw) : '');
+      try { history.replaceState(null, '', url); } catch (e) {}
+      document.title = raw ? T.resTitle.replace('%q', raw) : document.title;
+    }
+
+    form.addEventListener('submit', function (e) { e.preventDefault(); run(true); });
+    field.addEventListener('input', function () { run(true); });
+
+    var q0 = '';
+    try { q0 = new URLSearchParams(location.search).get('q') || ''; } catch (e) {}
+    if (!q0) {
+      var m = location.hash.match(/^#q=(.+)$/);
+      if (m) { try { q0 = decodeURIComponent(m[1]); } catch (e2) { q0 = ''; } }
+    }
+    if (q0) { field.value = q0; run(false); }
+    else if (hint) hint.hidden = false;
+    field.focus();
+  }
+
   function ready() {
+    resultsPage();
     btns = [].slice.call(document.querySelectorAll('.srch-btn'));
     btns.forEach(function (b) {
       b.setAttribute('aria-controls', 'sr-dialog');

@@ -36,6 +36,7 @@
     { t: 'link', h: P + '/en/articles/', label: 'Articles' },
     { t: 'link', h: P + '/en/about/', label: 'About us' },
     { t: 'link', h: P + '/contact/', label: 'Contact us' },
+    { t: 'link', h: P + '/en/expectations/', label: 'What the service includes' },
     { t: 'link', h: P + '/en/privacy/', label: 'Privacy policy' }
   ];
   var ITEMS = EN ? EN_ITEMS : [
@@ -62,6 +63,7 @@
     { t: 'link', h: P + '/articles/', label: 'المقالات' },
     { t: 'link', h: P + '/about/', label: 'من نحن' },
     { t: 'link', h: P + '/contact/', label: 'اتصل بنا' },
+    { t: 'link', h: P + '/expectations/', label: 'ما تشمله الخدمة' },
     { t: 'link', h: P + '/privacy/', label: 'سياسة الخصوصية' }
   ];
 
