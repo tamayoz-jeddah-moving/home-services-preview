@@ -51,7 +51,8 @@
       { t: 'grp', label: 'حائل', items: [
         { t: 'link', h: P + '/hail/general-cleaning/', label: 'خدمة تنظيف' },
         { t: 'link', h: P + '/hail/steam-cleaning/', label: 'خدمة تنظيف بالبخار' },
-        { t: 'link', h: P + '/hail/tank-cleaning/', label: 'خدمة تنظيف خزانات' }
+        { t: 'link', h: P + '/hail/tank-cleaning/', label: 'خدمة تنظيف خزانات' },
+        { t: 'link', h: P + '/hail/pest-control/', label: 'مكافحة حشرات' }
       ] }
     ] },
     { t: 'hr' },
