@@ -59,6 +59,21 @@ def details_ar() -> str:
          ["/hail/general-cleaning/|شركة تنظيف بحائل",
           "/hail/steam-cleaning/|شركة تنظيف بالبخار بحائل",
           "/hail/tank-cleaning/|شركة تنظيف خزانات بحائل"]),
+        ("/rabigh/", "خدمات سكن في رابغ",
+         ["/rabigh/general-cleaning/|شركة تنظيف برابغ",
+          "/rabigh/general-cleaning/apartments/|تنظيف شقق رابغ",
+          "/rabigh/steam-cleaning/|تنظيف بالبخار برابغ",
+          "/rabigh/steam-cleaning/sofa/|تنظيف مجالس رابغ",
+          "/rabigh/steam-cleaning/carpet/|تنظيف سجاد رابغ",
+          "/rabigh/tank-cleaning/|تنظيف خزانات رابغ",
+          "/rabigh/tank-cleaning/washing/|غسيل خزانات رابغ",
+          "/rabigh/pest-control/|مكافحة حشرات رابغ",
+          "/rabigh/pest-control/cockroaches/|مكافحة الصراصير برابغ",
+          "/rabigh/pest-control/bedbugs/|مكافحة البق برابغ",
+          "/rabigh/pest-control/rodents/|مكافحة القوارض برابغ",
+          "/rabigh/pest-control/termites/|مكافحة النمل الأبيض برابغ",
+          "/rabigh/pest-control/spraying/|رش مبيدات برابغ",
+          "/rabigh/pool-cleaning/|تنظيف مسابح رابغ"]),
     ]
     return details_block(groups, "كل صفحات الخدمات")
 
