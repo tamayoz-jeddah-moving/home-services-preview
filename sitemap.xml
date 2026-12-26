@@ -79,6 +79,21 @@ layout: null
 <url><loc>https://sakanservice.com/yanbu/pest-control/termites/</loc><lastmod>2026-12-25</lastmod><priority>0.6</priority></url>
 <url><loc>https://sakanservice.com/yanbu/pest-control/spraying/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
 <url><loc>https://sakanservice.com/articles/bees-snakes-yanbu/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+<url><loc>https://sakanservice.com/yanbu/ac-duct-cleaning/</loc><lastmod>2026-12-26</lastmod><priority>0.8</priority></url>
+<url><loc>https://sakanservice.com/yanbu/mattress-cleaning/</loc><lastmod>2026-12-26</lastmod><priority>0.8</priority></url>
+<url><loc>https://sakanservice.com/yanbu/curtain-cleaning/</loc><lastmod>2026-12-26</lastmod><priority>0.8</priority></url>
+<url><loc>https://sakanservice.com/yanbu/mould-removal/</loc><lastmod>2026-12-26</lastmod><priority>0.8</priority></url>
+<url><loc>https://sakanservice.com/yanbu/water-testing/</loc><lastmod>2026-12-26</lastmod><priority>0.8</priority></url>
+<url><loc>https://sakanservice.com/hail/ac-duct-cleaning/</loc><lastmod>2026-12-26</lastmod><priority>0.8</priority></url>
+<url><loc>https://sakanservice.com/hail/mattress-cleaning/</loc><lastmod>2026-12-26</lastmod><priority>0.8</priority></url>
+<url><loc>https://sakanservice.com/hail/curtain-cleaning/</loc><lastmod>2026-12-26</lastmod><priority>0.8</priority></url>
+<url><loc>https://sakanservice.com/hail/mould-removal/</loc><lastmod>2026-12-26</lastmod><priority>0.8</priority></url>
+<url><loc>https://sakanservice.com/hail/water-testing/</loc><lastmod>2026-12-26</lastmod><priority>0.8</priority></url>
+<url><loc>https://sakanservice.com/rabigh/ac-duct-cleaning/</loc><lastmod>2026-12-26</lastmod><priority>0.8</priority></url>
+<url><loc>https://sakanservice.com/rabigh/mattress-cleaning/</loc><lastmod>2026-12-26</lastmod><priority>0.8</priority></url>
+<url><loc>https://sakanservice.com/rabigh/curtain-cleaning/</loc><lastmod>2026-12-26</lastmod><priority>0.8</priority></url>
+<url><loc>https://sakanservice.com/rabigh/mould-removal/</loc><lastmod>2026-12-26</lastmod><priority>0.8</priority></url>
+<url><loc>https://sakanservice.com/rabigh/water-testing/</loc><lastmod>2026-12-26</lastmod><priority>0.8</priority></url>
 {% assign coverage_cities = site.pages | where: 'sakan_section', 'coverage-city' %}{% for city in coverage_cities %}
 <url><loc>https://sakanservice.com{{ city.url | xml_escape }}</loc><priority>0.8</priority></url>{% endfor %}
 <url><loc>https://sakanservice.com/hail/insulation/</loc><lastmod>2026-12-26</lastmod><priority>0.7</priority></url>

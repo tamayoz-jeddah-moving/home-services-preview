@@ -48,21 +48,36 @@
         { t: 'link', h: P + '/yanbu/steam-cleaning/', label: 'خدمة تنظيف بالبخار' },
         { t: 'link', h: P + '/yanbu/tank-cleaning/', label: 'خدمة تنظيف خزانات' },
         { t: 'link', h: P + '/yanbu/pest-control/', label: 'مكافحة حشرات' },
-        { t: 'link', h: P + '/yanbu/pool-cleaning/', label: 'تنظيف مسابح' }
+        { t: 'link', h: P + '/yanbu/pool-cleaning/', label: 'تنظيف مسابح' },
+        { t: 'link', h: P + '/yanbu/ac-duct-cleaning/', label: 'تنظيف المكيفات والدكتات' },
+        { t: 'link', h: P + '/yanbu/mattress-cleaning/', label: 'تنظيف المراتب' },
+        { t: 'link', h: P + '/yanbu/curtain-cleaning/', label: 'تنظيف الستائر' },
+        { t: 'link', h: P + '/yanbu/mould-removal/', label: 'إزالة العفن' },
+        { t: 'link', h: P + '/yanbu/water-testing/', label: 'اختبار جودة المياه' }
       ] },
       { t: 'grp', label: 'حائل', items: [
         { t: 'link', h: P + '/hail/general-cleaning/', label: 'خدمة تنظيف' },
         { t: 'link', h: P + '/hail/steam-cleaning/', label: 'خدمة تنظيف بالبخار' },
         { t: 'link', h: P + '/hail/tank-cleaning/', label: 'خدمة تنظيف خزانات' },
         { t: 'link', h: P + '/hail/pest-control/', label: 'مكافحة حشرات' },
-        { t: 'link', h: P + '/hail/pool-cleaning/', label: 'تنظيف مسابح' }
+        { t: 'link', h: P + '/hail/pool-cleaning/', label: 'تنظيف مسابح' },
+        { t: 'link', h: P + '/hail/ac-duct-cleaning/', label: 'تنظيف المكيفات والدكتات' },
+        { t: 'link', h: P + '/hail/mattress-cleaning/', label: 'تنظيف المراتب' },
+        { t: 'link', h: P + '/hail/curtain-cleaning/', label: 'تنظيف الستائر' },
+        { t: 'link', h: P + '/hail/mould-removal/', label: 'إزالة العفن' },
+        { t: 'link', h: P + '/hail/water-testing/', label: 'اختبار جودة المياه' }
       ] },
       { t: 'grp', label: 'رابغ', items: [
         { t: 'link', h: P + '/rabigh/general-cleaning/', label: 'خدمة تنظيف' },
         { t: 'link', h: P + '/rabigh/steam-cleaning/', label: 'خدمة تنظيف بالبخار' },
         { t: 'link', h: P + '/rabigh/tank-cleaning/', label: 'خدمة تنظيف خزانات' },
         { t: 'link', h: P + '/rabigh/pest-control/', label: 'مكافحة حشرات' },
-        { t: 'link', h: P + '/rabigh/pool-cleaning/', label: 'تنظيف مسابح' }
+        { t: 'link', h: P + '/rabigh/pool-cleaning/', label: 'تنظيف مسابح' },
+        { t: 'link', h: P + '/rabigh/ac-duct-cleaning/', label: 'تنظيف المكيفات والدكتات' },
+        { t: 'link', h: P + '/rabigh/mattress-cleaning/', label: 'تنظيف المراتب' },
+        { t: 'link', h: P + '/rabigh/curtain-cleaning/', label: 'تنظيف الستائر' },
+        { t: 'link', h: P + '/rabigh/mould-removal/', label: 'إزالة العفن' },
+        { t: 'link', h: P + '/rabigh/water-testing/', label: 'اختبار جودة المياه' }
       ] }
     ] },
     { t: 'hr' },
