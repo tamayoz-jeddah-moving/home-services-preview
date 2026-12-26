@@ -1,6 +1,9 @@
+---
+layout: null
+---
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://sakanservice.com/</loc><lastmod>2026-12-18</lastmod><priority>1.0</priority></url>
+<url><loc>https://sakanservice.com/</loc><lastmod>2026-12-26</lastmod><priority>1.0</priority></url>
 <url><loc>https://sakanservice.com/yanbu/general-cleaning/</loc><lastmod>2026-12-18</lastmod><priority>0.8</priority></url>
 <url><loc>https://sakanservice.com/yanbu/general-cleaning/apartments/</loc><lastmod>2026-12-18</lastmod><priority>0.6</priority></url>
 <url><loc>https://sakanservice.com/yanbu/general-cleaning/villas/</loc><lastmod>2026-12-18</lastmod><priority>0.6</priority></url>
@@ -56,4 +59,6 @@
 <url><loc>https://sakanservice.com/yanbu/pest-control/termites/</loc><lastmod>2026-12-25</lastmod><priority>0.6</priority></url>
 <url><loc>https://sakanservice.com/yanbu/pest-control/spraying/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
 <url><loc>https://sakanservice.com/articles/bees-snakes-yanbu/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+{% assign coverage_cities = site.pages | where: 'sakan_section', 'coverage-city' %}{% for city in coverage_cities %}
+<url><loc>https://sakanservice.com{{ city.url | xml_escape }}</loc><priority>0.8</priority></url>{% endfor %}
 </urlset>
