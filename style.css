@@ -532,12 +532,20 @@ footer.sakan-home-footer{background:linear-gradient(150deg,#092e35,#0b2227);colo
 @media(max-width:860px){.svc-families{grid-template-columns:1fr}}
 @media(max-width:560px){.svc-links{grid-template-columns:1fr}}
 
-.city-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px;align-items:stretch}
+.city-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px;align-items:stretch}
 .city-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px 14px;display:flex;flex-direction:column;box-shadow:var(--shadow-sm);min-width:0}
 .city-card h4{margin:0 0 8px;font-size:1.04rem;color:var(--ink)}
 .city-card ul{list-style:none;margin:0;padding:0;display:grid;gap:5px}
 .city-card li a{color:var(--teal);font-weight:700;font-size:.94rem;text-decoration:underline;text-underline-offset:3px;line-height:1.75}
-@media(max-width:640px){.city-cards{grid-template-columns:1fr}}
+@media(max-width:900px){.city-cards{grid-template-columns:1fr}}
+
+/* ===== home services: one city picker on every service (ينبع / حائل / رابغ) ===== */
+.card.svc-card:hover{transform:none;box-shadow:var(--shadow-sm);border-color:var(--line)}
+.city-pick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.city-pick>span{grid-column:1/-1;font-size:.8rem;font-weight:800;color:#5b6f72}
+.city-pick a{text-align:center;padding:7px 10px;border:1px solid rgba(13,92,99,.28);border-radius:10px;background:#F3FAFA;color:var(--teal);font-weight:800;font-size:.9rem;text-decoration:none;line-height:1.4}
+.city-pick a:hover,.city-pick a:focus-visible,.city-pick a.is-on{background:var(--teal);border-color:var(--teal);color:#fff}
+
 
 /* ===== header nav: the bar has been white since header v3, so the old light link colour is unreadable ===== */
 header nav a{color:#0E5C63}
@@ -549,7 +557,7 @@ html[dir="ltr"] .hero{text-align:left}
 html[dir="ltr"] .hero-form .hf-title,html[dir="ltr"] .hf-field label{text-align:left}
 
 /* ===== service areas: the two city doors ===== */
-.city-doors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:22px 0 0}
+.city-doors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:22px 0 0}
 .city-door{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 20px;text-decoration:none;color:var(--ink);box-shadow:var(--shadow-sm);transition:transform .18s,box-shadow .18s,border-color .18s}
 .city-door:hover,.city-door:focus-visible{transform:translateY(-3px);border-color:rgba(47,191,176,.6);box-shadow:var(--shadow-md)}
 .cd-icon{flex:none;width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(150deg,#E7F6F4,#D3EEEC);color:var(--teal)}
