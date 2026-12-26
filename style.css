@@ -470,3 +470,11 @@ header .bar{padding-left:max(12px,env(safe-area-inset-left));padding-right:max(1
 .yb-l a{display:block;background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:.93rem;font-weight:700;color:var(--teal);text-decoration:none;box-shadow:var(--shadow-sm);transition:border-color .18s,background .18s,color .18s}
 .yb-l a:hover,.yb-l a:focus-visible{border-color:var(--aqua);background:#F2FBFA;color:var(--petrol)}
 @media(max-width:600px){.yb{margin-top:26px;padding-top:22px}.yb-l{gap:8px}.yb-l a{font-size:.88rem;padding:7px 13px}}
+
+/* ===== drawer: خدماتنا opens the city, the city opens that city's services (2026-12-26) ===== */
+.mn-lbl{padding:13px 18px;font-size:1rem;font-weight:700;color:#08252B;border-bottom:1px solid rgba(6,47,56,.08)}
+.mn-lbl:hover{background:rgba(6,47,56,.05)}
+.mn-lbl:focus-visible{outline:2px solid #0E6E72;outline-offset:-2px;background:transparent}
+.mn-sub .mn-lbl{padding-inline-start:34px;padding-block:12px;font-size:.95rem;font-weight:700;color:#0E6E72;border-bottom:1px solid rgba(6,47,56,.06)}
+.mn-sub .mn-lbl:hover{background:rgba(14,110,114,.08)}
+.mn-sub .mn-sub a{padding-inline-start:50px;font-size:.92rem}

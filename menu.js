@@ -1,16 +1,21 @@
 /* Slide-out menu for the Sakan home-services site (2026-12-16).
    Builds the panel, highlights the current page, and handles
-   open/close by tap outside, Escape and the close button. */
+   open/close by tap outside, Escape and the close button.
+   2026-12-26: services are grouped by city. خدماتنا opens the city,
+   the city opens that city's services, so a new city is one more entry. */
 (function () {
   var P = '';
   var EN = (document.documentElement.lang || '').slice(0, 2) === 'en';
   var EN_ITEMS = [
     { t: 'link', h: P + '/en/', label: 'Home' },
     { t: 'hr' },
-    { t: 'lbl', label: 'Services' },
-    { t: 'link', h: P + '/en/services/general-cleaning/', label: 'Cleaning service', sub: true },
-    { t: 'link', h: P + '/en/services/steam-cleaning/', label: 'Steam cleaning', sub: true },
-    { t: 'link', h: P + '/en/services/tank-cleaning/', label: 'Tank cleaning', sub: true },
+    { t: 'grp', label: 'Services', items: [
+      { t: 'grp', label: 'Yanbu', items: [
+        { t: 'link', h: P + '/en/services/general-cleaning/', label: 'Cleaning service' },
+        { t: 'link', h: P + '/en/services/steam-cleaning/', label: 'Steam cleaning' },
+        { t: 'link', h: P + '/en/services/tank-cleaning/', label: 'Tank cleaning' }
+      ] }
+    ] },
     { t: 'hr' },
     { t: 'link', h: P + '/en/works/', label: 'Our work' },
     { t: 'link', h: P + '/en/articles/', label: 'Articles' },
@@ -21,11 +26,14 @@
   var ITEMS = EN ? EN_ITEMS : [
     { t: 'link', h: P + '/', label: 'الرئيسية' },
     { t: 'hr' },
-    { t: 'lbl', label: 'خدماتنا' },
-    { t: 'link', h: P + '/yanbu/general-cleaning/', label: 'خدمة تنظيف', sub: true },
-    { t: 'link', h: P + '/yanbu/steam-cleaning/', label: 'خدمة تنظيف بالبخار', sub: true },
-    { t: 'link', h: P + '/yanbu/tank-cleaning/', label: 'خدمة تنظيف خزانات', sub: true },
-    { t: 'link', h: P + '/yanbu/pest-control/', label: 'مكافحة حشرات', sub: true },
+    { t: 'grp', label: 'خدماتنا', items: [
+      { t: 'grp', label: 'ينبع', items: [
+        { t: 'link', h: P + '/yanbu/general-cleaning/', label: 'خدمة تنظيف' },
+        { t: 'link', h: P + '/yanbu/steam-cleaning/', label: 'خدمة تنظيف بالبخار' },
+        { t: 'link', h: P + '/yanbu/tank-cleaning/', label: 'خدمة تنظيف خزانات' },
+        { t: 'link', h: P + '/yanbu/pest-control/', label: 'مكافحة حشرات' }
+      ] }
+    ] },
     { t: 'hr' },
     { t: 'link', h: P + '/works/', label: 'أعمالنا' },
     { t: 'link', h: P + '/articles/', label: 'المقالات' },
@@ -40,18 +48,34 @@
     return p;
   }
   var here = norm(location.pathname);
+  function flat(items, out) {
+    out = out || [];
+    for (var i = 0; i < items.length; i++) {
+      var it = items[i];
+      if (it.t === 'link') out.push(it);
+      else if (it.t === 'grp') flat(it.items, out);
+    }
+    return out;
+  }
   function current() {
     var exact = null, best = null;
-    for (var i = 0; i < ITEMS.length; i++) {
-      var it = ITEMS[i];
-      if (it.t !== 'link') continue;
-      var h = norm(it.h);
+    var all = flat(ITEMS);
+    for (var i = 0; i < all.length; i++) {
+      var h = norm(all[i].h);
       if (h === here) { exact = h; break; }
       if (h !== norm(P + '/') && here.indexOf(h) === 0 && (!best || h.length > best.length)) best = h;
     }
     return exact || best;
   }
   var CUR = current();
+  function holdsCurrent(it) {
+    if (it.t === 'link') return norm(it.h) === CUR;
+    if (it.t !== 'grp') return false;
+    for (var i = 0; i < it.items.length; i++) {
+      if (holdsCurrent(it.items[i])) return true;
+    }
+    return false;
+  }
 
   var btn = document.querySelector('.mnbtn');
   if (!btn || document.getElementById('mn')) return;
@@ -96,52 +120,59 @@
   nav.className = 'mn-nav';
   nav.setAttribute('aria-label', EN ? 'Main menu' : 'القائمة الرئيسية');
 
-  var subWrap = null;
   var subId = 0;
-  ITEMS.forEach(function (it) {
-    if (it.t === 'hr') {
-      var hr = document.createElement('div');
-      hr.className = 'mn-hr';
-      nav.appendChild(hr);
-      subWrap = null;
-      return;
+  function build(items, host, level) {
+    for (var i = 0; i < items.length; i++) {
+      var it = items[i];
+      if (it.t === 'hr') {
+        var hr = document.createElement('div');
+        hr.className = 'mn-hr';
+        host.appendChild(hr);
+        continue;
+      }
+      if (it.t === 'grp') {
+        var sid = 'mn-sub-' + (subId++);
+        var lbl = document.createElement('button');
+        lbl.type = 'button';
+        lbl.className = level > 0 ? 'mn-lbl mn-lbl-city' : 'mn-lbl';
+        lbl.setAttribute('aria-expanded', 'false');
+        lbl.setAttribute('aria-controls', sid);
+        var lt = document.createElement('span');
+        lt.className = 'mn-lbl-t';
+        lt.textContent = it.label;
+        var ch = document.createElement('span');
+        ch.className = 'mn-chev';
+        ch.setAttribute('aria-hidden', 'true');
+        ch.innerHTML = '&#9662;';
+        lbl.appendChild(lt);
+        lbl.appendChild(ch);
+        var sub = document.createElement('div');
+        sub.className = 'mn-sub';
+        sub.id = sid;
+        sub.hidden = true;
+        build(it.items, sub, level + 1);
+        host.appendChild(lbl);
+        host.appendChild(sub);
+        if (holdsCurrent(it)) {
+          lbl.setAttribute('aria-expanded', 'true');
+          sub.hidden = false;
+        }
+        lbl.addEventListener('click', function () {
+          var isOpen = this.getAttribute('aria-expanded') === 'true';
+          this.setAttribute('aria-expanded', isOpen ? 'false' : 'true');
+          var sw = document.getElementById(this.getAttribute('aria-controls'));
+          if (sw) sw.hidden = isOpen;
+        });
+        continue;
+      }
+      var a = document.createElement('a');
+      a.href = it.h;
+      a.textContent = it.label;
+      if (norm(it.h) === CUR) a.setAttribute('aria-current', 'page');
+      host.appendChild(a);
     }
-    if (it.t === 'lbl') {
-      var lbl = document.createElement('button');
-      lbl.type = 'button';
-      lbl.className = 'mn-lbl';
-      lbl.setAttribute('aria-expanded', 'false');
-      var sid = 'mn-sub-' + (subId++);
-      lbl.setAttribute('aria-controls', sid);
-      var lt = document.createElement('span');
-      lt.textContent = it.label;
-      var ch = document.createElement('span');
-      ch.className = 'mn-chev';
-      ch.setAttribute('aria-hidden', 'true');
-      ch.innerHTML = '&#9662;';
-      lbl.appendChild(lt);
-      lbl.appendChild(ch);
-      nav.appendChild(lbl);
-      subWrap = document.createElement('div');
-      subWrap.className = 'mn-sub';
-      subWrap.id = sid;
-      subWrap.hidden = true;
-      nav.appendChild(subWrap);
-      lbl.addEventListener('click', function () {
-        var isOpen = this.getAttribute('aria-expanded') === 'true';
-        this.setAttribute('aria-expanded', isOpen ? 'false' : 'true');
-        var sw = document.getElementById(this.getAttribute('aria-controls'));
-        if (sw) sw.hidden = isOpen;
-      });
-      return;
-    }
-    var a = document.createElement('a');
-    a.href = it.h;
-    a.textContent = it.label;
-    if (norm(it.h) === CUR) a.setAttribute('aria-current', 'page');
-    if (it.sub && subWrap) subWrap.appendChild(a);
-    else { nav.appendChild(a); subWrap = null; }
-  });
+  }
+  build(ITEMS, nav, 0);
   body.appendChild(nav);
 
   var cta = document.createElement('a');
