@@ -149,7 +149,7 @@
   brand.id = 'mn-t';
   brand.appendChild(document.createTextNode(EN ? 'Sakan Home Services' : 'شركة سكن للخدمات المنزلية'));
   var small = document.createElement('small');
-  small.textContent = EN ? 'Home services in Yanbu' : 'خدمات منزلية في ينبع';
+  small.textContent = EN ? 'Home services in Yanbu, Rabigh and Hail' : 'خدمات منزلية في ينبع ورابغ وحائل';
   brand.appendChild(small);
   var x = document.createElement('button');
   x.type = 'button';
@@ -378,7 +378,11 @@
     var c2 = document.createElement('a');
     c2.href = P + '/hail/';
     c2.textContent = EN ? 'All Hail services' : 'كل خدمات حائل';
+    var c3 = document.createElement('a');
+    c3.href = P + '/rabigh/';
+    c3.textContent = EN ? 'All Rabigh services' : 'كل خدمات رابغ';
     cities.appendChild(c1);
+    cities.appendChild(c3);
     cities.appendChild(c2);
     inner.appendChild(cities);
     panel.appendChild(inner);
