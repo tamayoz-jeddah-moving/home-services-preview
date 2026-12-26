@@ -26,7 +26,6 @@
     { t: 'link', h: P + '/yanbu/steam-cleaning/', label: 'خدمة تنظيف بالبخار', sub: true },
     { t: 'link', h: P + '/yanbu/tank-cleaning/', label: 'خدمة تنظيف خزانات', sub: true },
     { t: 'link', h: P + '/yanbu/pest-control/', label: 'مكافحة حشرات', sub: true },
-    { t: 'link', h: P + '/yanbu/pool-cleaning/', label: 'تنظيف مسابح', sub: true },
     { t: 'hr' },
     { t: 'link', h: P + '/works/', label: 'أعمالنا' },
     { t: 'link', h: P + '/articles/', label: 'المقالات' },
