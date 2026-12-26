@@ -537,8 +537,6 @@ footer.sakan-home-footer{background:linear-gradient(150deg,#092e35,#0b2227);colo
 .city-card h4{margin:0 0 8px;font-size:1.04rem;color:var(--ink)}
 .city-card ul{list-style:none;margin:0;padding:0;display:grid;gap:5px}
 .city-card li a{color:var(--teal);font-weight:700;font-size:.94rem;text-decoration:underline;text-underline-offset:3px;line-height:1.75}
-.city-card .cc-all{margin-top:auto;padding-top:10px;font-size:.9rem;font-weight:800;color:var(--coral-2);text-decoration:none}
-.city-card .cc-all:hover{text-decoration:underline}
 @media(max-width:640px){.city-cards{grid-template-columns:1fr}}
 
 /* ===== header nav: the bar has been white since header v3, so the old light link colour is unreadable ===== */
@@ -549,3 +547,14 @@ header nav a.on{background:var(--sand);color:var(--petrol)}
 /* ===== English pages are LTR: the hero copy should not inherit the RTL right alignment ===== */
 html[dir="ltr"] .hero{text-align:left}
 html[dir="ltr"] .hero-form .hf-title,html[dir="ltr"] .hf-field label{text-align:left}
+
+/* ===== service areas: the two city doors ===== */
+.city-doors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:22px 0 0}
+.city-door{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 20px;text-decoration:none;color:var(--ink);box-shadow:var(--shadow-sm);transition:transform .18s,box-shadow .18s,border-color .18s}
+.city-door:hover,.city-door:focus-visible{transform:translateY(-3px);border-color:rgba(47,191,176,.6);box-shadow:var(--shadow-md)}
+.cd-icon{flex:none;width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(150deg,#E7F6F4,#D3EEEC);color:var(--teal)}
+.cd-text{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+.cd-text b{font-size:1.32rem;font-weight:900;line-height:1.35;color:var(--ink)}
+.cd-text small{font-size:.88rem;color:var(--muted);line-height:1.6}
+.cd-arrow{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#FFF0E9;color:var(--coral-2);font-size:1.05rem;font-weight:900;line-height:1}
+@media(max-width:640px){.city-doors{grid-template-columns:1fr;gap:12px}.city-door{padding:16px 18px}.cd-icon{width:44px;height:44px}.cd-text b{font-size:1.3rem}.cd-arrow{width:34px;height:34px}}
