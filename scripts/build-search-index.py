@@ -11,8 +11,12 @@ This script puts the indexes back in step with the site:
 
   t  <- the page's <title>
   d  <- the page's meta description
-  b  <- the page's visible text, capped at 6000 characters
-  h  <- the page's headings and its own links, with the footer left out
+  h  <- the page's headings, with the footer left out
+  b  <- a one or two sentence excerpt of the page's opening paragraph
+
+The index is fetched in the browser the first time someone searches, so it is
+kept small on purpose: title, description, headings and an excerpt only. The
+full page text is on the page itself.
 
 It also adds an entry for any page that has none, and drops entries whose
 page no longer exists. The language of a page decides which index it belongs
@@ -28,7 +32,8 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 FILES = ["search-index.js", "search-index-en.js"]
-BODY_CAP = 6000
+EXCERPT_CAP = 300
+HEADINGS_CAP = 400
 SKIP = {"/search/", "/en/search/", "/404/", "/404.html"}
 
 
@@ -74,20 +79,37 @@ def title_and_desc(raw: str):
 
 
 def keywords(raw: str) -> str:
-    """What the page is about: its headings and the pages it links to itself."""
+    """What the page is about: its headings, footer left out."""
     raw = strip_front_matter(raw).split("<footer")[0]
     parts = []
     for lvl in (1, 2, 3):
         for h in re.findall(r"<h%d[^>]*>(.*?)</h%d>" % (lvl, lvl), raw, re.S):
             parts.append(re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", h))).strip())
-    for a in re.findall(r'<a[^>]+href="(/(?:yanbu|rabigh|hail|en)/[^"]*)"[^>]*>(.*?)</a>', raw, re.S):
-        parts.append(re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", a[1]))).strip())
     seen, out = set(), []
+    total = 0
     for p in parts:
-        if p and p not in seen:
-            seen.add(p)
-            out.append(p)
+        if not p or p in seen:
+            continue
+        if total + len(p) > HEADINGS_CAP:
+            break
+        seen.add(p)
+        out.append(p)
+        total += len(p) + 1
     return " ".join(out)
+
+
+def excerpt(raw: str) -> str:
+    """The opening paragraph, one or two sentences: enough to tell the page
+    apart in results without carrying the whole page in the index."""
+    raw = strip_front_matter(raw).split("<footer")[0]
+    for p in re.findall(r"<p[^>]*>(.*?)</p>", raw, re.S):
+        text = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", p))).strip()
+        if len(text) < 80 or "›" in text:
+            continue
+        cut = re.split(r"(?<=[.!?؟])\s", text)
+        out = " ".join(cut[:2])[:EXCERPT_CAP].strip()
+        return out
+    return ""
 
 
 def rebuild(path: pathlib.Path, want_en: bool) -> int:
@@ -111,7 +133,7 @@ def rebuild(path: pathlib.Path, want_en: bool) -> int:
         if desc and e.get("d") != desc:
             e["d"] = desc
             changed += 1
-        body = visible_text(raw)[:BODY_CAP]
+        body = excerpt(raw)
         if e.get("b") != body:
             e["b"] = body
             changed += 1
@@ -136,7 +158,7 @@ def rebuild(path: pathlib.Path, want_en: bool) -> int:
         if not title:
             continue
         entries.append({"u": url, "t": title, "d": desc,
-                        "h": keywords(raw), "b": visible_text(raw)[:BODY_CAP]})
+                        "h": keywords(raw), "b": excerpt(raw)})
         have.add(url)
         changed += 1
         print("  new entry: %s" % url)
