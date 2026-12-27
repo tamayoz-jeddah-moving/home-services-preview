@@ -48,6 +48,7 @@
         { t: 'link', h: P + '/yanbu/steam-cleaning/', label: 'خدمة تنظيف بالبخار' },
         { t: 'link', h: P + '/yanbu/tank-cleaning/', label: 'خدمة تنظيف خزانات' },
         { t: 'link', h: P + '/yanbu/pest-control/', label: 'مكافحة حشرات' },
+        { t: 'link', h: P + '/yanbu/pigeon-deterrent/', label: 'تركيب طارد حمام' },
         { t: 'link', h: P + '/yanbu/pool-cleaning/', label: 'تنظيف مسابح' },
         { t: 'link', h: P + '/yanbu/ac-duct-cleaning/', label: 'تنظيف المكيفات والدكتات' },
         { t: 'link', h: P + '/yanbu/mattress-cleaning/', label: 'تنظيف المراتب' },
@@ -61,6 +62,7 @@
         { t: 'link', h: P + '/hail/steam-cleaning/', label: 'خدمة تنظيف بالبخار' },
         { t: 'link', h: P + '/hail/tank-cleaning/', label: 'خدمة تنظيف خزانات' },
         { t: 'link', h: P + '/hail/pest-control/', label: 'مكافحة حشرات' },
+        { t: 'link', h: P + '/hail/pigeon-deterrent/', label: 'تركيب طارد حمام' },
         { t: 'link', h: P + '/hail/pool-cleaning/', label: 'تنظيف مسابح' },
         { t: 'link', h: P + '/hail/ac-duct-cleaning/', label: 'تنظيف المكيفات والدكتات' },
         { t: 'link', h: P + '/hail/mattress-cleaning/', label: 'تنظيف المراتب' },
@@ -74,6 +76,7 @@
         { t: 'link', h: P + '/rabigh/steam-cleaning/', label: 'خدمة تنظيف بالبخار' },
         { t: 'link', h: P + '/rabigh/tank-cleaning/', label: 'خدمة تنظيف خزانات' },
         { t: 'link', h: P + '/rabigh/pest-control/', label: 'مكافحة حشرات' },
+        { t: 'link', h: P + '/rabigh/pigeon-deterrent/', label: 'تركيب طارد حمام' },
         { t: 'link', h: P + '/rabigh/pool-cleaning/', label: 'تنظيف مسابح' },
         { t: 'link', h: P + '/rabigh/ac-duct-cleaning/', label: 'تنظيف المكيفات والدكتات' },
         { t: 'link', h: P + '/rabigh/mattress-cleaning/', label: 'تنظيف المراتب' },
@@ -355,6 +358,10 @@
         ['/yanbu/pest-control/rodents/', 'مكافحة الفئران والقوارض'],
         ['/yanbu/pest-control/termites/', 'مكافحة النمل الأبيض'],
         ['/yanbu/pest-control/spraying/', 'رش المبيدات']] },
+      { h: '/yanbu/pigeon-deterrent/', t: 'تركيب طارد الحمام', items: [
+        ['/yanbu/pigeon-deterrent/', 'تركيب طارد الحمام في ينبع'],
+        ['/hail/pigeon-deterrent/', 'تركيب طارد الحمام في حائل'],
+        ['/rabigh/pigeon-deterrent/', 'تركيب طارد الحمام في رابغ']] },
       { h: '/yanbu/insulation/', t: 'شركة عزل', items: [
         ['/yanbu/insulation/tanks/', 'عزل خزانات المياه'],
         ['/yanbu/insulation/roofs/', 'عزل الأسطح']] }
