@@ -25,3 +25,4 @@ Allow: /
 Sitemap: https://sakanservice.com/sitemap.xml
 
 # llms.txt: https://sakanservice.com/llms.txt
+# llms.txt (English): https://sakanservice.com/en/llms.txt

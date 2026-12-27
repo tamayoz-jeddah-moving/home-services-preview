@@ -1,60 +1,62 @@
-# Sakan Home Services — شركة سكن للخدمات المنزلية
+# شركة سكن للخدمات المنزلية — Sakan Home Services
 
-Sakan Home Services is a home-services company working in Saudi Arabia. It cleans homes,
-apartments, villas and commercial buildings, steam-cleans sofas, carpets, moquette and
-furniture, washes and sterilises water tanks, cleans pools, controls pests, and carries out
-roof and tank insulation. Visits are arranged by phone or WhatsApp, and the price is agreed
-before the work starts: the site publishes no price list, because the price depends on the
-size and condition of the place, the number of pieces, or the capacity of the tank.
+> شركة خدمات منزلية في ينبع ورابغ وحائل: تنظيف عام وبالبخار، غسيل وتعقيم خزانات المياه، تنظيف المسابح، مكافحة الحشرات، والعزل.
 
-## Cities served
+Visits are arranged by phone or WhatsApp, and the price is agreed before the work starts. The site publishes no price list, because the price depends on the size and condition of the place, the number of pieces, or the capacity of the tank.
 
-- Yanbu (ينبع) — Madinah region: https://sakanservice.com/yanbu/
-- Rabigh (رابغ) — Makkah region: https://sakanservice.com/rabigh/
-- Hail (حائل) — Hail region: https://sakanservice.com/hail/
+## المدن — Cities served
 
-## Services
+- [خدمات سكن في ينبع | دليل التنظيف والعناية بالمنزل والمنشأة](https://sakanservice.com/yanbu/): دليل خدمات شركة سكن في ينبع: تنظيف المنازل والمنشآت والكنب والسجاد والخزانات والمسابح ومكافحة الحشرات
+- [خدمات سكن في رابغ | دليل التنظيف والعناية بالمنزل والمنشأة](https://sakanservice.com/rabigh/): دليل خدمات سكن في رابغ: تنظيف المنازل والفلل والاستراحات، البخار للكنب والسجاد، غسيل وتعقيم خزانات المياه، المسابح…
+- [خدمات سكن في حائل | دليل التنظيف والعناية بالمنزل والمنشأة](https://sakanservice.com/hail/): دليل خدمات سكن في حائل: تنظيف المنازل والفلل والاستراحات، البخار للكنب والسجاد، غسيل وتعقيم خزانات المياه
 
-Each service has a page per city, for example https://sakanservice.com/yanbu/general-cleaning/
+## الخدمات في ينبع — Services in Yanbu
 
-- General cleaning of homes, apartments, villas, buildings and facilities — التنظيف العام
-- Steam cleaning of sofas, carpets, moquette and furniture — التنظيف بالبخار
-- Water-tank washing and sterilisation — غسيل وتعقيم خزانات المياه
-- Pool cleaning — تنظيف المسابح
-- Pest control: cockroaches, bedbugs, rodents, termites, spraying — مكافحة الحشرات والقوارض
-- Moth control — مكافحة العثة
-- Pigeon deterrent — تركيب طارد حمام
-- AC and duct cleaning — تنظيف المكيفات والدكتات
-- Mattress cleaning — تنظيف المراتب
-- Curtain cleaning — تنظيف الستائر
-- Mould removal — إزالة العفن
-- Roof and tank insulation — عزل الأسطح والخزانات
-- Water quality testing — اختبار جودة المياه
+Each service has its own page in every city; these are the Yanbu pages.
 
-## Contact
+- [شركة تنظيف بينبع | تنظيف منازل وشركات ٢٤ ساعة](https://sakanservice.com/yanbu/general-cleaning/): شركة تنظيف بينبع للمنازل والشركات: الشقق والفلل والعمائر والفنادق والمنشآت الصحية، بفريق مدرّب وأدوات مجهزة، وبسعر…
+- [شركة تنظيف بالبخار بينبع | خدمة تنظيف بالبخار للكنب والسجاد](https://sakanservice.com/yanbu/steam-cleaning/): شركة تنظيف بالبخار بينبع: تنظيف الكنب والمجالس والسجاد والموكيت والمفروشات بالبخار، بفحص نوع القماش أولًا وبسعر متفق…
+- [شركة تنظيف خزانات بينبع | خدمة تنظيف خزانات المياه](https://sakanservice.com/yanbu/tank-cleaning/): شركة تنظيف خزانات بينبع: غسيل وتعقيم خزانات المياه الأرضية والعلوية، بتفريغ وشطف وتوثيق للعمل، وبسعر متفق عليه قبل…
+- [شركة تنظيف مسابح بينبع | غسيل وتعقيم وصيانة المسابح](https://sakanservice.com/yanbu/pool-cleaning/): شركة تنظيف مسابح بينبع: غسيل المسابح وتعقيم مياهها وتنظيف الفلاتر وصيانة المضخات، والخدمة متاحة 24 ساعة في ينبع،…
+- [شركة مكافحة حشرات بينبع | مكافحة البق والصراصير والفئران](https://sakanservice.com/yanbu/pest-control/): شركة مكافحة حشرات بينبع: معاينة قبل أي علاج، ومكافحة البق والصراصير والفئران والنمل الأبيض والوزغ، ورش وقائي للمنازل…
+- [شركة عزل بينبع | عزل أسطح وعزل خزانات المياه](https://sakanservice.com/yanbu/insulation/): عزل الأسطح الحرارية والمائية وعزل خزانات المياه في ينبع: فحص الرطوبة والملوحة قبل اختيار المادة، وخطوات التنفيذ…
+- [شركة مكافحة العثة بينبع | عثة الملابس وعثة الطعام](https://sakanservice.com/yanbu/moth-control/): مكافحة العثة في ينبع: فحص الخزائن والمؤن لتحديد نوع العثة ومصدرها، ثم تفريغ وفرز ومعالجة الخزائن وأماكن التخزين، مع…
+- [شركة تركيب طارد حمام بينبع | أشواك وشبك على الحواف والأسطح](https://sakanservice.com/yanbu/pigeon-deterrent/): تركيب طارد حمام بينبع: أشواك ستانلس على الحواف والأفاريز، وسلك مشدود، وشبك على الشرفات وفتحات التهوية ومكيفات…
+- [شركة تنظيف مكيفات ودكتات بينبع | غسيل المكيف وتنظيف الدكت](https://sakanservice.com/yanbu/ac-duct-cleaning/): تنظيف المكيفات والدكتات في ينبع: غسيل الوحدة الداخلية والخارجية، تنظيف الفلاتر والملفات، وسحب الغبار من الدكتات بضغط…
+- [شركة تنظيف مراتب بينبع | غسيل المرتبة وإزالة البقع](https://sakanservice.com/yanbu/mattress-cleaning/): تنظيف المراتب في ينبع: شفط عميق للغبار وعث الغبار، معالجة البقع حسب نوعها، وتجفيف كامل قبل الاستخدام
+- [شركة تنظيف ستائر بينبع | غسيل الستائر وتنظيفها في المكان](https://sakanservice.com/yanbu/curtain-cleaning/): تنظيف الستائر في ينبع: فك الستارة وغسلها بحسب نوع القماش، أو تنظيفها في مكانها بالبخار، مع تجفيف وكي وإعادة تعليق
+- [إزالة العفن من الجدران بينبع | تنظيف العفن ومعالجة الرطوبة](https://sakanservice.com/yanbu/mould-removal/): إزالة العفن من الجدران والأسقف في ينبع: تحديد مصدر الرطوبة أولًا، تنظيف العفن عن الجبس والدهان والبلاط، وتجفيف…
+- [شركة جلي رخام بينبع | جلي وتلميع الرخام والجرانيت](https://sakanservice.com/yanbu/marble-polishing/): جلي الرخام في ينبع: فحص الأرضية وتحديد نوع الحجر وحالته، ثم جلي وتلميع بمراحل متدرجة، مع ما يجب تجهيزه قبل العمل…
+- [اختبار جودة المياه بينبع | فحص ماء الخزان وشرح النتائج](https://sakanservice.com/yanbu/water-testing/): اختبار جودة المياه في ينبع: سحب عينة من الخزان أو الصنبور وقياس الحموضة والأملاح والكلور والعكارة، وشرح ما تعنيه…
+- [كشف تسربات المياه بينبع | بدون تكسير وتقرير واضح](https://sakanservice.com/yanbu/water-leak-detection/): كشف تسربات المياه في ينبع: اختبار ضغط، كاميرا حرارية، سماع صوت التسرب، وأجهزة رطوبة، لتحديد مكان التسرب قبل أي تكسير
+- [نجار بينبع | أبواب وخزائن ومطابخ وإصلاح أثاث](https://sakanservice.com/yanbu/carpentry/): نجار في ينبع: تركيب أبواب وتعديلها، خزائن ومطابخ، إصلاح أثاث وتركيب قطع جديدة، بمقاس في الموقع وتقدير واضح قبل التنفيذ
+- [دهان بينبع | دهان داخلي وخارجي ومعالجة الجدران](https://sakanservice.com/yanbu/painting/): دهان في ينبع: دهان داخلي وخارجي، معالجة الرطوبة والملح قبل الدهان، وتجديد واجهات، بحماية للأثاث وتقدير واضح
+- [سباك بينبع | تسريبات وسخانات وخزانات وخلاطات](https://sakanservice.com/yanbu/plumbing/): سباك في ينبع: إصلاح تسريبات المياه، سخانات، خزانات، مجاري وخلاطات، مع تحديد السعر قبل التنفيذ واختبار بعد الإصلاح
+- [حداد بينبع | أبواب وشبابيك وبوابات ودرابزين](https://sakanservice.com/yanbu/blacksmith/): حداد في ينبع: أبواب وشبابيك وبوابات حديد ودرابزين وأعمال معادن للمطابخ والسلالم، بقياس في الموقع وتحديد السعر قبل…
+
+## الصفحات الرئيسية — Main pages
+
+- [شركة تنظيف منازل وخدمات منزلية في السعودية | سكن للخدمات المنزلية](https://sakanservice.com/): شركة تنظيف منازل وخدمات منزلية في السعودية: تنظيف الشقق والفلل والمنشآت، التنظيف بالبخار للكنب والسجاد، غسيل وتعقيم…
+- [من نحن](https://sakanservice.com/about/): شركة سكن للخدمات المنزلية في ينبع: من ينفذ العمل، وكيف نعمل، وما نلتزم به وما لا نعده، والمناطق التي نغطيها
+- [ما تشمله الخدمة وما لا تشمله | شروط العمل والإلغاء](https://sakanservice.com/expectations/): قبل الحجز: خطوات الزيارة، وما يشمله السعر وما لا يشمله، وشروط تغيير الموعد أو إلغائه، وما نحتاجه منك قبل أن يصل الفريق
+- [أعمالنا](https://sakanservice.com/works/): أنواع الأعمال التي تنفذها شركة سكن في ينبع ورابغ وحائل: تنظيف الشقق والفلل والعمائر، البخار للكنب والسجاد، غسيل…
+- [مقالات عن التنظيف والعناية بالمنزل](https://sakanservice.com/articles/): مقالات عن التنظيف والعناية بالمنزل والخزانات، مكتوبة من العمل اليومي، وكل مقال مرتبط بالخدمة التي يخصها
+- [اتصل بسكن | طلب خدمة تنظيف في ينبع ورابغ وحائل](https://sakanservice.com/contact/): اتصل بشركة سكن للخدمات المنزلية: رقم الهاتف وواتساب، وخدمة 24 ساعة، وطلب زيارة أو عرض سعر عبر فورم يرسل تفاصيل الطلب…
+- [سياسة الخصوصية](https://sakanservice.com/privacy/): سياسة خصوصية موقع شركة سكن للخدمات المنزلية في ينبع: ما نجمعه، وما نفعله به، والخدمات الخارجية المستخدمة، وحقوقك في…
+
+## التواصل — Contact
 
 - Phone and WhatsApp: +20 114 336 5403
 - WhatsApp: https://wa.me/201143365403
-- Contact page: https://sakanservice.com/contact/
 - Address: Al Mashhad, Yanbu 46423, Saudi Arabia
 - Directions: https://www.google.com/maps/dir/?api=1&destination=24.105313,38.047938
 - Hours: 24 hours a day, every day
+- Contact page: https://sakanservice.com/contact/
 
-## Main pages
+## ملاحظات للوكلاء — Notes for agents
 
-- Home: https://sakanservice.com/
-- What the service includes and what it does not: https://sakanservice.com/expectations/
-- Our work: https://sakanservice.com/works/
-- Articles: https://sakanservice.com/articles/
-- About: https://sakanservice.com/about/
-- Site search: https://sakanservice.com/search/?q=
-- English: https://sakanservice.com/en/
-- Sitemap: https://sakanservice.com/sitemap.xml
-
-## Notes for agents
-
-- Prices are not published. Ask the customer for the place, the service and the preferred
-  time, and the price is agreed before the visit.
-- The site publishes no guarantees, no fixed response times and no branch claims beyond the
-  cities listed above.
+- Prices are not published. Ask for the place, the service and the preferred time, and the price is agreed before the visit.
+- The site publishes no guarantees, no fixed response times and no branch claims beyond the three cities listed above.
 - This file is a summary; the pages are the source of truth.
+- Sitemap: https://sakanservice.com/sitemap.xml
+- English version of this file: https://sakanservice.com/en/llms.txt
