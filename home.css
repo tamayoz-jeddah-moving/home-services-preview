@@ -44,7 +44,6 @@ main,main *,main *::before,main *::after{animation:none!important}
 .hs-hero .hero-copy{min-width:0}
 .hs-eyebrow{margin:0 0 10px;font-size:.83rem;font-weight:800;letter-spacing:.01em;color:#A6D4D4}
 .hs-hero h1{margin:0 0 12px;font-size:clamp(1.55rem,3vw,2.3rem);line-height:1.38;font-weight:900;max-width:24ch;color:#fff}
-.hs-hero p.hs-sub{margin:0 0 14px;font-size:clamp(1.2rem,2.2vw,1.72rem);line-height:1.45;font-weight:900;color:#EAF7F7;max-width:26ch}
 .hs-hero p.hs-lead{margin:0 0 20px;max-width:52ch;font-size:clamp(.95rem,1.2vw,1.04rem);line-height:1.9;color:#D5E8E9}
 .hs-hero .cta{margin:0}
 .hs-promise{margin:15px 0 0;font-size:.85rem;line-height:1.9;color:#AFD1D3}
@@ -215,8 +214,7 @@ main,main *,main *::before,main *::after{animation:none!important}
   .hs-contact .cta .btn{padding:12px 10px;font-size:.92rem}
   .hs-contact .map iframe{height:220px}
   .hs-hero h1{font-size:1.5rem}
-  .hs-hero p.hs-sub{font-size:1.18rem;line-height:1.5;margin-bottom:12px;max-width:none}
-  .hs-hero p.hs-lead{font-size:.94rem;line-height:1.8;margin-bottom:16px}
+    .hs-hero p.hs-lead{font-size:.94rem;line-height:1.8;margin-bottom:16px}
   .hs-hero .btn{padding:13px 22px;font-size:.98rem}
   .hs-promise{font-size:.82rem;margin-top:12px}
   .hs-hero .hero-form{padding:14px 14px 12px}
