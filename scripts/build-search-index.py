@@ -121,7 +121,7 @@ def rebuild(path: pathlib.Path, want_en: bool) -> int:
 
     for e in entries:
         page = page_for(e["u"])
-        if not page.exists():
+        if not page.is_file():
             continue
         raw = page.read_text(encoding="utf-8")
         if is_stub(raw):
@@ -149,6 +149,8 @@ def rebuild(path: pathlib.Path, want_en: bool) -> int:
         if rel.startswith("scripts/") or ".git" in rel:
             continue
         url = url_for(page)
+        if not page.is_file() or " " in rel or "(" in rel:
+            continue
         if url.startswith("/en/") != want_en or url in SKIP or url in have:
             continue
         raw = page.read_text(encoding="utf-8")

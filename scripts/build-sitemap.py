@@ -83,6 +83,8 @@ def main() -> int:
         if rel.startswith("scripts/") or ".git" in rel:
             continue
         url = url_for(page)
+        if not page.is_file() or " " in rel or "(" in rel:
+            continue
         if url in SKIP_URLS or url in seen:
             continue
         if is_stub(page.read_text(encoding="utf-8")):
