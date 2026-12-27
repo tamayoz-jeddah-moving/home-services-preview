@@ -122,16 +122,8 @@ cs.addEventListener('change',function(){var r=R.filter(function(x){return ('true
  ds.disabled=!r;fill(ds,r?r.districts.concat(['حي آخر']):[],'الحي');});
 f.addEventListener('submit',function(e){e.preventDefault();
 function v(n){var el=f.elements[n];return el&&el.value?el.value.trim():''}
-var msg='طلب خدمة من موقع سكن
-'+'الاسم: '+v('name')+'
-'+'الجوال: '+v('phone')+'
-'+'المنطقة: '+v('region')+'
-'+'المدينة: '+v('city')+'
-'+'الحي: '+v('district')+'
-'+'الخدمة: '+v('service')+'
-'+'الوقت المناسب: '+v('when');
-if(v('msg'))msg+='
-'+'ملاحظات: '+v('msg');
+var msg='طلب خدمة من موقع سكن\n'+'الاسم: '+v('name')+'\n'+'الجوال: '+v('phone')+'\n'+'المنطقة: '+v('region')+'\n'+'المدينة: '+v('city')+'\n'+'الحي: '+v('district')+'\n'+'الخدمة: '+v('service')+'\n'+'الوقت المناسب: '+v('when');
+if(v('msg'))msg+='\n'+'ملاحظات: '+v('msg');
 window.open('https://wa.me/201143365403?text='+encodeURIComponent(msg),'_blank','noopener');});})();</script><script src="/menu.js?v=2" defer></script>
 
 <script src="/search.js?v=2" defer></script>

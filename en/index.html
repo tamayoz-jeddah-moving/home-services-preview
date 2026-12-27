@@ -132,16 +132,8 @@ cs.addEventListener('change',function(){var r=R.filter(function(x){return ('fals
  ds.disabled=!r;fill(ds,r?r.districts.concat(['Another district']):[],'District');});
 f.addEventListener('submit',function(e){e.preventDefault();
 function v(n){var el=f.elements[n];return el&&el.value?el.value.trim():''}
-var msg='Service request from the Sakan website
-'+'Name: '+v('name')+'
-'+'Mobile: '+v('phone')+'
-'+'Region: '+v('region')+'
-'+'City: '+v('city')+'
-'+'District: '+v('district')+'
-'+'Service: '+v('service')+'
-'+'Preferred time: '+v('when');
-if(v('msg'))msg+='
-'+'Notes: '+v('msg');
+var msg='Service request from the Sakan website\n'+'Name: '+v('name')+'\n'+'Mobile: '+v('phone')+'\n'+'Region: '+v('region')+'\n'+'City: '+v('city')+'\n'+'District: '+v('district')+'\n'+'Service: '+v('service')+'\n'+'Preferred time: '+v('when');
+if(v('msg'))msg+='\n'+'Notes: '+v('msg');
 window.open('https://wa.me/201143365403?text='+encodeURIComponent(msg),'_blank','noopener');});})();</script><script src="/menu.js?v=2" defer></script>
 
 <script src="/search.js?v=2" defer></script>

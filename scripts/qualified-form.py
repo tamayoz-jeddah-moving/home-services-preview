@@ -149,7 +149,7 @@ def script(lang: str, fid: str) -> str:
         "msg": "ملاحظات" if ar else "Notes",
         "other": "غير مذكور في القائمة" if ar else "not in the list",
     }
-    return """<script>(function(){var f=document.getElementById('%s');if(!f)return;
+    return r"""<script>(function(){var f=document.getElementById('%s');if(!f)return;
 var R=%s;
 var rs=f.elements['region'],cs=f.elements['city'],ds=f.elements['district'];
 function fill(sel,items,ph){sel.innerHTML='<option value="">'+ph+'</option>'+items.map(function(v){return '<option>'+v+'</option>'}).join('');}
