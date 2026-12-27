@@ -70,6 +70,23 @@
   .hs-cities.hs-sw::-webkit-scrollbar{display:none}
   .hs-cities.hs-sw>.hs-city{scroll-snap-align:start}
 }
+/* rotating steps: visible card + dots */
+.hs-rot-card{margin:14px 0 0;padding:18px 16px 12px;border:1px solid var(--line);border-radius:16px;
+  background:#F6FAFA;display:grid;gap:14px}
+.hs-rot-card .hs-steps.hs-rot{margin:0;padding:0;gap:0;min-height:76px;align-items:center}
+.hs-rot-card .hs-steps li{font-size:.95rem;line-height:1.8}
+.hs-rot-card .hs-step-n{flex:0 0 32px;width:32px;height:32px;line-height:32px;font-size:.92rem;
+  background:var(--teal);color:#fff;border-radius:50%}
+.hs-rot-card .hs-steps.hs-rot.js-on>li{transform:translateY(12px)}
+.hs-rot-card .hs-rot-dots{display:none;gap:9px;justify-content:center;margin:0}
+.hs-rot-card.js-on .hs-rot-dots{display:flex}
+.hs-rot-dots i{width:9px;height:9px;border-radius:50%;background:#CBDDDD;display:block;
+  transition:background .3s ease,transform .3s ease}
+.hs-rot-dots i.on{background:var(--teal);transform:scale(1.3)}
+@media (max-width:720px){
+  .hs-rot-card{padding:16px 14px 12px;border-radius:14px;gap:12px}
+  .hs-rot-card .hs-steps.hs-rot{min-height:84px}
+}
 </style>
 </head><body>
 
@@ -181,12 +198,12 @@
 <section class="hs-sec hs-order" id="how-to-order" aria-labelledby="how-title">
 <header class="hs-head"><h2 id="how-title">كيف تطلب الخدمة</h2>
 <p>أربع خطوات من أول رسالة إلى مراجعة العمل.</p></header>
-<ol class="hs-steps hs-rot">
+<div class="hs-rot-card"><ol class="hs-steps hs-rot">
 <li><span class="hs-step-n">1</span><span class="hs-step-t">اتصل أو أرسل رسالة واتساب بنوع الخدمة والمكان.</span></li>
 <li><span class="hs-step-n">2</span><span class="hs-step-t">أخبرنا بالتفاصيل: المساحة أو عدد القطع أو سعة الخزان.</span></li>
 <li><span class="hs-step-n">3</span><span class="hs-step-t">نحدد السعر والموعد.</span></li>
 <li><span class="hs-step-n">4</span><span class="hs-step-t">ننفذ العمل ونراجعه معك.</span></li>
-</ol>
+</ol><div class="hs-rot-dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div></div>
 <p class="hs-note">السعر يتحدد بعد معرفة التفاصيل، ولا نعطي سعرًا ثابتًا قبل ذلك.</p>
 <div class="hs-duo">
 <section id="pricing" aria-labelledby="price-title">
@@ -384,15 +401,21 @@ Array.prototype.forEach.call(pick.querySelectorAll("a"),function(p2){var on=(p2=
 <script>
 (function(){
   var ol=document.querySelector('ol.hs-steps.hs-rot'); if(!ol||ol.children.length<2) return;
+  var card=ol.closest('.hs-rot-card');
   var items=[].slice.call(ol.children);
+  var dots=card?[].slice.call(card.querySelectorAll('.hs-rot-dots i')):[];
   var mq=window.matchMedia('(prefers-reduced-motion: reduce)');
   if(mq.matches) return;
   ol.classList.add('js-on');
+  if(card) card.classList.add('js-on');
   var i=0,t=null;
-  function show(n){i=n;items.forEach(function(li,k){li.classList.toggle('is-on',k===n);});}
+  function show(n){i=n;items.forEach(function(li,k){li.classList.toggle('is-on',k===n);});
+    dots.forEach(function(d,k){d.classList.toggle('on',k===n);});}
   show(0);
   t=setInterval(function(){ if(!document.hidden) show((i+1)%items.length); },4200);
-  if(mq.addEventListener){mq.addEventListener('change',function(e){ if(e.matches){clearInterval(t);ol.classList.remove('js-on');items.forEach(function(li){li.classList.remove('is-on');});} });}
+  if(mq.addEventListener){mq.addEventListener('change',function(e){ if(e.matches){clearInterval(t);
+    ol.classList.remove('js-on'); if(card) card.classList.remove('js-on');
+    items.forEach(function(li){li.classList.remove('is-on');});} });}
 })();
 </script>
 </body></html>
