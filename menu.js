@@ -55,6 +55,7 @@
         { t: 'link', h: P + '/yanbu/pest-control/', label: 'مكافحة حشرات' },
         { t: 'link', h: P + '/yanbu/pigeon-deterrent/', label: 'تركيب طارد حمام' },
         { t: 'link', h: P + '/yanbu/moth-control/', label: 'مكافحة العثة' },
+        { t: 'link', h: P + '/yanbu/marble-polishing/', label: 'جلي الرخام' },
         { t: 'link', h: P + '/yanbu/pool-cleaning/', label: 'تنظيف مسابح' },
         { t: 'link', h: P + '/yanbu/ac-duct-cleaning/', label: 'تنظيف المكيفات والدكتات' },
         { t: 'link', h: P + '/yanbu/mattress-cleaning/', label: 'تنظيف المراتب' },
@@ -70,6 +71,7 @@
         { t: 'link', h: P + '/hail/pest-control/', label: 'مكافحة حشرات' },
         { t: 'link', h: P + '/hail/pigeon-deterrent/', label: 'تركيب طارد حمام' },
         { t: 'link', h: P + '/hail/moth-control/', label: 'مكافحة العثة' },
+        { t: 'link', h: P + '/hail/marble-polishing/', label: 'جلي الرخام' },
         { t: 'link', h: P + '/hail/pool-cleaning/', label: 'تنظيف مسابح' },
         { t: 'link', h: P + '/hail/ac-duct-cleaning/', label: 'تنظيف المكيفات والدكتات' },
         { t: 'link', h: P + '/hail/mattress-cleaning/', label: 'تنظيف المراتب' },
@@ -85,6 +87,7 @@
         { t: 'link', h: P + '/rabigh/pest-control/', label: 'مكافحة حشرات' },
         { t: 'link', h: P + '/rabigh/pigeon-deterrent/', label: 'تركيب طارد حمام' },
         { t: 'link', h: P + '/rabigh/moth-control/', label: 'مكافحة العثة' },
+        { t: 'link', h: P + '/rabigh/marble-polishing/', label: 'جلي الرخام' },
         { t: 'link', h: P + '/rabigh/pool-cleaning/', label: 'تنظيف مسابح' },
         { t: 'link', h: P + '/rabigh/ac-duct-cleaning/', label: 'تنظيف المكيفات والدكتات' },
         { t: 'link', h: P + '/rabigh/mattress-cleaning/', label: 'تنظيف المراتب' },
@@ -374,6 +377,10 @@
         ['/yanbu/moth-control/', 'مكافحة العثة في ينبع'],
         ['/hail/moth-control/', 'مكافحة العثة في حائل'],
         ['/rabigh/moth-control/', 'مكافحة العثة في رابغ']] },
+      { h: '/yanbu/marble-polishing/', t: 'جلي الرخام', items: [
+        ['/yanbu/marble-polishing/', 'جلي الرخام في ينبع'],
+        ['/hail/marble-polishing/', 'جلي الرخام في حائل'],
+        ['/rabigh/marble-polishing/', 'جلي الرخام في رابغ']] },
       { h: '/yanbu/insulation/', t: 'شركة عزل', items: [
         ['/yanbu/insulation/tanks/', 'عزل خزانات المياه'],
         ['/yanbu/insulation/roofs/', 'عزل الأسطح']] }
