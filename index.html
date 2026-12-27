@@ -26,7 +26,7 @@
 <link rel="stylesheet" href="/style.css?v=9"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "ما الخدمات المتاحة الآن؟", "acceptedAnswer": {"@type": "Answer", "text": "تنظيف عام، وتنظيف بالبخار للكنب والسجاد، وتنظيف خزانات المياه، وتنظيف المسابح، ومكافحة الحشرات."}}, {"@type": "Question", "name": "أين تعملون؟", "acceptedAnswer": {"@type": "Answer", "text": "نصل إلى عملائنا في أنحاء المملكة. راجع قسم مناطق الخدمة، أو اتصل بنا وأرسل مدينتك وحيّك لنؤكد إمكانية الزيارة ونحدد السعر والموعد."}}, {"@type": "Question", "name": "كيف أعرف السعر؟", "acceptedAnswer": {"@type": "Answer", "text": "نسأل عن نوع المكان ومساحته وحالته أو عدد القطع أو سعة الخزان، ثم نحدد السعر قبل أن نبدأ. لا نعطي رقمًا ثابتًا قبل معرفة التفاصيل."}}, {"@type": "Question", "name": "كيف أطلب الخدمة؟", "acceptedAnswer": {"@type": "Answer", "text": "اتصل أو أرسل رسالة واتساب بنوع الخدمة والحي والتفاصيل المتاحة، ويفضل إرفاق صور."}}, {"@type": "Question", "name": "هل أستطيع طلب أكثر من خدمة في زيارة واحدة؟", "acceptedAnswer": {"@type": "Answer", "text": "نعم، كتنظيف الشقة مع الكنب. اذكرها عند الطلب لنرتب العمل ونحدد السعر معًا."}}]}</script>
 <link rel="stylesheet" href="/search.css?v=2">
 <script src="/lang.js"></script>
-<link rel="stylesheet" href="/home.css?v=4">
+<link rel="stylesheet" href="/home.css?v=5">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "@id": "https://sakanservice.com/#website", "url": "https://sakanservice.com/", "name": "شركة سكن للخدمات المنزلية", "inLanguage": "ar", "potentialAction": {"@type": "SearchAction", "target": {"@type": "EntryPoint", "urlTemplate": "https://sakanservice.com/search/?q={search_term_string}"}, "query-input": "required name=search_term_string"}}</script>
 </head><body>
 
@@ -59,10 +59,10 @@
 </form>
 </div>
 <div class="wrap"><ul class="hs-stats" aria-label="أرقام عن سكن">
-<li><b>+15</b><span>سنة خبرة</span></li>
-<li><b>24</b><span>ساعة خدمة يوميًا</span></li>
-<li><b>+3000</b><span>عميل</span></li>
-<li><b>نخدم ٣ مدن</b><span>ينبع ورابغ وحائل</span></li>
+<li><b><span class="hs-num" data-to="15" data-prefix="+">+15</span></b><span>سنة خبرة</span></li>
+<li><b><span class="hs-num" data-to="24">24</span></b><span>ساعة خدمة يوميًا</span></li>
+<li><b><span class="hs-num" data-to="3000" data-prefix="+">+3000</span></b><span>عميل</span></li>
+<li><b><span class="hs-num" data-to="3" data-prefix="نخدم " data-suffix=" مدن" data-ar="1">نخدم ٣ مدن</span></b><span>ينبع ورابغ وحائل</span></li>
 </ul></div>
 </div>
 
@@ -263,7 +263,65 @@ Array.prototype.forEach.call(fam.querySelectorAll("[data-switch]"),function(l){v
 if(!changed)return;e.preventDefault();
 Array.prototype.forEach.call(pick.querySelectorAll("a"),function(p2){var on=(p2===pill);p2.classList.toggle("is-on",on);p2.setAttribute("aria-pressed",on?"true":"false");});
 });});})();</script>
-<script src="/menu.js" defer></script>
+<script>/* Hero stats counter: each figure counts up to its value every time the strip
+   enters the viewport, from either direction. Final values are already in the
+   HTML, so the strip reads correctly with scripts off, and anyone who asked
+   their system for reduced motion just sees the final numbers. */
+(function () {
+  var strip = document.querySelector('.hs-stats');
+  var nums = [].slice.call(document.querySelectorAll('.hs-stats .hs-num'));
+  if (!strip || !nums.length) return;
+
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var AR = ['\u0660', '\u0661', '\u0662', '\u0663', '\u0664', '\u0665', '\u0666', '\u0667', '\u0668', '\u0669'];
+
+  function fmt(el, v) {
+    var s = String(v);
+    if (el.getAttribute('data-ar')) s = s.replace(/[0-9]/g, function (d) { return AR[+d]; });
+    return (el.getAttribute('data-prefix') || '') + s + (el.getAttribute('data-suffix') || '');
+  }
+  function target(el) { return parseInt(el.getAttribute('data-to'), 10) || 0; }
+
+  // lock each figure's width to its final value so counting never shifts the row
+  nums.forEach(function (el) {
+    el.textContent = fmt(el, target(el));
+    var w = el.getBoundingClientRect().width;
+    el.style.display = 'inline-block';
+    el.style.textAlign = 'center';
+    if (w) el.style.minWidth = Math.ceil(w) + 'px';
+  });
+
+  if (reduce || !window.IntersectionObserver || !window.requestAnimationFrame) return;
+
+  var running = false;
+  var inView = false;
+
+  function run() {
+    if (running) return;
+    running = true;
+    var start = 0, dur = 1100;
+    nums.forEach(function (el) { el.textContent = fmt(el, 0); });
+    function tick(t) {
+      if (!start) start = t;
+      var p = Math.min(1, (t - start) / dur);
+      var e = 1 - Math.pow(1 - p, 3);
+      nums.forEach(function (el) { el.textContent = fmt(el, Math.round(target(el) * e)); });
+      if (p < 1) requestAnimationFrame(tick);
+      else running = false;
+    }
+    requestAnimationFrame(tick);
+  }
+
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting && !inView) { inView = true; run(); }
+      else if (!entry.isIntersecting) { inView = false; }
+    });
+  }, { threshold: 0.45 });
+
+  io.observe(strip);
+})();
+</script><script src="/menu.js" defer></script>
 <script src="/search-index.js" defer></script>
 <script src="/search.js" defer></script>
 <script src="/stats.js" defer></script>
