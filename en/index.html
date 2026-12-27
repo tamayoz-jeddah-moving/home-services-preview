@@ -55,9 +55,11 @@
 <div class="hf-grid">
 <div class="hf-field"><label for="hf-name">Name</label><input id="hf-name" name="name" type="text" autocomplete="name" required placeholder="Your name"></div>
 <div class="hf-field"><label for="hf-phone">Mobile number</label><input id="hf-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="05X XXX XXXX" dir="ltr"></div>
-<div class="hf-field"><label for="hf-service">Service</label><select id="hf-service" name="service" required><option value="">Choose a service</option><option>Home and apartment cleaning</option><option>Sofa and carpet steam cleaning</option><option>Water tank washing and sterilising</option><option>Pool cleaning</option><option>Pest control</option><option>Pigeon deterrent</option><option>AC and duct cleaning</option><option>Mattress cleaning</option><option>Curtain cleaning</option><option>Mould removal</option><option>Roof and tank insulation</option><option>Water quality testing</option><option>Something else</option></select></div>
-<div class="hf-field"><label for="hf-area">City and district</label><input id="hf-area" name="area" type="text" required placeholder="Yanbu, Al Mashhad"></div>
-<div class="hf-field"><label for="hf-when">When</label><select id="hf-when" name="when" required><option>Now</option><option>Tomorrow</option><option>This week</option></select></div>
+<div class="hf-field"><label for="hf-region">Region</label><select id="hf-region" name="region" required><option value="">Choose a region</option><option>Madinah Region</option><option>Makkah Region</option><option>Hail Region</option></select></div>
+<div class="hf-field"><label for="hf-city">City</label><select id="hf-city" name="city" required disabled><option value="">Choose a city</option></select></div>
+<div class="hf-field"><label for="hf-district">District</label><select id="hf-district" name="district" required disabled><option value="">Choose a district</option></select></div>
+<div class="hf-field"><label for="hf-service">Service</label><select id="hf-service" name="service" required><option value="">Choose a service</option><option>Home and apartment cleaning</option><option>Sofa and carpet steam cleaning</option><option>Water tank washing and sterilising</option><option>Pool cleaning</option><option>Pest control</option><option>Moth control</option><option>Pigeon deterrent</option><option>AC and duct cleaning</option><option>Mattress cleaning</option><option>Curtain cleaning</option><option>Mould removal</option><option>Roof and tank insulation</option><option>Water quality testing</option><option>Something else</option></select></div>
+<div class="hf-field"><label for="hf-when">Preferred time</label><select id="hf-when" name="when" required><option>Now</option><option>Tomorrow</option><option>This week</option></select></div>
 </div>
 <button class="hf-submit" type="submit">Send the request on WhatsApp</button>
 <p class="hf-note">The button opens WhatsApp with your details filled in. We reply to confirm the date and the price.</p>
@@ -119,9 +121,27 @@
 <details class="sakan-footer-all"><summary>All our service pages</summary><div class="fgrid"><div><p class="fh"><a href="/en/services/general-cleaning/">Cleaning company in Yanbu</a></p><a href="/en/services/general-cleaning/apartments/">Apartment cleaning in Yanbu</a><a href="/en/services/general-cleaning/villas/">Villa cleaning in Yanbu</a><a href="/en/services/general-cleaning/houses/">House cleaning in Yanbu</a><a href="/en/services/general-cleaning/commercial-buildings/">Building, hotel and clinic cleaning in Yanbu</a></div><div><p class="fh"><a href="/en/services/steam-cleaning/">Steam cleaning in Yanbu</a></p><a href="/en/services/steam-cleaning/sofa/">Sofa steam cleaning in Yanbu</a><a href="/en/services/steam-cleaning/carpet/">Carpet steam cleaning in Yanbu</a><a href="/en/services/steam-cleaning/moquette/">Moquette cleaning in Yanbu</a><a href="/en/services/steam-cleaning/furniture/">Upholstery steam cleaning in Yanbu</a></div><div><p class="fh"><a href="/en/services/tank-cleaning/">Water tank cleaning in Yanbu</a></p><a href="/en/services/tank-cleaning/washing/">Water tank washing in Yanbu</a><a href="/en/services/tank-cleaning/sterilization/">Water tank sterilisation in Yanbu</a></div></div></details><p class="sakan-footer-fine">© Sakan Home Services</p></div></footer>
 <div class="fab"><a class="c" href="tel:+201143365403">Call now</a><a class="w" href="https://wa.me/201143365403?text=Hello%2C%20I%20would%20like%20a%20quote%20for%20home%20cleaning.%20My%20city%20and%20neighbourhood%3A" target="_blank" rel="noopener">WhatsApp</a></div>
 <script>(function(){var f=document.getElementById('hero-request');if(!f)return;
+var R=[{"ar":"منطقة المدينة المنورة","en":"Madinah Region","cityAr":"ينبع","cityEn":"Yanbu","districts":["العزيزية","السميري","الشربتلي","البندر","المشهد","الصواري","الفهد","الجامعة العربية","المرجان","اللؤلؤ","الياقوت","المسرّة","الحوراء","النخيل","البحيرة","رضوى"]},{"ar":"منطقة مكة المكرمة","en":"Makkah Region","cityAr":"رابغ","cityEn":"Rabigh","districts":["الصبوح","السوق","الجود","الفرنيسية الشرقية","الصليب الشرقي","الصليب الغربي","الصمد","النسيم","النعيم","الربوة"]},{"ar":"منطقة حائل","en":"Hail Region","cityAr":"حائل","cityEn":"Hail","districts":["الجامعيين","برزان","مغيضة","الوسيطاء","النقرة","صبابة","المطار","العزيزية","المنتزه الغربي","المنتزه الشرقي","المصيف","الزبارة","الزهراء","السمراء","الخزامى","الرصف","الشفاء","الوادي","لبدة","سماح","المزعبر","السويفلة","النسية"]}];
+var rs=f.elements['region'],cs=f.elements['city'],ds=f.elements['district'];
+function fill(sel,items,ph){sel.innerHTML='<option value="">'+ph+'</option>'+items.map(function(v){return '<option>'+v+'</option>'}).join('');}
+fill(rs,R.map(function(r){return 'false'?r.ar:r.en}),rs.options[0].textContent);
+rs.addEventListener('change',function(){var r=R.filter(function(x){return ('false'?x.ar:x.en)===rs.value})[0];
+ cs.disabled=!r;fill(cs,r?[('false'?r.cityAr:r.cityEn)]:[],cs.options[0].textContent);if(r)cs.selectedIndex=1;
+ ds.disabled=true;fill(ds,[],'District');});
+cs.addEventListener('change',function(){var r=R.filter(function(x){return ('false'?x.cityAr:x.cityEn)===cs.value})[0];
+ ds.disabled=!r;fill(ds,r?r.districts.concat(['Another district']):[],'District');});
 f.addEventListener('submit',function(e){e.preventDefault();
 function v(n){var el=f.elements[n];return el&&el.value?el.value.trim():''}
-var msg='Service request from the Sakan website\n'+'Name: '+v('name')+'\n'+'Mobile: '+v('phone')+'\n'+'Service: '+v('service')+'\n'+'City and district: '+v('area')+'\n'+'When: '+v('when');
+var msg='Service request from the Sakan website
+'+'Name: '+v('name')+'
+'+'Mobile: '+v('phone')+'
+'+'Region: '+v('region')+'
+'+'City: '+v('city')+'
+'+'District: '+v('district')+'
+'+'Service: '+v('service')+'
+'+'Preferred time: '+v('when');
+if(v('msg'))msg+='
+'+'Notes: '+v('msg');
 window.open('https://wa.me/201143365403?text='+encodeURIComponent(msg),'_blank','noopener');});})();</script><script src="/menu.js?v=2" defer></script>
 
 <script src="/search.js?v=2" defer></script>
