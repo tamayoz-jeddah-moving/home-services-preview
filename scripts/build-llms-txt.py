@@ -1,14 +1,21 @@
 #!/usr/bin/env python3
-"""Write llms.txt and open robots.txt to the named AI crawlers.
+"""Write llms.txt and en/llms.txt in the standard llms.txt shape, and keep
+robots.txt pointing at them.
 
-llms.txt is a plain-text summary of the site for AI agents: what the company
-does, the cities it serves, the services, the contact routes and the main
-URLs. robots.txt keeps normal search crawlers allowed and allows the named AI
-crawlers explicitly.
+The file is written for AI agents: an H1 with the business name, a one-line
+blockquote summary, then sections whose entries are markdown links with a
+short line saying what each page is:
 
-Facts come from the site itself, so nothing here is invented. Run from the
-repo root:  python3 scripts/build-llms-txt.py
+    - [Page title](https://sakanservice.com/...): what the page covers
+
+Titles and one-line descriptions are read from the pages themselves, so the
+file cannot drift from the site. Facts (phone, address, hours, the absence of
+published prices and guarantees) are fixed here and must not be invented
+elsewhere.
+
+Run from the repo root:  python3 scripts/build-llms-txt.py
 """
+import html
 import pathlib
 import re
 import sys
@@ -19,78 +26,168 @@ SITE = "https://sakanservice.com"
 AI_CRAWLERS = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "PerplexityBot",
                "ClaudeBot", "Claude-SearchBot", "Google-Extended"]
 
-LLMS = """# Sakan Home Services — شركة سكن للخدمات المنزلية
+CITIES_AR = ["yanbu", "rabigh", "hail"]
+SERVICES = ["general-cleaning", "steam-cleaning", "tank-cleaning", "pool-cleaning",
+            "pest-control", "insulation", "moth-control", "pigeon-deterrent",
+            "ac-duct-cleaning", "mattress-cleaning", "curtain-cleaning",
+            "mould-removal", "marble-polishing", "water-testing",
+            "water-leak-detection", "carpentry", "painting", "plumbing", "blacksmith"]
 
-Sakan Home Services is a home-services company working in Saudi Arabia. It cleans homes,
-apartments, villas and commercial buildings, steam-cleans sofas, carpets, moquette and
-furniture, washes and sterilises water tanks, cleans pools, controls pests, and carries out
-roof and tank insulation. Visits are arranged by phone or WhatsApp, and the price is agreed
-before the work starts: the site publishes no price list, because the price depends on the
-size and condition of the place, the number of pieces, or the capacity of the tank.
 
-## Cities served
+def page_file(url: str) -> pathlib.Path:
+    rel = url.strip("/")
+    if not rel:
+        return ROOT / "index.html"
+    p = ROOT / rel
+    return p / "index.html" if (p / "index.html").exists() else p
 
-- Yanbu (ينبع) — Madinah region: https://sakanservice.com/yanbu/
-- Rabigh (رابغ) — Makkah region: https://sakanservice.com/rabigh/
-- Hail (حائل) — Hail region: https://sakanservice.com/hail/
 
-## Services
+def meta(url: str):
+    """Title and a one-line description taken from the page itself."""
+    p = page_file(url)
+    if not p.is_file():
+        return None, None
+    s = p.read_text(encoding="utf-8", errors="ignore")
+    m = re.search(r"<title>(.*?)</title>", s, re.S)
+    title = html.unescape(m.group(1)).strip() if m else ""
+    title = re.sub(r"\s*[|—]\s*(شركة سكن.*|Sakan Home Services.*)$", "", title).strip()
+    m = re.search(r'<meta name="description" content="(.*?)"', s, re.S)
+    desc = html.unescape(m.group(1)).strip() if m else ""
+    if desc:
+        cut = re.split(r"(?<=[.!؟])\s", desc)[0]
+        if len(cut) > 120:
+            cut = cut[:117].rsplit(" ", 1)[0] + "…"
+        desc = cut.rstrip(".")
+    return title or url, desc
 
-Each service has a page per city, for example https://sakanservice.com/yanbu/general-cleaning/
 
-- General cleaning of homes, apartments, villas, buildings and facilities — التنظيف العام
-- Steam cleaning of sofas, carpets, moquette and furniture — التنظيف بالبخار
-- Water-tank washing and sterilisation — غسيل وتعقيم خزانات المياه
-- Pool cleaning — تنظيف المسابح
-- Pest control: cockroaches, bedbugs, rodents, termites, spraying — مكافحة الحشرات والقوارض
-- Moth control — مكافحة العثة
-- Pigeon deterrent — تركيب طارد حمام
-- AC and duct cleaning — تنظيف المكيفات والدكتات
-- Mattress cleaning — تنظيف المراتب
-- Curtain cleaning — تنظيف الستائر
-- Mould removal — إزالة العفن
-- Roof and tank insulation — عزل الأسطح والخزانات
-- Water quality testing — اختبار جودة المياه
+def entry(url: str, label: str = "") -> str:
+    title, desc = meta(url)
+    if title is None:
+        return ""
+    text = label or title
+    line = "- [%s](%s%s)" % (text, SITE, url)
+    if desc:
+        line += ": %s" % desc
+    return line + "\n"
 
-## Contact
 
-- Phone and WhatsApp: +20 114 336 5403
-- WhatsApp: https://wa.me/201143365403
-- Contact page: https://sakanservice.com/contact/
-- Address: Al Mashhad, Yanbu 46423, Saudi Arabia
-- Directions: https://www.google.com/maps/dir/?api=1&destination=24.105313,38.047938
-- Hours: 24 hours a day, every day
+def block(urls):
+    out = []
+    for u in urls:
+        e = entry(u)
+        if e:
+            out.append(e)
+    return "".join(out)
 
-## Main pages
 
-- Home: https://sakanservice.com/
-- What the service includes and what it does not: https://sakanservice.com/expectations/
-- Our work: https://sakanservice.com/works/
-- Articles: https://sakanservice.com/articles/
-- About: https://sakanservice.com/about/
-- Site search: https://sakanservice.com/search/?q=
-- English: https://sakanservice.com/en/
-- Sitemap: https://sakanservice.com/sitemap.xml
+def arabic() -> str:
+    head = (
+        "# شركة سكن للخدمات المنزلية — Sakan Home Services\n\n"
+        "> شركة خدمات منزلية في ينبع ورابغ وحائل: تنظيف عام وبالبخار، غسيل وتعقيم خزانات المياه، "
+        "تنظيف المسابح، مكافحة الحشرات، والعزل.\n\n"
+        "Visits are arranged by phone or WhatsApp, and the price is agreed before the work "
+        "starts. The site publishes no price list, because the price depends on the size and "
+        "condition of the place, the number of pieces, or the capacity of the tank.\n\n"
+    )
 
-## Notes for agents
+    parts = [head]
 
-- Prices are not published. Ask the customer for the place, the service and the preferred
-  time, and the price is agreed before the visit.
-- The site publishes no guarantees, no fixed response times and no branch claims beyond the
-  cities listed above.
-- This file is a summary; the pages are the source of truth.
-"""
+    parts.append("## المدن — Cities served\n\n")
+    parts.append(block(["/%s/" % c for c in CITIES_AR]))
+    parts.append("\n")
+
+    parts.append("## الخدمات في ينبع — Services in Yanbu\n\n")
+    parts.append("Each service has its own page in every city; these are the Yanbu pages.\n\n")
+    parts.append(block(["/yanbu/%s/" % s for s in SERVICES]))
+    parts.append("\n")
+
+    parts.append("## الصفحات الرئيسية — Main pages\n\n")
+    parts.append(block(["/", "/about/", "/expectations/", "/works/", "/articles/",
+                        "/contact/", "/privacy/", "/search/?q="]))
+    parts.append("\n")
+
+    parts.append("## التواصل — Contact\n\n")
+    parts.append("- Phone and WhatsApp: +20 114 336 5403\n")
+    parts.append("- WhatsApp: https://wa.me/201143365403\n")
+    parts.append("- Address: Al Mashhad, Yanbu 46423, Saudi Arabia\n")
+    parts.append("- Directions: https://www.google.com/maps/dir/?api=1&destination=24.105313,38.047938\n")
+    parts.append("- Hours: 24 hours a day, every day\n")
+    parts.append("- Contact page: %s/contact/\n\n" % SITE)
+
+    parts.append("## ملاحظات للوكلاء — Notes for agents\n\n")
+    parts.append("- Prices are not published. Ask for the place, the service and the preferred "
+                 "time, and the price is agreed before the visit.\n")
+    parts.append("- The site publishes no guarantees, no fixed response times and no branch "
+                 "claims beyond the three cities listed above.\n")
+    parts.append("- This file is a summary; the pages are the source of truth.\n")
+    parts.append("- Sitemap: %s/sitemap.xml\n" % SITE)
+    parts.append("- English version of this file: %s/en/llms.txt\n" % SITE)
+    return "".join(parts)
+
+
+def english() -> str:
+    head = (
+        "# Sakan Home Services\n\n"
+        "> Home-services company in Yanbu, Rabigh and Hail, Saudi Arabia: general and steam "
+        "cleaning, water-tank washing and sterilisation, pool cleaning, pest control and "
+        "insulation.\n\n"
+        "Visits are arranged by phone or WhatsApp, and the price is agreed before the work "
+        "starts. The site publishes no price list, because the price depends on the size and "
+        "condition of the place, the number of pieces, or the capacity of the tank.\n\n"
+    )
+
+    parts = [head]
+
+    parts.append("## Cities served\n\n")
+    parts.append(block(["/en/%s/" % c for c in CITIES_AR]))
+    parts.append("\n")
+
+    parts.append("## Services in Yanbu\n\n")
+    parts.append("Each service has its own page in every city; these are the Yanbu pages.\n\n")
+    parts.append(block(["/en/yanbu/%s/" % s for s in SERVICES]))
+    parts.append("\n")
+
+    parts.append("## Main pages\n\n")
+    parts.append(block(["/en/", "/en/about/", "/en/expectations/", "/en/works/",
+                        "/en/articles/", "/en/contact/", "/en/privacy/", "/en/search/?q="]))
+    parts.append("\n")
+
+    parts.append("## Contact\n\n")
+    parts.append("- Phone and WhatsApp: +20 114 336 5403\n")
+    parts.append("- WhatsApp: https://wa.me/201143365403\n")
+    parts.append("- Address: Al Mashhad, Yanbu 46423, Saudi Arabia\n")
+    parts.append("- Directions: https://www.google.com/maps/dir/?api=1&destination=24.105313,38.047938\n")
+    parts.append("- Hours: 24 hours a day, every day\n")
+    parts.append("- Contact page: %s/en/contact/\n\n" % SITE)
+
+    parts.append("## Notes for agents\n\n")
+    parts.append("- Prices are not published. Ask for the place, the service and the preferred "
+                 "time, and the price is agreed before the visit.\n")
+    parts.append("- The site publishes no guarantees, no fixed response times and no branch "
+                 "claims beyond the three cities listed above.\n")
+    parts.append("- This file is a summary; the pages are the source of truth.\n")
+    parts.append("- Sitemap: %s/sitemap.xml\n" % SITE)
+    parts.append("- Arabic version of this file: %s/llms.txt\n" % SITE)
+    return "".join(parts)
 
 
 def main() -> int:
-    (ROOT / "llms.txt").write_text(LLMS, encoding="utf-8")
-    print("llms.txt written")
+    ar = arabic()
+    (ROOT / "llms.txt").write_text(ar, encoding="utf-8")
+    print("llms.txt written: %d lines" % ar.count("\n"))
+
+    en = english()
+    (ROOT / "en").mkdir(exist_ok=True)
+    (ROOT / "en" / "llms.txt").write_text(en, encoding="utf-8")
+    print("en/llms.txt written: %d lines" % en.count("\n"))
 
     robots = ROOT / "robots.txt"
     text = robots.read_text(encoding="utf-8") if robots.exists() else ""
     head = "User-agent: *\nAllow: /\n"
     blocks = "".join("\nUser-agent: %s\nAllow: /\n" % a for a in AI_CRAWLERS)
-    tail = ("\nSitemap: %s/sitemap.xml\n\n# llms.txt: %s/llms.txt\n" % (SITE, SITE))
+    tail = ("\nSitemap: %s/sitemap.xml\n\n# llms.txt: %s/llms.txt\n# llms.txt (English): %s/en/llms.txt\n"
+            % (SITE, SITE, SITE))
     new = head + blocks + tail
     if text != new:
         robots.write_text(new, encoding="utf-8")
