@@ -56,6 +56,20 @@
   .hs-duo h3{font-size:1.05rem;margin-bottom:8px}
   .hs-duo p.hs-sub-lead{line-height:1.9;margin-bottom:12px}
 }
+/* service areas: swipe carousel, one card per city, services as tiles */
+.hs-cities.hs-sw{grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--hs-gap)}
+.hs-city .hs-links.hs-tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.hs-city .hs-links.hs-tiles li{min-width:0;display:flex}
+.hs-city .hs-links.hs-tiles a{display:block;width:100%;padding:9px 10px;background:#F4F8F8;border:1px solid var(--line);
+  border-radius:10px;font-size:.83rem;line-height:1.55;font-weight:700;color:var(--petrol);text-align:center}
+.hs-city .hs-links.hs-tiles a:hover{background:#EAF3F2;color:var(--petrol);text-decoration:none}
+@media (max-width:900px){
+  .hs-cities.hs-sw{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:84%;gap:12px;
+    overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;
+    padding:2px 0 10px;scrollbar-width:none}
+  .hs-cities.hs-sw::-webkit-scrollbar{display:none}
+  .hs-cities.hs-sw>.hs-city{scroll-snap-align:start}
+}
 </style>
 </head><body>
 
@@ -201,34 +215,34 @@
 <section class="hs-sec hs-areas" id="service-areas" aria-labelledby="service-areas-title">
 <header class="hs-head"><h2 id="service-areas-title">مناطق الخدمة</h2>
 <p>نبدأ من ينبع، ونخدم حائل ورابغ، ونصل إلى بقية مدن المملكة.</p></header>
-<div class="hs-cities">
+<div class="hs-cities hs-sw">
 <div class="hs-city"><h3><a href="/yanbu/">ينبع</a></h3><small>كل خدمات سكن في ينبع</small>
-<ul class="hs-links">
+<ul class="hs-links hs-tiles">
 <li><a href="/yanbu/general-cleaning/">شركة تنظيف بينبع</a></li>
 <li><a href="/yanbu/steam-cleaning/">شركة تنظيف بالبخار بينبع</a></li>
 <li><a href="/yanbu/tank-cleaning/">شركة تنظيف خزانات بينبع</a></li>
 <li><a href="/yanbu/pest-control/">شركة مكافحة حشرات بينبع</a></li>
 <li><a href="/yanbu/pool-cleaning/">شركة تنظيف مسابح بينبع</a></li>
 <li><a href="/yanbu/insulation/">شركة عزل بينبع</a></li>
-</ul></div>
+<li><a href="/yanbu/pigeon-deterrent/">شركة تركيب طارد حمام بينبع</a></li><li><a href="/yanbu/moth-control/">شركة مكافحة العثة بينبع</a></li><li><a href="/yanbu/marble-polishing/">شركة جلي رخام بينبع</a></li><li><a href="/yanbu/blacksmith/">حداد بينبع</a></li></ul></div>
 <div class="hs-city"><h3><a href="/hail/">حائل</a></h3><small>كل خدمات سكن في حائل</small>
-<ul class="hs-links">
+<ul class="hs-links hs-tiles">
 <li><a href="/hail/general-cleaning/">شركة تنظيف بحائل</a></li>
 <li><a href="/hail/steam-cleaning/">شركة تنظيف بالبخار بحائل</a></li>
 <li><a href="/hail/tank-cleaning/">شركة تنظيف خزانات بحائل</a></li>
 <li><a href="/hail/pest-control/">شركة مكافحة حشرات بحائل</a></li>
 <li><a href="/hail/pool-cleaning/">شركة تنظيف مسابح بحائل</a></li>
 <li><a href="/hail/insulation/">شركة عزل بحائل</a></li>
-</ul></div>
+<li><a href="/hail/pigeon-deterrent/">شركة تركيب طارد حمام بحائل</a></li><li><a href="/hail/moth-control/">شركة مكافحة العثة بحائل</a></li><li><a href="/hail/marble-polishing/">شركة جلي رخام بحائل</a></li><li><a href="/hail/blacksmith/">حداد بحائل</a></li></ul></div>
 <div class="hs-city"><h3><a href="/rabigh/">رابغ</a></h3><small>كل خدمات سكن في رابغ</small>
-<ul class="hs-links">
+<ul class="hs-links hs-tiles">
 <li><a href="/rabigh/general-cleaning/">شركة تنظيف برابغ</a></li>
 <li><a href="/rabigh/steam-cleaning/">شركة تنظيف بالبخار برابغ</a></li>
 <li><a href="/rabigh/tank-cleaning/">شركة تنظيف خزانات برابغ</a></li>
 <li><a href="/rabigh/pest-control/">شركة مكافحة حشرات برابغ</a></li>
 <li><a href="/rabigh/pool-cleaning/">شركة تنظيف مسابح برابغ</a></li>
 <li><a href="/rabigh/insulation/">شركة عزل برابغ</a></li>
-</ul></div>
+<li><a href="/rabigh/pigeon-deterrent/">شركة تركيب طارد حمام برابغ</a></li><li><a href="/rabigh/moth-control/">شركة مكافحة العثة برابغ</a></li><li><a href="/rabigh/marble-polishing/">شركة جلي رخام برابغ</a></li><li><a href="/rabigh/blacksmith/">حداد برابغ</a></li></ul></div>
 </div>
 <p class="hs-note">نضيف أدلة الخدمات للمدن تباعًا؛ وإن لم تجد مدينتك أعلاه، يمكنك التواصل معنا مباشرةً.</p>
 <p class="hs-actions"><a class="sec-btn" href="/contact/">اطلب زيارة</a></p>
