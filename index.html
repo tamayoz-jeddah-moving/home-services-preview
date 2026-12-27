@@ -294,7 +294,6 @@ Array.prototype.forEach.call(pick.querySelectorAll("a"),function(p2){var on=(p2=
   if (reduce || !window.IntersectionObserver || !window.requestAnimationFrame) return;
 
   var running = false;
-  var inView = false;
 
   function run() {
     if (running) return;
@@ -312,10 +311,10 @@ Array.prototype.forEach.call(pick.querySelectorAll("a"),function(p2){var on=(p2=
     requestAnimationFrame(tick);
   }
 
+  // every time the strip comes into view, from above or below, it counts again
   var io = new IntersectionObserver(function (entries) {
     entries.forEach(function (entry) {
-      if (entry.isIntersecting && !inView) { inView = true; run(); }
-      else if (!entry.isIntersecting) { inView = false; }
+      if (entry.isIntersecting) run();
     });
   }, { threshold: 0.45 });
 
