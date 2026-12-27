@@ -111,9 +111,10 @@ def details_block(groups, summary) -> str:
 
 
 def build_ar(base: str) -> str:
-    head, rest = base.split('<details class="sakan-footer-all">', 1)
-    tail = "<p class=\"sakan-footer-fine\">" + rest.split('<p class="sakan-footer-fine">', 1)[1]
-    return head + details_ar() + tail
+    """The Arabic footer is the home page footer as it stands, including its
+    "all service pages" block. That block is maintained by
+    scripts/footer-services-block.py, so rebuilding it here would undo that work."""
+    return base
 
 
 def build_en(base_ar: str) -> str:
@@ -153,6 +154,7 @@ def columns_en() -> str:
            ("/en/rabigh/", "Cleaning company in Rabigh"),
            ("/en/hail/", "Cleaning company in Hail")]
     about = [("/en/about/", "About us"),
+             ("/en/expectations/", "What the service includes"),
              ("/en/", "Home services in Saudi Arabia"),
              ("/en/works/", "Our work"),
              ("/en/articles/", "Articles"),
