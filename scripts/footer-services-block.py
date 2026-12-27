@@ -86,6 +86,8 @@ def main():
     for rel in [r for r in listed.decode('utf-8').split('\0') if r]:
         path = ROOT / rel
         s = path.read_text(encoding='utf-8')
+        if re.search(r'<html[^>]*lang="en"', s):
+            continue  # English pages carry the English block, set by apply-footer.py
         m = re.search(r'<details class="sakan-footer-all">.*?</details>', s, re.S)
         if not m or m.group(0) == new:
             continue
