@@ -32,6 +32,12 @@ BODY_CAP = 6000
 SKIP = {"/search/", "/en/search/", "/404/", "/404.html"}
 
 
+def is_stub(raw: str) -> bool:
+    """A page that only says the content moved belongs nowhere in the index."""
+    return ("انتقلت هذه الصفحة" in raw or "This page has moved" in raw
+            or '<meta http-equiv="refresh"' in raw)
+
+
 def page_for(url: str) -> pathlib.Path:
     if url == "/":
         return ROOT / "index.html"
@@ -96,6 +102,8 @@ def rebuild(path: pathlib.Path, want_en: bool) -> int:
         if not page.exists():
             continue
         raw = page.read_text(encoding="utf-8")
+        if is_stub(raw):
+            continue
         title, desc = title_and_desc(raw)
         if title and e.get("t") != title:
             e["t"] = title
@@ -122,6 +130,8 @@ def rebuild(path: pathlib.Path, want_en: bool) -> int:
         if url.startswith("/en/") != want_en or url in SKIP or url in have:
             continue
         raw = page.read_text(encoding="utf-8")
+        if is_stub(raw):
+            continue
         title, desc = title_and_desc(raw)
         if not title:
             continue
@@ -132,12 +142,14 @@ def rebuild(path: pathlib.Path, want_en: bool) -> int:
         print("  new entry: %s" % url)
 
     # entries whose page is gone
-    gone = [e["u"] for e in entries if not page_for(e["u"]).exists()]
+    gone = [e["u"] for e in entries
+            if not page_for(e["u"]).exists()
+            or is_stub(page_for(e["u"]).read_text(encoding="utf-8"))]
     if gone:
         entries = [e for e in entries if e["u"] not in gone]
         changed += len(gone)
         for u in gone:
-            print("  dropped, page is gone: %s" % u)
+            print("  dropped, page is a redirect or gone: %s" % u)
 
     if changed:
         lines = ",\n".join(json.dumps(e, ensure_ascii=False) for e in entries)
