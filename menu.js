@@ -31,6 +31,11 @@
         { t: 'link', h: P + '/en/services/tank-cleaning/', label: 'Tank cleaning' }
       ] }
     ] },
+    { t: 'grp', label: 'Cities', items: [
+      { t: 'link', h: P + '/en/yanbu/', label: 'Yanbu' },
+      { t: 'link', h: P + '/en/rabigh/', label: 'Rabigh' },
+      { t: 'link', h: P + '/en/hail/', label: 'Hail' }
+    ] },
     { t: 'hr' },
     { t: 'link', h: P + '/en/works/', label: 'Our work' },
     { t: 'link', h: P + '/en/articles/', label: 'Articles' },

@@ -54,10 +54,32 @@
     return out + esc(raw.slice(pos));
   }
 
-  var IDX = (window.SAKAN_SEARCH || []).map(function (e) {
-    return { u: e.u, t: e.t, d: e.d, tn: nz(e.t), hn: nz(e.h), bn: nz(e.b) };
-  });
-  var isEn = (document.documentElement.lang || 'ar').slice(0, 2) === 'en';
+  /* The index (search-index.js) is no longer loaded with every page: it is
+     fetched the first time someone opens the search box or the results page. */
+  var IDX = [], idxLoading = false, idxQueued = [];
+  function idxLang() { return (document.documentElement.lang || 'ar').slice(0, 2) === 'en'; }
+  function buildIdx() {
+    if (IDX.length || !window.SAKAN_SEARCH) return;
+    IDX = window.SAKAN_SEARCH.map(function (e) {
+      return { u: e.u, t: e.t, d: e.d, tn: nz(e.t), hn: nz(e.h), bn: nz(e.b) };
+    });
+  }
+  function loadIdx(cb) {
+    if (cb) idxQueued.push(cb);
+    if (window.SAKAN_SEARCH) { buildIdx(); flushIdx(); return; }
+    if (idxLoading) return;
+    idxLoading = true;
+    var s = document.createElement('script');
+    s.src = idxLang() ? '/search-index-en.js' : '/search-index.js';
+    s.onload = function () { idxLoading = false; buildIdx(); flushIdx(); };
+    s.onerror = function () { idxLoading = false; idxQueued = []; };
+    document.head.appendChild(s);
+  }
+  function flushIdx() {
+    var q = idxQueued.slice(); idxQueued = [];
+    q.forEach(function (f) { try { f(); } catch (e) {} });
+  }
+  var isEn = idxLang();
   var SEARCH_URL = isEn ? '/en/search/' : '/search/';
   var T = isEn
     ? { ph: 'Search this site…', none: 'No page on this site contains', open: 'Search the site', close: 'Close search',
@@ -86,6 +108,7 @@
   }
 
   function render() {
+    if (!IDX.length) { loadIdx(render); return; }
     var raw = input.value.trim();
     var q = nz(raw);
     var toks = q ? q.split(' ').filter(Boolean) : [];
@@ -159,6 +182,7 @@
 
   function open() {
     if (!built) build();
+    loadIdx(function () { if (input) render(); });
     scrim.classList.add('on');
     box.classList.add('on');
     document.body.classList.add('sr-lock');
@@ -188,6 +212,7 @@
     var LIMIT = 40;
 
     function run(push) {
+      if (!IDX.length) { loadIdx(function () { run(push); }); return; }
       var raw = (field.value || '').trim();
       var q = nz(raw);
       var toks = q ? q.split(' ').filter(Boolean) : [];
