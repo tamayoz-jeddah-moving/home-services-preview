@@ -98,6 +98,9 @@ layout: null
 <url><loc>https://sakanservice.com/articles/ac-duct-cleaning-rabigh/</loc><lastmod>2026-12-26</lastmod><priority>0.8</priority></url>
 <url><loc>https://sakanservice.com/articles/mould-removal-rabigh/</loc><lastmod>2026-12-26</lastmod><priority>0.8</priority></url>
 <url><loc>https://sakanservice.com/articles/mattress-cleaning-rabigh/</loc><lastmod>2026-12-26</lastmod><priority>0.8</priority></url>
+<url><loc>https://sakanservice.com/articles/hail-roof-insulation/</loc><lastmod>2026-12-26</lastmod><priority>0.8</priority></url>
+<url><loc>https://sakanservice.com/articles/hail-pool-restart/</loc><lastmod>2026-12-26</lastmod><priority>0.8</priority></url>
+<url><loc>https://sakanservice.com/articles/rabigh-curtain-cleaning/</loc><lastmod>2026-12-26</lastmod><priority>0.8</priority></url>
 {% assign coverage_cities = site.pages | where: 'sakan_section', 'coverage-city' %}{% for city in coverage_cities %}
 <url><loc>https://sakanservice.com{{ city.url | xml_escape }}</loc><priority>0.8</priority></url>{% endfor %}
 <url><loc>https://sakanservice.com/hail/insulation/</loc><lastmod>2026-12-26</lastmod><priority>0.7</priority></url>
