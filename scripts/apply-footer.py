@@ -149,11 +149,9 @@ def build_en(base_ar: str) -> str:
 
 
 def columns_en() -> str:
-    key = [("/en/services/general-cleaning/", "Cleaning company in Yanbu"),
-           ("/en/services/steam-cleaning/", "Steam cleaning in Yanbu"),
-           ("/en/services/tank-cleaning/", "Water tank cleaning in Yanbu"),
-           ("/en/works/", "Our cleaning work in Yanbu"),
-           ("/en/articles/", "Cleaning articles for Yanbu")]
+    key = [("/en/yanbu/", "Cleaning company in Yanbu"),
+           ("/en/rabigh/", "Cleaning company in Rabigh"),
+           ("/en/hail/", "Cleaning company in Hail")]
     about = [("/en/about/", "About us"),
              ("/en/", "Home services in Saudi Arabia"),
              ("/en/works/", "Our work"),
