@@ -17,6 +17,10 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = 'https://sakanservice.com'
 SKIP = {'404.html'}
+# Pages another agent owns: it publishes service cards and menu entries into them, and
+# any write from here erases its work. Changes there are requested through main instead.
+OWNED = {"index.html", "menu.js", "yanbu/index.html", "rabigh/index.html", "hail/index.html"}
+
 
 NAV = re.compile(r'<nav class="crumb"[^>]*>(.*?)</nav>', re.S)
 ANCHOR = re.compile(r'<a[^>]*href="([^"]+)"[^>]*>(.*?)</a>', re.S)
@@ -40,7 +44,7 @@ def main():
     added, skipped = 0, []
     for path in sorted(ROOT.rglob('*.html')):
         rel = path.relative_to(ROOT).as_posix()
-        if '.git' in rel or rel in SKIP or not path.is_file():
+        if '.git' in rel or rel in SKIP or rel in OWNED or not path.is_file():
             continue
         s = path.read_text(encoding='utf-8')
         m = NAV.search(s)

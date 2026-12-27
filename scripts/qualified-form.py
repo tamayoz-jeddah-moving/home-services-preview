@@ -172,11 +172,16 @@ window.open('https://wa.me/201143365403?text='+encodeURIComponent(msg),'_blank',
         labels["district"], labels["service"], labels["when"], labels["msg"])
 
 
+# Pages another agent owns: it publishes service cards and menu entries into them, and
+# any write from here erases its work. Changes there are requested through main instead.
+OWNED = {"index.html", "menu.js", "yanbu/index.html", "rabigh/index.html", "hail/index.html"}
+
+
 def main() -> int:
     changed = 0
     for page in sorted(ROOT.rglob("*.html")):
         rel = page.relative_to(ROOT).as_posix()
-        if rel.startswith("scripts/"):
+        if rel.startswith("scripts/") or rel in OWNED:
             continue
         s = page.read_text(encoding="utf-8")
         m = re.search(r'<form class="(hero-form|contact-form)" id="(hero-request|contact-form)">(.*?)</form>',

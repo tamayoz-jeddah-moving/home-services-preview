@@ -42,6 +42,11 @@ def alternates(raw: str) -> dict:
             for m in re.finditer(r'<link rel="alternate" hreflang="([^"]+)" href="' + re.escape(SITE) + r'([^"]*)"', raw)}
 
 
+# Pages another agent owns: it publishes service cards and menu entries into them, and
+# any write from here erases its work. Changes there are requested through main instead.
+OWNED = {"index.html", "menu.js", "yanbu/index.html", "rabigh/index.html", "hail/index.html"}
+
+
 def main() -> int:
     missing, changed = [], 0
     for page in sorted((ROOT / "en").rglob("*.html")):
@@ -55,6 +60,8 @@ def main() -> int:
         ar = file_for(ar_path)
         if ar is None:
             missing.append((en_url, ar_path))
+            continue
+        if ar.relative_to(ROOT).as_posix() in OWNED:
             continue
         s = ar.read_text(encoding="utf-8")
         orig = s

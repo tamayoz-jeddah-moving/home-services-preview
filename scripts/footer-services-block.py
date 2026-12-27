@@ -79,12 +79,17 @@ def block():
             '<div class="fgrid">' + ''.join(column(*c) for c in CITIES) + '</div></details>')
 
 
+# Pages another agent owns: it publishes service cards and menu entries into them, and
+# any write from here erases its work. Changes there are requested through main instead.
+OWNED = {"index.html", "menu.js", "yanbu/index.html", "rabigh/index.html", "hail/index.html"}
+
+
 def main():
     new = block()
     print('new block: %d characters' % len(new))
     changed = 0
     listed = subprocess.check_output(['git', 'ls-files', '-z', '*.html'], cwd=ROOT)
-    for rel in [r for r in listed.decode('utf-8').split('\0') if r]:
+    for rel in [r for r in listed.decode('utf-8').split('\0') if r and r not in OWNED]:
         path = ROOT / rel
         s = path.read_text(encoding='utf-8')
         if re.search(r'<html[^>]*lang="en"', s):

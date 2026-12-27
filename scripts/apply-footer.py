@@ -15,6 +15,10 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 HOME = ROOT / "index.html"
 SKIP = {"404.html"}
+# Pages another agent owns: it publishes service cards and menu entries into them, and
+# any write from here erases its work. Changes there are requested through main instead.
+OWNED = {"index.html", "menu.js", "yanbu/index.html", "rabigh/index.html", "hail/index.html"}
+
 
 TEL = "+201143365403"
 WA_AR = ("https://wa.me/201143365403?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85"
@@ -173,7 +177,7 @@ def main() -> int:
     changed, skipped = [], []
     for path in sorted(ROOT.rglob("*.html")):
         rel = path.relative_to(ROOT).as_posix()
-        if ".git" in rel or rel in SKIP:
+        if ".git" in rel or rel in SKIP or rel in OWNED:
             continue
         s = path.read_text(encoding="utf-8")
         i = s.find("<footer")

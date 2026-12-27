@@ -36,10 +36,15 @@ def li(label):
             '<span>%s</span></a></li>' % (TIKTOK, ICON, label))
 
 
+# Pages another agent owns: it publishes service cards and menu entries into them, and
+# any write from here erases its work. Changes there are requested through main instead.
+OWNED = {"index.html", "menu.js", "yanbu/index.html", "rabigh/index.html", "hail/index.html"}
+
+
 def main():
     rows = schemas = changed = 0
     for path in sorted(ROOT.rglob('*.html')):
-        if '.git' in path.as_posix():
+        if '.git' in path.as_posix() or path.relative_to(ROOT).as_posix() in OWNED:
             continue
         s = path.read_text(encoding='utf-8')
         orig = s

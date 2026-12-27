@@ -15,6 +15,10 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SKIP = {'404.html'}
+# Pages another agent owns: it publishes service cards and menu entries into them, and
+# any write from here erases its work. Changes there are requested through main instead.
+OWNED = {"index.html", "menu.js", "yanbu/index.html", "rabigh/index.html", "hail/index.html"}
+
 AR_LINK = '<li><a href="/expectations/">ما تشمله الخدمة وما لا تشمله</a></li>'
 EN_LINK = '<li><a href="/en/expectations/">What the service includes</a></li>'
 
@@ -23,7 +27,7 @@ def main():
     changed = []
     listed = subprocess.check_output(['git', 'ls-files', '-z', '*.html'], cwd=ROOT)
     for rel in [r for r in listed.decode('utf-8').split('\0') if r]:
-        if rel in SKIP:
+        if rel in SKIP or rel in OWNED:
             continue
         path = ROOT / rel
         s = path.read_text(encoding='utf-8')

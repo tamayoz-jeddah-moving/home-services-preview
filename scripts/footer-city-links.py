@@ -23,10 +23,15 @@ COLUMN = (
 PATTERN = re.compile(r'(<h2>أهم الروابط</h2><ul>)(.*?)(</ul>)', re.S)
 
 
+# Pages another agent owns: it publishes service cards and menu entries into them, and
+# any write from here erases its work. Changes there are requested through main instead.
+OWNED = {"index.html", "menu.js", "yanbu/index.html", "rabigh/index.html", "hail/index.html"}
+
+
 def main():
     changed = []
     listed = subprocess.check_output(['git', 'ls-files', '-z', '*.html'], cwd=ROOT)
-    for rel in [r for r in listed.decode('utf-8').split('\0') if r]:
+    for rel in [r for r in listed.decode('utf-8').split('\0') if r and r not in OWNED]:
         path = ROOT / rel
         if not path.is_file():
             continue
