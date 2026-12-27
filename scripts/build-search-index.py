@@ -1,19 +1,22 @@
 #!/usr/bin/env python3
 """Rebuild the site-search entries from the pages themselves.
 
-search-index.js and search-index-en.js hold one entry per page: u (url),
-t (title), d (description), h (keywords) and, on some pages, b (body text).
-The pages get edited and the index drifts, so site search keeps answering
-with text that is no longer on the page. This script puts each entry back in
-step with its page:
+search-index.js holds the Arabic pages and search-index-en.js the English
+ones. Each entry is u (url), t (title), d (description), h (keywords) and
+b (body text). Pages get edited, added and removed, and the index drifts, so
+site search answers with text that is no longer on the page, or misses pages
+that exist.
+
+This script puts the indexes back in step with the site:
 
   t  <- the page's <title>
   d  <- the page's meta description
-  b  <- the page's visible text, capped at 6000 characters, on entries that
-        already carry b
-  h  <- only for the home page entry, from its headings and service names
+  b  <- the page's visible text, capped at 6000 characters
+  h  <- the page's headings and its own links, with the footer left out
 
-Order and the set of pages are left alone; nothing is added or removed.
+It also adds an entry for any page that has none, and drops entries whose
+page no longer exists. The language of a page decides which index it belongs
+to: /en/... goes to search-index-en.js, everything else to search-index.js.
 
 Run from the repo root:  python3 scripts/build-search-index.py
 """
@@ -26,6 +29,7 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 FILES = ["search-index.js", "search-index-en.js"]
 BODY_CAP = 6000
+SKIP = {"/search/", "/en/search/", "/404/", "/404.html"}
 
 
 def page_for(url: str) -> pathlib.Path:
@@ -35,8 +39,21 @@ def page_for(url: str) -> pathlib.Path:
     return ROOT / rel if url.endswith(".html") else ROOT / rel / "index.html"
 
 
+def url_for(page: pathlib.Path) -> str:
+    rel = page.relative_to(ROOT).as_posix()
+    if rel == "index.html":
+        return "/"
+    if rel.endswith("/index.html"):
+        return "/" + rel[: -len("index.html")]
+    return "/" + rel
+
+
+def strip_front_matter(raw: str) -> str:
+    return re.sub(r"\A\s*---.*?---\s*", "", raw, flags=re.S)
+
+
 def visible_text(raw: str) -> str:
-    raw = re.sub(r"\A\s*---.*?---\s*", "", raw, flags=re.S)  # Jekyll front matter
+    raw = strip_front_matter(raw)
     raw = re.sub(r"<script.*?</script>|<style.*?</style>|<noscript.*?</noscript>", "", raw, flags=re.S)
     raw = re.sub(r"<[^>]+>", " ", raw)
     return re.sub(r"\s+", " ", html.unescape(raw)).strip()
@@ -50,16 +67,14 @@ def title_and_desc(raw: str):
     return title, desc
 
 
-def home_keywords(raw: str) -> str:
-    """Keywords for the home entry: what the page is about, section by section."""
-    raw = re.sub(r"\A\s*---.*?---\s*", "", raw, flags=re.S)  # Jekyll front matter
-    raw = raw.split("<footer")[0]  # the footer repeats on every page; not this page's subject
+def keywords(raw: str) -> str:
+    """What the page is about: its headings and the pages it links to itself."""
+    raw = strip_front_matter(raw).split("<footer")[0]
     parts = []
     for lvl in (1, 2, 3):
         for h in re.findall(r"<h%d[^>]*>(.*?)</h%d>" % (lvl, lvl), raw, re.S):
             parts.append(re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", h))).strip())
-    # the service and city links the page offers, so a search for a service finds the home page too
-    for a in re.findall(r'<a[^>]+href="(/(?:yanbu|rabigh|hail)/[^"]*)"[^>]*>(.*?)</a>', raw, re.S):
+    for a in re.findall(r'<a[^>]+href="(/(?:yanbu|rabigh|hail|en)/[^"]*)"[^>]*>(.*?)</a>', raw, re.S):
         parts.append(re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", a[1]))).strip())
     seen, out = set(), []
     for p in parts:
@@ -69,11 +84,13 @@ def home_keywords(raw: str) -> str:
     return " ".join(out)
 
 
-def rebuild(path: pathlib.Path) -> int:
+def rebuild(path: pathlib.Path, want_en: bool) -> int:
     src = path.read_text(encoding="utf-8")
     start, end = src.index("["), src.rindex("]") + 1
-    entries = json.loads(src[start:end])
+    entries = [e for e in json.loads(src[start:end])
+               if e["u"].startswith("/en/") == want_en]
     changed = 0
+
     for e in entries:
         page = page_for(e["u"])
         if not page.exists():
@@ -86,16 +103,42 @@ def rebuild(path: pathlib.Path) -> int:
         if desc and e.get("d") != desc:
             e["d"] = desc
             changed += 1
-        if "b" in e:
-            body = visible_text(raw)[:BODY_CAP]
-            if e["b"] != body:
-                e["b"] = body
-                changed += 1
-        if e["u"] == "/" and "h" in e:
-            kw = home_keywords(raw)
-            if e["h"] != kw:
-                e["h"] = kw
-                changed += 1
+        body = visible_text(raw)[:BODY_CAP]
+        if e.get("b") != body:
+            e["b"] = body
+            changed += 1
+        kw = keywords(raw)
+        if kw and e.get("h") != kw:
+            e["h"] = kw
+            changed += 1
+
+    # pages that have no entry yet
+    have = {e["u"] for e in entries}
+    for page in sorted(ROOT.rglob("*.html")):
+        rel = page.relative_to(ROOT).as_posix()
+        if rel.startswith("scripts/") or ".git" in rel:
+            continue
+        url = url_for(page)
+        if url.startswith("/en/") != want_en or url in SKIP or url in have:
+            continue
+        raw = page.read_text(encoding="utf-8")
+        title, desc = title_and_desc(raw)
+        if not title:
+            continue
+        entries.append({"u": url, "t": title, "d": desc,
+                        "h": keywords(raw), "b": visible_text(raw)[:BODY_CAP]})
+        have.add(url)
+        changed += 1
+        print("  new entry: %s" % url)
+
+    # entries whose page is gone
+    gone = [e["u"] for e in entries if not page_for(e["u"]).exists()]
+    if gone:
+        entries = [e for e in entries if e["u"] not in gone]
+        changed += len(gone)
+        for u in gone:
+            print("  dropped, page is gone: %s" % u)
+
     if changed:
         lines = ",\n".join(json.dumps(e, ensure_ascii=False) for e in entries)
         path.write_text(src[:start] + "[\n" + lines + "\n]" + src[end:], encoding="utf-8")
@@ -104,12 +147,11 @@ def rebuild(path: pathlib.Path) -> int:
 
 
 def main() -> int:
-    total = 0
     for name in FILES:
         p = ROOT / name
         if p.exists():
-            total += rebuild(p)
-    return 0 if total >= 0 else 1
+            rebuild(p, want_en=name.endswith("-en.js"))
+    return 0
 
 
 if __name__ == "__main__":
