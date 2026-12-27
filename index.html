@@ -26,6 +26,37 @@
 <script src="/lang.js"></script>
 <link rel="stylesheet" href="/home.css?v=8">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "@id": "https://sakanservice.com/#website", "url": "https://sakanservice.com/", "name": "شركة سكن للخدمات المنزلية", "inLanguage": "ar", "potentialAction": {"@type": "SearchAction", "target": {"@type": "EntryPoint", "urlTemplate": "https://sakanservice.com/search/?q={search_term_string}"}, "query-input": "required name=search_term_string"}}</script>
+<style id="hs-home-tweaks">
+.hs-stats b{font-size:clamp(1.6rem,2.6vw,2.05rem);line-height:1.16;letter-spacing:-.01em}
+.hs-stats span{font-size:.98rem;line-height:1.5;color:#CFE4E5}
+@media (max-width:640px){
+  .hs-stats{gap:16px clamp(16px,7vw,40px);padding-top:14px}
+  .hs-stats b{font-size:1.85rem}
+  .hs-stats span{font-size:.95rem}
+}
+.hs-steps.hs-rot{grid-template-columns:1fr;gap:0}
+.hs-steps.hs-rot.js-on{grid-template-rows:1fr}
+.hs-steps.hs-rot.js-on>li{grid-area:1/1;opacity:0;visibility:hidden;transform:translateY(6px);
+  transition:opacity .42s ease,transform .42s ease}
+.hs-steps.hs-rot.js-on>li.is-on{opacity:1;visibility:visible;transform:none}
+@media (prefers-reduced-motion: reduce){
+  .hs-steps.hs-rot.js-on>li{grid-area:auto;opacity:1;visibility:visible;transform:none;transition:none}
+  .hs-steps.hs-rot.js-on{grid-template-rows:none;gap:14px}
+}
+/* price drivers / before-visit: real separation */
+.hs-duo h3{margin:0 0 8px}
+.hs-duo p.hs-sub-lead{margin:0 0 12px}
+.hs-facts li{padding:14px 0;gap:6px}
+.hs-facts b{font-size:.98rem;line-height:1.65;font-weight:900;color:var(--petrol)}
+.hs-facts span{font-size:.9rem;line-height:1.85}
+@media (max-width:720px){
+  .hs-facts{gap:10px;margin-top:4px}
+  .hs-facts li{background:#F6FAFA;border:1px solid var(--line);border-radius:12px;padding:12px 14px;gap:7px}
+  .hs-facts li:first-child{border-top:1px solid var(--line);padding-top:12px}
+  .hs-duo h3{font-size:1.05rem;margin-bottom:8px}
+  .hs-duo p.hs-sub-lead{line-height:1.9;margin-bottom:12px}
+}
+</style>
 </head><body>
 
 <div class="slim"><div class="wrap"><a class="tel" href="tel:+201143365403">اتصل الآن: <bdi dir="ltr">+20 114 336 5403</bdi></a><a class="lang" href="/en/" hreflang="en" lang="en" aria-label="English version">English</a></div></div><header><div class="bar"><a class="brand" href="/"><span>شركة سكن للخدمات المنزلية<small>خدمات منزلية</small></span><span class="lg" style="background:#F8F3E7;border:1px solid rgba(11,59,68,.12)"><svg width="40" height="40" viewBox="278 148 468 724" aria-hidden="true" focusable="false"><path fill="#0B3B44" fill-rule="evenodd" d="M278 872 L278 382 A234 234 0 0 1 746 382 L746 872 ZM418 872 L418 544 A94 94 0 0 1 606 544 L606 872 Z"/></svg></span></a>
@@ -134,7 +165,7 @@
 <section class="hs-sec hs-order" id="how-to-order" aria-labelledby="how-title">
 <header class="hs-head"><h2 id="how-title">كيف تطلب الخدمة</h2>
 <p>أربع خطوات من أول رسالة إلى مراجعة العمل.</p></header>
-<ol class="hs-steps">
+<ol class="hs-steps hs-rot">
 <li><span class="hs-step-n">1</span><span class="hs-step-t">اتصل أو أرسل رسالة واتساب بنوع الخدمة والمكان.</span></li>
 <li><span class="hs-step-n">2</span><span class="hs-step-t">أخبرنا بالتفاصيل: المساحة أو عدد القطع أو سعة الخزان.</span></li>
 <li><span class="hs-step-n">3</span><span class="hs-step-t">نحدد السعر والموعد.</span></li>
@@ -323,4 +354,18 @@ Array.prototype.forEach.call(pick.querySelectorAll("a"),function(p2){var on=(p2=
 </script><script src="/menu.js?v=2" defer></script>
 
 <script src="/search.js?v=2" defer></script>
+<script>
+(function(){
+  var ol=document.querySelector('ol.hs-steps.hs-rot'); if(!ol||ol.children.length<2) return;
+  var items=[].slice.call(ol.children);
+  var mq=window.matchMedia('(prefers-reduced-motion: reduce)');
+  if(mq.matches) return;
+  ol.classList.add('js-on');
+  var i=0,t=null;
+  function show(n){i=n;items.forEach(function(li,k){li.classList.toggle('is-on',k===n);});}
+  show(0);
+  t=setInterval(function(){ if(!document.hidden) show((i+1)%items.length); },4200);
+  if(mq.addEventListener){mq.addEventListener('change',function(e){ if(e.matches){clearInterval(t);ol.classList.remove('js-on');items.forEach(function(li){li.classList.remove('is-on');});} });}
+})();
+</script>
 </body></html>
