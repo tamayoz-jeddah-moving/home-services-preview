@@ -1,6 +1,3 @@
----
-layout: null
----
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url><loc>https://sakanservice.com/</loc><lastmod>2026-12-27</lastmod><priority>1.0</priority></url>
@@ -31,6 +28,7 @@ layout: null
 <url><loc>https://sakanservice.com/hail/tank-cleaning/</loc><lastmod>2026-12-27</lastmod><priority>0.8</priority></url>
 <url><loc>https://sakanservice.com/hail/pest-control/</loc><lastmod>2026-12-27</lastmod><priority>0.8</priority></url>
 <url><loc>https://sakanservice.com/hail/pigeon-deterrent/</loc><lastmod>2026-12-27</lastmod><priority>0.8</priority></url>
+<url><loc>https://sakanservice.com/hail/moth-control/</loc><lastmod>2026-12-27</lastmod><priority>0.8</priority></url>
 <url><loc>https://sakanservice.com/hail/pest-control/cockroaches/</loc><lastmod>2026-12-27</lastmod><priority>0.6</priority></url>
 <url><loc>https://sakanservice.com/hail/pest-control/bedbugs/</loc><lastmod>2026-12-27</lastmod><priority>0.6</priority></url>
 <url><loc>https://sakanservice.com/hail/pest-control/rodents/</loc><lastmod>2026-12-27</lastmod><priority>0.6</priority></url>
@@ -91,6 +89,7 @@ layout: null
 <url><loc>https://sakanservice.com/en/articles/cleaning-after-renovation/</loc><lastmod>2026-12-27</lastmod><priority>0.6</priority></url>
 <url><loc>https://sakanservice.com/yanbu/pest-control/</loc><lastmod>2026-12-27</lastmod><priority>0.9</priority></url>
 <url><loc>https://sakanservice.com/yanbu/pigeon-deterrent/</loc><lastmod>2026-12-27</lastmod><priority>0.8</priority></url>
+<url><loc>https://sakanservice.com/yanbu/moth-control/</loc><lastmod>2026-12-27</lastmod><priority>0.8</priority></url>
 <url><loc>https://sakanservice.com/yanbu/pest-control/cockroaches/</loc><lastmod>2026-12-27</lastmod><priority>0.7</priority></url>
 <url><loc>https://sakanservice.com/yanbu/pest-control/bedbugs/</loc><lastmod>2026-12-27</lastmod><priority>0.7</priority></url>
 <url><loc>https://sakanservice.com/yanbu/pest-control/rodents/</loc><lastmod>2026-12-27</lastmod><priority>0.7</priority></url>
@@ -119,8 +118,10 @@ layout: null
 <url><loc>https://sakanservice.com/articles/hail-roof-insulation/</loc><lastmod>2026-12-27</lastmod><priority>0.8</priority></url>
 <url><loc>https://sakanservice.com/articles/hail-pool-restart/</loc><lastmod>2026-12-27</lastmod><priority>0.8</priority></url>
 <url><loc>https://sakanservice.com/articles/rabigh-curtain-cleaning/</loc><lastmod>2026-12-27</lastmod><priority>0.8</priority></url>
-{% assign coverage_cities = site.pages | where: 'sakan_section', 'coverage-city' %}{% for city in coverage_cities %}
-<url><loc>https://sakanservice.com{{ city.url | xml_escape }}</loc><priority>0.8</priority></url>{% endfor %}
+
+<url><loc>https://sakanservice.com/yanbu/</loc><priority>0.8</priority></url>
+<url><loc>https://sakanservice.com/hail/</loc><priority>0.8</priority></url>
+<url><loc>https://sakanservice.com/rabigh/</loc><priority>0.8</priority></url>
 <url><loc>https://sakanservice.com/hail/insulation/</loc><lastmod>2026-12-27</lastmod><priority>0.7</priority></url>
 <url><loc>https://sakanservice.com/hail/insulation/roofs/</loc><lastmod>2026-12-27</lastmod><priority>0.6</priority></url>
 <url><loc>https://sakanservice.com/hail/insulation/tanks/</loc><lastmod>2026-12-27</lastmod><priority>0.6</priority></url>
@@ -142,6 +143,7 @@ layout: null
 <url><loc>https://sakanservice.com/rabigh/tank-cleaning/sterilization/</loc><lastmod>2026-12-27</lastmod><priority>0.7</priority></url>
 <url><loc>https://sakanservice.com/rabigh/pest-control/</loc><lastmod>2026-12-27</lastmod><priority>0.9</priority></url>
 <url><loc>https://sakanservice.com/rabigh/pigeon-deterrent/</loc><lastmod>2026-12-27</lastmod><priority>0.8</priority></url>
+<url><loc>https://sakanservice.com/rabigh/moth-control/</loc><lastmod>2026-12-27</lastmod><priority>0.8</priority></url>
 <url><loc>https://sakanservice.com/rabigh/pest-control/cockroaches/</loc><lastmod>2026-12-27</lastmod><priority>0.7</priority></url>
 <url><loc>https://sakanservice.com/rabigh/pest-control/bedbugs/</loc><lastmod>2026-12-27</lastmod><priority>0.7</priority></url>
 <url><loc>https://sakanservice.com/rabigh/pest-control/rodents/</loc><lastmod>2026-12-27</lastmod><priority>0.7</priority></url>
