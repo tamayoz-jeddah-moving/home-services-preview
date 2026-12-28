@@ -59,9 +59,7 @@
         { t: 'link', h: P + '/yanbu/ac-duct-cleaning/', label: 'تنظيف المكيفات والدكتات' },
         { t: 'link', h: P + '/yanbu/mattress-cleaning/', label: 'تنظيف المراتب' },
         { t: 'link', h: P + '/yanbu/curtain-cleaning/', label: 'تنظيف الستائر' },
-        { t: 'link', h: P + '/yanbu/mould-removal/', label: 'إزالة العفن' },
         { t: 'link', h: P + '/yanbu/insulation/', label: 'عزل الأسطح والخزانات' },
-        { t: 'link', h: P + '/yanbu/water-testing/', label: 'اختبار جودة المياه' }
       ] },
       { t: 'grp', label: 'حائل', items: [
         { t: 'link', h: P + '/hail/general-cleaning/', label: 'خدمة تنظيف' },
@@ -73,9 +71,7 @@
         { t: 'link', h: P + '/hail/ac-duct-cleaning/', label: 'تنظيف المكيفات والدكتات' },
         { t: 'link', h: P + '/hail/mattress-cleaning/', label: 'تنظيف المراتب' },
         { t: 'link', h: P + '/hail/curtain-cleaning/', label: 'تنظيف الستائر' },
-        { t: 'link', h: P + '/hail/mould-removal/', label: 'إزالة العفن' },
         { t: 'link', h: P + '/hail/insulation/', label: 'عزل الأسطح والخزانات' },
-        { t: 'link', h: P + '/hail/water-testing/', label: 'اختبار جودة المياه' }
       ] },
       { t: 'grp', label: 'رابغ', items: [
         { t: 'link', h: P + '/rabigh/general-cleaning/', label: 'خدمة تنظيف' },
@@ -87,9 +83,7 @@
         { t: 'link', h: P + '/rabigh/ac-duct-cleaning/', label: 'تنظيف المكيفات والدكتات' },
         { t: 'link', h: P + '/rabigh/mattress-cleaning/', label: 'تنظيف المراتب' },
         { t: 'link', h: P + '/rabigh/curtain-cleaning/', label: 'تنظيف الستائر' },
-        { t: 'link', h: P + '/rabigh/mould-removal/', label: 'إزالة العفن' },
         { t: 'link', h: P + '/rabigh/insulation/', label: 'عزل الأسطح والخزانات' },
-        { t: 'link', h: P + '/rabigh/water-testing/', label: 'اختبار جودة المياه' }
       ] }
     ] },
     { t: 'link', h: P + '/other-services/', label: 'خدمات أخرى' },
