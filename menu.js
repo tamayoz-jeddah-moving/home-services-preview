@@ -60,6 +60,9 @@
         { t: 'link', h: P + '/yanbu/mattress-cleaning/', label: 'تنظيف المراتب' },
         { t: 'link', h: P + '/yanbu/curtain-cleaning/', label: 'تنظيف الستائر' },
         { t: 'link', h: P + '/yanbu/insulation/', label: 'عزل الأسطح والخزانات' },
+        { t: 'link', h: P + '/yanbu/pigeon-deterrent/', label: 'تركيب طارد حمام' },
+        { t: 'link', h: P + '/yanbu/marble-polishing/', label: 'جلي الرخام' },
+        { t: 'link', h: P + '/yanbu/water-leak-detection/', label: 'كشف تسربات المياه' },
       ] },
       { t: 'grp', label: 'حائل', items: [
         { t: 'link', h: P + '/hail/general-cleaning/', label: 'خدمة تنظيف' },
@@ -72,6 +75,9 @@
         { t: 'link', h: P + '/hail/mattress-cleaning/', label: 'تنظيف المراتب' },
         { t: 'link', h: P + '/hail/curtain-cleaning/', label: 'تنظيف الستائر' },
         { t: 'link', h: P + '/hail/insulation/', label: 'عزل الأسطح والخزانات' },
+        { t: 'link', h: P + '/hail/pigeon-deterrent/', label: 'تركيب طارد حمام' },
+        { t: 'link', h: P + '/hail/marble-polishing/', label: 'جلي الرخام' },
+        { t: 'link', h: P + '/hail/water-leak-detection/', label: 'كشف تسربات المياه' },
       ] },
       { t: 'grp', label: 'رابغ', items: [
         { t: 'link', h: P + '/rabigh/general-cleaning/', label: 'خدمة تنظيف' },
@@ -84,6 +90,9 @@
         { t: 'link', h: P + '/rabigh/mattress-cleaning/', label: 'تنظيف المراتب' },
         { t: 'link', h: P + '/rabigh/curtain-cleaning/', label: 'تنظيف الستائر' },
         { t: 'link', h: P + '/rabigh/insulation/', label: 'عزل الأسطح والخزانات' },
+        { t: 'link', h: P + '/rabigh/pigeon-deterrent/', label: 'تركيب طارد حمام' },
+        { t: 'link', h: P + '/rabigh/marble-polishing/', label: 'جلي الرخام' },
+        { t: 'link', h: P + '/rabigh/water-leak-detection/', label: 'كشف تسربات المياه' },
       ] }
     ] },
     { t: 'link', h: P + '/other-services/', label: 'خدمات أخرى' },
