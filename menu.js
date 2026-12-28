@@ -31,6 +31,7 @@
         { t: 'link', h: P + '/en/services/tank-cleaning/', label: 'Tank cleaning' }
       ] }
     ] },
+    { t: 'link', h: P + '/en/other-services/', label: 'Other services' },
     { t: 'grp', label: 'Cities', items: [
       { t: 'link', h: P + '/en/yanbu/', label: 'Yanbu' },
       { t: 'link', h: P + '/en/rabigh/', label: 'Rabigh' },
@@ -109,6 +110,7 @@
         { t: 'link', h: P + '/rabigh/water-testing/', label: 'اختبار جودة المياه' }
       ] }
     ] },
+    { t: 'link', h: P + '/other-services/', label: 'خدمات أخرى' },
     { t: 'hr' },
     { t: 'link', h: P + '/works/', label: 'أعمالنا' },
     { t: 'link', h: P + '/articles/', label: 'المقالات' },
