@@ -340,8 +340,7 @@
         ['/yanbu/general-cleaning/apartments/', 'تنظيف الشقق'],
         ['/yanbu/general-cleaning/villas/', 'تنظيف الفلل'],
         ['/yanbu/general-cleaning/houses/', 'تنظيف البيوت والمنازل'],
-        ['/yanbu/general-cleaning/commercial-buildings/', 'تنظيف العمائر والفنادق'],
-        ['/yanbu/pool-cleaning/', 'تنظيف المسابح']] },
+        ['/yanbu/general-cleaning/commercial-buildings/', 'تنظيف العمائر والفنادق']] },
       { h: '/yanbu/steam-cleaning/', t: 'التنظيف بالبخار', items: [
         ['/yanbu/steam-cleaning/sofa/', 'غسيل الكنب'],
         ['/yanbu/steam-cleaning/carpet/', 'غسيل السجاد'],
@@ -356,6 +355,10 @@
         ['/yanbu/pest-control/rodents/', 'مكافحة الفئران والقوارض'],
         ['/yanbu/pest-control/termites/', 'مكافحة النمل الأبيض'],
         ['/yanbu/pest-control/spraying/', 'رش المبيدات']] },
+      { h: '/yanbu/pool-cleaning/', t: 'تنظيف المسابح', items: [
+        ['/yanbu/pool-cleaning/', 'تنظيف مسابح في ينبع'],
+        ['/hail/pool-cleaning/', 'تنظيف مسابح في حائل'],
+        ['/rabigh/pool-cleaning/', 'تنظيف مسابح في رابغ']] },
       { h: '/yanbu/pigeon-deterrent/', t: 'تركيب طارد الحمام', items: [
         ['/yanbu/pigeon-deterrent/', 'تركيب طارد الحمام في ينبع'],
         ['/hail/pigeon-deterrent/', 'تركيب طارد الحمام في حائل'],

@@ -49,7 +49,7 @@ function fading(){b.classList.add('is-scrolling');clearTimeout(t);t=setTimeout(f
 function update(){var y=window.pageYOffset||document.documentElement.scrollTop||0;if(y>320){b.classList.remove('is-hidden')}else{b.classList.add('is-hidden')}fading()}
 window.addEventListener('scroll',function(){if(raf)return;raf=true;requestAnimationFrame(function(){raf=false;update()})},{passive:true});
 window.addEventListener('touchmove',fading,{passive:true});
-update();})();</script><script src="/menu.js?v=7" defer></script>
+update();})();</script><script src="/menu.js?v=8" defer></script>
 
 <script src="/search.js?v=2" defer></script>
 </body></html>
