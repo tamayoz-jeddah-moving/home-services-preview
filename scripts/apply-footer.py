@@ -188,7 +188,7 @@ def main() -> int:
         j += len("</footer>")
         is_en = re.search(r'<html[^>]*lang="en"', s) is not None
         new = s[:i] + (foot_en if is_en else foot_ar) + s[j:]
-        new = re.sub(r"style\.css\?v=\d+", "style.css?v=12", new)
+        # the stylesheet version is bumped by whoever edits style.css; leave it alone here
         if new != s:
             path.write_text(new, encoding="utf-8")
             changed.append(rel)
