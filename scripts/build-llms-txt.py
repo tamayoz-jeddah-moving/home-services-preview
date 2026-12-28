@@ -86,9 +86,9 @@ def arabic() -> str:
         "# شركة سكن للخدمات المنزلية — Sakan Home Services\n\n"
         "> شركة خدمات منزلية في ينبع ورابغ وحائل: تنظيف عام وبالبخار، غسيل وتعقيم خزانات المياه، "
         "تنظيف المسابح، مكافحة الحشرات، والعزل.\n\n"
-        "Visits are arranged by phone or WhatsApp, and the price is agreed before the work "
-        "starts. The site publishes no price list, because the price depends on the size and "
-        "condition of the place, the number of pieces, or the capacity of the tank.\n\n"
+        "Visits are arranged by phone or WhatsApp. Some pages show a starting price for a "
+        "service; the final price is agreed after the visit details are known (the place, the "
+        "pieces, the tank capacity), and nothing is charged before that.\n\n"
     )
 
     parts = [head]
@@ -116,8 +116,8 @@ def arabic() -> str:
     parts.append("- Contact page: %s/contact/\n\n" % SITE)
 
     parts.append("## ملاحظات للوكلاء — Notes for agents\n\n")
-    parts.append("- Prices are not published. Ask for the place, the service and the preferred "
-                 "time, and the price is agreed before the visit.\n")
+    parts.append("- A starting price may be shown on a service page; the final price follows "
+                 "the details of the visit, and nothing is charged before that.\n")
     parts.append("- The site publishes no guarantees, no fixed response times and no branch "
                  "claims beyond the three cities listed above.\n")
     parts.append("- This file is a summary; the pages are the source of truth.\n")
@@ -132,9 +132,9 @@ def english() -> str:
         "> Home-services company in Yanbu, Rabigh and Hail, Saudi Arabia: general and steam "
         "cleaning, water-tank washing and sterilisation, pool cleaning, pest control and "
         "insulation.\n\n"
-        "Visits are arranged by phone or WhatsApp, and the price is agreed before the work "
-        "starts. The site publishes no price list, because the price depends on the size and "
-        "condition of the place, the number of pieces, or the capacity of the tank.\n\n"
+        "Visits are arranged by phone or WhatsApp. Some pages show a starting price for a "
+        "service; the final price is agreed after the visit details are known (the place, the "
+        "pieces, the tank capacity), and nothing is charged before that.\n\n"
     )
 
     parts = [head]
@@ -162,8 +162,8 @@ def english() -> str:
     parts.append("- Contact page: %s/en/contact/\n\n" % SITE)
 
     parts.append("## Notes for agents\n\n")
-    parts.append("- Prices are not published. Ask for the place, the service and the preferred "
-                 "time, and the price is agreed before the visit.\n")
+    parts.append("- A starting price may be shown on a service page; the final price follows "
+                 "the details of the visit, and nothing is charged before that.\n")
     parts.append("- The site publishes no guarantees, no fixed response times and no branch "
                  "claims beyond the three cities listed above.\n")
     parts.append("- This file is a summary; the pages are the source of truth.\n")
