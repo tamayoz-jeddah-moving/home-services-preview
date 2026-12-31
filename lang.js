@@ -48,6 +48,28 @@
     }
   }
 
+
+  // Keep the visible language switch pointing at this page's twin. Some pages
+  // ship a hardcoded href that goes to the wrong page; prefer the declared
+  // hreflang twin, then the same city's index, then the other language's home.
+  function fixSwitch() {
+    var a = document.querySelector('a.lang');
+    if (!a) return;
+    var l = a.getAttribute('hreflang');
+    if (l !== 'ar' && l !== 'en') return;
+    var t = twin(l);
+    if (!t) {
+      var p = location.pathname.replace(/\/index\.html$/, '/');
+      var seg = p.split('/').filter(Boolean);
+      var city = /^(yanbu|rabigh|hail)$/.test(seg[0] || '') ? seg[0] : '';
+      if (l === 'en') t = city ? '/en/' + city + '/' : '/en/';
+      else t = city ? '/' + city + '/' : '/';
+    }
+    a.setAttribute('href', t);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fixSwitch);
+  else fixSwitch();
+
   document.addEventListener('click', function (e) {
     var a = e.target.closest ? e.target.closest('a.lang') : null;
     if (!a) return;
