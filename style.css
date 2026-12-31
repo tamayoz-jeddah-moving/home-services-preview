@@ -48,3 +48,5 @@ background:linear-gradient(to left,rgba(4,26,32,.94) 0%,rgba(5,36,43,.86) 55%,rg
  .phead-facts li{font-size:.82rem;padding:8px 11px}
  .phead-mark{width:min(360px,92vw);opacity:.10}
 }
+
+.phead-insulation,.phead-pigeon,.phead-mattress{position:relative;overflow:hidden;background-image:radial-gradient(120% 90% at 22% 16%,rgba(47,191,176,.20) 0%,rgba(47,191,176,0) 55%),repeating-linear-gradient(135deg,rgba(255,255,255,.045) 0 1px,rgba(255,255,255,0) 1px 13px),linear-gradient(to left,rgba(4,26,32,.97) 0%,rgba(5,36,43,.94) 55%,rgba(6,47,56,.86) 100%)}.phead-insulation .wrap,.phead-pigeon .wrap,.phead-mattress .wrap{position:relative;z-index:1}
