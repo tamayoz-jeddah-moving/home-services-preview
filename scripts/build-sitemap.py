@@ -25,7 +25,7 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = "https://sakanservice.com"
 SITEMAP = ROOT / "sitemap.xml"
-HEADER = "---\nlayout: null\n---\n"
+HEADER = ""
 SKIP_URLS = {"/404/", "/404.html", "/search/", "/en/search/"}
 
 
